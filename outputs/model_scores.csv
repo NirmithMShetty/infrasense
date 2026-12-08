@@ -1,0 +1,7 @@
+model,test,r2_relative,r2_rupees,mae_rs,mape_pct
+ridge_regression,"time holdout (2023-24, 2024-25)",0.858,0.925,28074.667,12.2
+ridge_regression,unseen districts (5-fold by district),0.41,0.444,49036.471,22.158
+random_forest,"time holdout (2023-24, 2024-25)",0.923,0.946,21947.505,8.952
+random_forest,unseen districts (5-fold by district),0.395,0.435,48436.954,21.488
+gradient_boosting,"time holdout (2023-24, 2024-25)",0.912,0.95,19623.983,8.419
+gradient_boosting,unseen districts (5-fold by district),0.483,0.501,44214.642,19.407

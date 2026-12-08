@@ -1,0 +1,31 @@
+sample,year,indicator,pdf_page,column_code,district,dataset_value,result
+0,2022-23,immunisation_col4_measles,425,1503,Dharwad,35860.0,row not located on page - not checked
+1,2022-23,veterinary_institutions_total,289,892,Vijayanagara,96.0,row not located on page - not checked
+2,2023-24,per_capita_income_current_rs,17,70,Bagalkote,226482.0,matches scanned page
+3,2022-23,pct_habitations_all_weather_road,339,1115,Koppal,95.85,matches scanned page
+4,2021-22,rice_production_t,67,507,Bidar,1823.0,matches scanned page
+5,2022-23,cereals_production_t,203,514,Vijayanagara,837264.0,matches scanned page
+6,2021-22,fire_stations,5,23,Chikkaballapura,6.0,matches scanned page
+7,2023-24,bank_deposits_private_rs_lakh,222,1025,Koppal,132397.0,matches scanned page
+8,2021-22,oilseeds_production_t,69,534,Mandya,2090.0,matches scanned page
+9,2024-25,gddp_current_rs_lakh,16,66,Koppal,2937829.0,matches scanned page
+10,2023-24,major_district_roads_km,239,1106,Tumakuru,3664.75,matches scanned page
+11,2022-23,maize_production_t,202,510,Bengaluru Urban,4077.0,matches scanned page
+12,2022-23,grama_panchayats_with_internet,100,7,Ramanagara,126.0,matches scanned page
+13,2024-25,bank_branches_rrb,215,994,Chamarajanagar,26.0,matches scanned page
+14,2022-23,primary_pupil_teacher_ratio,372,1262,Shivamogga,22.0,matches scanned page
+15,2024-25,gross_irrigated_area_ha,85,419,Ramanagara,32801.0,matches scanned page
+16,2021-22,foodgrains_production_t,68,524,Tumakuru,404607.0,matches scanned page
+17,2023-24,ssi_units_cumulative,211,977,Kalaburagi,15921.0,row not located on page - not checked
+18,2023-24,factory_employees_male,198,927,Vijayanagara,10721.0,matches scanned page
+19,2024-25,ragi_production_t,105,511,Chamarajanagar,4765.0,matches scanned page
+20,2024-25,pu_colleges,282,1299,Tumakuru,268.0,matches scanned page
+21,2023-24,foodgrains_production_t,107,524,Kodagu,61557.0,matches scanned page
+22,2023-24,credit_coop_societies,227,1049,Udupi,150.0,row not located on page - not checked
+23,2022-23,factory_employees_female,296,928,Davanagere,2760.0,matches scanned page
+24,2023-24,maize_production_t,104,510,Kalaburagi,6608.0,row not located on page - not checked
+25,2024-25,fire_stations,6,23,Vijayanagara,6.0,matches scanned page
+26,2022-23,national_highway_km,337,1104,Vijayanagara,231.56,matches scanned page
+27,2024-25,artificial_inseminations,192,893,Dharwad,108934.0,matches scanned page
+28,2023-24,high_school_teachers,275,1266,Chikkamagaluru,3127.0,matches scanned page
+29,2023-24,rural_roads_total_km,240,1112,Uttara Kannada,11991.97,matches scanned page

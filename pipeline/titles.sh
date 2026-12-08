@@ -1,0 +1,2 @@
+y=$1; f=${KAG_PDFS:-pdfs}/KAG_Report_$y.pdf; a=${2:-1}; b=$3; n=$(pdfinfo $f | awk "/Pages/{print \$2}"); b=${b:-$n}; mkdir -p ./txt/t/$y$a; cd ./txt/t/$y$a
+for i in $(seq $a $b); do pdftoppm -r 150 -gray -f $i -l $i -x 0 -y 0 -W 4000 -H 330 $f p >/dev/null 2>&1; img=$(ls p*.pgm | head -1); tesseract $img - -l eng --psm 6 2>/dev/null | tr '\n' ' ' | sed "s/^/$i\t/" >> ../$y.part$a; echo >> ../$y.part$a; rm -f p*.pgm; done

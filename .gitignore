@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+karnataka.db
+work/
+pdfs/
+.pytest_cache/
+.ipynb_checkpoints/
+_update_archive.zip
+*.zip

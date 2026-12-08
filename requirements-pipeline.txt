@@ -1,0 +1,5 @@
+# Extra tools for re-extracting data from new PDF editions (pipeline/)
+# System packages: poppler-utils (pdftotext, pdftoppm), tesseract-ocr
+opencv-python-headless>=4.9
+scipy>=1.12
+pillow>=10

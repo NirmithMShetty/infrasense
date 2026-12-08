@@ -1,0 +1,79 @@
+            model                                  test  r2_relative  r2_rupees    mae_rs  mape_pct
+ ridge_regression       time holdout (2023-24, 2024-25)        0.858      0.925 28074.667    12.200
+ ridge_regression unseen districts (5-fold by district)        0.410      0.444 49036.471    22.158
+    random_forest       time holdout (2023-24, 2024-25)        0.923      0.946 21947.505     8.952
+    random_forest unseen districts (5-fold by district)        0.395      0.435 48436.954    21.488
+gradient_boosting       time holdout (2023-24, 2024-25)        0.912      0.950 19623.983     8.419
+gradient_boosting unseen districts (5-fold by district)        0.483      0.501 44214.642    19.407
+{'tiers_silhouette': 0.266, 'best_income_model': 'gradient_boosting', 'rows': 184, 'features': 36, 'pca_explained_variance': [0.4111, 0.1725, 0.1182], 'forecast_method': 'naive', 'forecast_backtest_mae': 2.26, 'shap_base_value': 0.0023, 'fixed_effects_r2': 0.979, 'morans_i': [{'year': '2018-19', 'morans_i': 0.623, 'p_value': 0.001}, {'year': '2019-20', 'morans_i': 0.554, 'p_value': 0.001}, {'year': '2021-22', 'morans_i': 0.603, 'p_value': 0.001}, {'year': '2022-23', 'morans_i': 0.613, 'p_value': 0.001}, {'year': '2023-24', 'morans_i': 0.631, 'p_value': 0.001}, {'year': '2024-25', 'morans_i': 0.628, 'p_value': 0.001}]}
+                    feature  importance          parameter  higher_is_better
+     bank_branches_per_lakh    0.108353   industry_economy              True
+       female_literacy_2011    0.089785      human_capital              True
+         literacy_rate_2011    0.064990          education              True
+          main_worker_share    0.034981      human_capital              True
+      immunisation_per_1000    0.013166         healthcare              True
+bank_deposits_per_capita_rs    0.010735   industry_economy              True
+      non_agri_worker_share    0.009931      human_capital              True
+ electricity_kwh_per_capita    0.007590 energy_environment              True
+           parameter  pca_weight  pc1_loading
+         agriculture      0.0000      -0.1547
+           education      0.1559       0.3653
+          healthcare      0.0000      -0.3226
+    industry_economy      0.1748       0.4096
+      road_transport      0.0940       0.2203
+digital_connectivity      0.1718       0.4027
+       human_capital      0.1920       0.4499
+  energy_environment      0.1620       0.3797
+    public_amenities      0.0496       0.1162
+method  backtest_mae_points
+ naive                2.260
+damped                2.318
+ trend                2.584
+   year  morans_i  p_value
+2018-19     0.623    0.001
+2019-20     0.554    0.001
+2021-22     0.603    0.001
+2022-23     0.613    0.001
+2023-24     0.631    0.001
+2024-25     0.628    0.001
+           parameter  effect_pct_per_1sd  ci95_low_pct  ci95_high_pct  p_value
+         agriculture                0.71         -1.90           3.38   0.5984
+           education               -0.33         -3.29           2.73   0.8320
+          healthcare               -0.52         -2.34           1.33   0.5765
+    industry_economy                1.30         -2.13           4.85   0.4609
+      road_transport               -1.81         -5.57           2.09   0.3577
+digital_connectivity                0.43         -2.98           3.97   0.8072
+  energy_environment               -0.91         -3.14           1.38   0.4346
+    public_amenities               -0.24         -3.53           3.16   0.8898
+        district  development_index                     tier
+          Kodagu              56.02  Tier 1 - Most developed
+Dakshina Kannada              52.27  Tier 1 - Most developed
+  Chikkamagaluru              50.44      Tier 2 - Developing
+ Bengaluru Rural              50.39      Tier 2 - Developing
+           Udupi              49.75      Tier 2 - Developing
+ Bengaluru Urban              49.62      Tier 2 - Developing
+      Shivamogga              48.42      Tier 2 - Developing
+          Mandya              48.21      Tier 2 - Developing
+  Uttara Kannada              48.01      Tier 2 - Developing
+          Hassan              47.25      Tier 2 - Developing
+      Ramanagara              47.11      Tier 2 - Developing
+        Tumakuru              44.00      Tier 2 - Developing
+         Dharwad              43.48      Tier 2 - Developing
+      Davanagere              42.16         Tier 3 - Lagging
+           Kolar              41.45         Tier 3 - Lagging
+          Mysuru              40.54         Tier 3 - Lagging
+           Gadag              39.54         Tier 3 - Lagging
+ Chikkaballapura              38.92         Tier 3 - Lagging
+          Haveri              38.54         Tier 3 - Lagging
+       Bagalkote              37.46         Tier 3 - Lagging
+        Belagavi              35.53         Tier 3 - Lagging
+          Koppal              34.77         Tier 3 - Lagging
+     Chitradurga              34.53         Tier 3 - Lagging
+           Bidar              31.43 Tier 4 - Least developed
+         Ballari              30.61 Tier 4 - Least developed
+      Vijayapura              30.47 Tier 4 - Least developed
+  Chamarajanagar              29.84 Tier 4 - Least developed
+    Vijayanagara              29.44 Tier 4 - Least developed
+         Raichur              28.59 Tier 4 - Least developed
+      Kalaburagi              26.46 Tier 4 - Least developed
+          Yadgir              24.23 Tier 4 - Least developed

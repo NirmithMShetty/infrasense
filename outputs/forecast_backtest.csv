@@ -1,0 +1,4 @@
+method,backtest_mae_points
+naive,2.26
+damped,2.318
+trend,2.584

@@ -1,0 +1,84 @@
+indicator,year,district,ocr_value,used_value,reason
+rice_production_t,2023-24,Chikkamagaluru,22775.0,2277.5,decimal point restored (/10) to match state total
+rice_production_t,2024-25,Mandya,124095.0,1240.95,decimal point restored (/100) to match state total
+fish_catch_t,2019-20,Dakshina Kannada,,183309.0,missing in OCR; filled as state total minus other districts
+lower_primary_schools,2021-22,Mandya,7719.0,771.9,decimal point restored (/10) to match state total
+higher_primary_schools,2021-22,Haveri,,731.0,missing in OCR; filled as state total minus other districts
+higher_primary_enrolment,2021-22,Haveri,,32771.0,missing in OCR; filled as state total minus other districts
+engineering_students_govt,2021-22,Mandya,,911.0,missing in OCR; filled as state total minus other districts
+engineering_colleges_private,2021-22,Belagavi,,11.0,missing in OCR; filled as state total minus other districts
+immunisation_col2_polio,2021-22,Chamarajanagar,,11148.0,missing in OCR; filled as state total minus other districts
+ssi_units_cumulative,2022-23,Vijayapura,,45968.0,missing in OCR; filled as state total minus other districts
+ssi_workers_cumulative,2022-23,Vijayapura,,174009.0,missing in OCR; filled as state total minus other districts
+industrial_estates,2021-22,Kolar,,13.0,missing in OCR; filled as state total minus other districts
+industrial_plots,2021-22,Kolar,,1452.0,missing in OCR; filled as state total minus other districts
+bank_deposits_public_rs_lakh,2021-22,Kalaburagi,11827101.0,1182710.1,decimal point restored (/10) to match state total
+bank_credit_public_rs_lakh,2021-22,Kalaburagi,6939231.0,693923.1,decimal point restored (/10) to match state total
+marginal_workers_total_2011,2021-22,Bagalkote,,141674.0,missing in OCR; filled as state total minus other districts
+cultivators_2011,2021-22,Kolar,,183057.0,missing in OCR; filled as state total minus other districts
+other_workers_2011,2021-22,Tumakuru,,441927.0,missing in OCR; filled as state total minus other districts
+electricity_consumers_domestic,2024-25,Bagalkote,,444888.0,missing in OCR; filled as state total minus other districts
+electricity_consumers_commercial,2021-22,Hassan,,91.0,missing in OCR; filled as state total minus other districts
+electricity_consumers_ip_sets,2021-22,Gadag,,40899.0,missing in OCR; filled as state total minus other districts
+electricity_consumption_commercial_mu,2021-22,Mysuru,71.76,7.176,decimal point restored (/10) to match state total
+borewells_cumulative,2021-22,Mandya,,11120.0,missing in OCR; filled as state total minus other districts
+mini_water_schemes_cumulative,2021-22,Mandya,,4148.0,missing in OCR; filled as state total minus other districts
+grama_panchayats_with_common_service_centre,2021-22,Yadgir,,111.0,missing in OCR; filled as state total minus other districts
+oilseeds_production_t,2018-19,Tumakuru,100669.0,44553.0,printed total inconsistent with its crop columns in the source; replaced by their sum
+oilseeds_production_t,2018-19,Ramanagara,100669.0,4691.0,printed total inconsistent with its crop columns in the source; replaced by their sum
+fallow_land_total_ha,2021-22,Mandya,17878.0,72504.0,OCR misread (far from this district's other years); replaced by state total minus other districts
+cereals_production_t,2021-22,Uttara Kannada,14721.0,147213.0,OCR misread (far from this district's other years); replaced by state total minus other districts
+oilseeds_production_t,2024-25,Davanagere,3613.0,7497.0,OCR misread (far from this district's other years); replaced by state total minus other districts
+artificial_inseminations,2021-22,Bengaluru Rural,14282.0,114282.0,OCR misread (far from this district's other years); replaced by state total minus other districts
+egg_production,2021-22,Vijayanagara,19.0,119.0,OCR misread (far from this district's other years); replaced by state total minus other districts
+pu_colleges,2021-22,Hassan,7.0,171.0,OCR misread (far from this district's other years); replaced by state total minus other districts
+sterilisation_vasectomy,2021-22,Uttara Kannada,7.0,17.0,OCR misread (far from this district's other years); replaced by state total minus other districts
+ssi_units_cumulative,2021-22,Gadag,1415.0,11415.0,OCR misread (far from this district's other years); replaced by state total minus other districts
+industrial_plots,2019-20,Belagavi,827.0,2741.0,OCR misread (far from this district's other years); replaced by state total minus other districts
+bank_branches_public,2021-22,Chikkaballapura,1.0,91.0,OCR misread (far from this district's other years); replaced by state total minus other districts
+bank_branches_rrb,2018-19,Bengaluru Urban,41.0,120.0,OCR misread (far from this district's other years); replaced by state total minus other districts
+bank_branches_rrb,2021-22,Gadag,8.0,61.0,OCR misread (far from this district's other years); replaced by state total minus other districts
+bank_credit_rrb_rs_lakh,2018-19,Ramanagara,1670.0,17268.0,OCR misread (far from this district's other years); replaced by state total minus other districts
+bank_branches_private,2021-22,Bengaluru Urban,185.0,1222.0,OCR misread (far from this district's other years); replaced by state total minus other districts
+bank_deposits_private_rs_lakh,2021-22,Kalaburagi,21090911.0,246759.0,OCR misread (far from this district's other years); replaced by median of this district's other years
+bank_deposits_private_rs_lakh,2021-22,Koppal,434945.0,111437.0,OCR misread (far from this district's other years); replaced by median of this district's other years
+credit_coop_societies,2021-22,Bengaluru Rural,12.0,112.0,OCR misread (far from this district's other years); replaced by state total minus other districts
+national_highway_km,2021-22,Ballari,157.15,257.15,OCR misread (far from this district's other years); replaced by state total minus other districts
+state_highway_km,2021-22,Vijayanagara,115.9,1115.9,OCR misread (far from this district's other years); replaced by state total minus other districts
+habitations_with_all_weather_road,2024-25,Bengaluru Urban,71.0,771.0,OCR misread (far from this district's other years); replaced by state total minus other districts
+post_offices,2021-22,Dakshina Kannada,47.0,471.0,OCR misread (far from this district's other years); replaced by state total minus other districts
+electricity_consumption_domestic_mu,2021-22,Ramanagara,374.82,162.69,OCR misread (far from this district's other years); replaced by state total minus other districts
+forest_area_ha,2021-22,Chitradurga,7379.0,73719.0,OCR misread (far from this district's other years); replaced by state total minus other districts
+police_stations,2021-22,Bengaluru Urban,77.0,177.0,OCR misread (far from this district's other years); replaced by state total minus other districts
+fire_stations,2021-22,Bengaluru Urban,2.0,21.0,OCR misread (far from this district's other years); replaced by state total minus other districts
+habitations_total_dw,2021-22,Shivamogga,421.0,4211.0,OCR misread (far from this district's other years); replaced by state total minus other districts
+grama_panchayats_total,2021-22,Vijayapura,21.0,211.0,OCR misread (far from this district's other years); replaced by state total minus other districts
+area_sown_more_than_once_ha,2021-22,Bengaluru Urban,9527.0,,OCR value inconsistent with state total and with this district's other years; set blank
+area_sown_more_than_once_ha,2021-22,Udupi,43681.0,,OCR value inconsistent with state total and with this district's other years; set blank
+ragi_production_t,2024-25,Vijayapura,13.0,,OCR value inconsistent with state total and with this district's other years; set blank
+ragi_production_t,2024-25,Bidar,2.0,,OCR value inconsistent with state total and with this district's other years; set blank
+immunisation_col4_measles,2021-22,Chamarajanagar,1081.0,,OCR value inconsistent with state total and with this district's other years; set blank
+factories_total,2021-22,Chamarajanagar,4.0,,OCR value inconsistent with state total and with this district's other years; set blank
+factories_total,2021-22,Vijayapura,17.0,,OCR value inconsistent with state total and with this district's other years; set blank
+industrial_sheds,2019-20,Davanagere,566.0,,OCR value inconsistent with state total and with this district's other years; set blank
+cane_crushed_mt,2021-22,Davanagere,15382119.0,,OCR value inconsistent with state total and with this district's other years; set blank
+bank_credit_rrb_rs_lakh,2021-22,Yadgir,2527196.0,,OCR value inconsistent with state total and with this district's other years; set blank
+bank_credit_rrb_rs_lakh,2021-22,Bengaluru Rural,2424416.0,,OCR value inconsistent with state total and with this district's other years; set blank
+bank_credit_rrb_rs_lakh,2021-22,Hassan,1257.27,,OCR value inconsistent with state total and with this district's other years; set blank
+bank_credit_private_rs_lakh,2021-22,Bengaluru Rural,38334634.0,,OCR value inconsistent with state total and with this district's other years; set blank
+major_bridges,2021-22,Dharwad,1.0,,OCR value inconsistent with state total and with this district's other years; set blank
+railway_line_km,2021-22,Bengaluru Rural,18.0,,OCR value inconsistent with state total and with this district's other years; set blank
+railway_line_km,2021-22,Bidar,19.0,,OCR value inconsistent with state total and with this district's other years; set blank
+rural_roads_total_km,2021-22,Bengaluru Urban,171.24,,OCR value inconsistent with state total and with this district's other years; set blank
+rural_roads_total_km,2021-22,Tumakuru,1399.47,,OCR value inconsistent with state total and with this district's other years; set blank
+rural_roads_total_km,2021-22,Uttara Kannada,1767.65,,OCR value inconsistent with state total and with this district's other years; set blank
+rural_roads_total_km,2021-22,Kalaburagi,1261.19,,OCR value inconsistent with state total and with this district's other years; set blank
+landline_telephones,2021-22,Vijayanagara,3507.0,,OCR value inconsistent with state total and with this district's other years; set blank
+landline_telephones,2021-22,Udupi,1884.0,,OCR value inconsistent with state total and with this district's other years; set blank
+landline_telephones,2021-22,Ballari,478.0,,OCR value inconsistent with state total and with this district's other years; set blank
+piped_water_schemes_cumulative,2021-22,Dharwad,1251.0,,OCR value inconsistent with state total and with this district's other years; set blank
+urban_local_bodies_total,2021-22,Tumakuru,1.0,,OCR value inconsistent with state total and with this district's other years; set blank
+urban_local_bodies_total,2021-22,Shivamogga,1.0,,OCR value inconsistent with state total and with this district's other years; set blank
+literacy_rate_total_2011,2021-22,Haveri,714.0,,impossible percentage from OCR; set blank
+literacy_rate_total_2011,2022-23,Haveri,714.0,,impossible percentage from OCR; set blank
+pct_habitations_all_weather_road,2019-20,Vijayapura,110.75,,impossible percentage from OCR; set blank

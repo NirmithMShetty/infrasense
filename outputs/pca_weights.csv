@@ -1,0 +1,10 @@
+parameter,pca_weight,pc1_loading
+agriculture,0.0,-0.1547
+education,0.1559,0.3653
+healthcare,0.0,-0.3226
+industry_economy,0.1748,0.4096
+road_transport,0.094,0.2203
+digital_connectivity,0.1718,0.4027
+human_capital,0.192,0.4499
+energy_environment,0.162,0.3797
+public_amenities,0.0496,0.1162

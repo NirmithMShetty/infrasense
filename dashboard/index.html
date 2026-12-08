@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karnataka District Development</title>
+<meta name="claude:search" content="Interactive dashboard of development across Karnataka's districts from the state's statistical reports. A heat map colours each district by a development index or one of nine parameters, with an animated timeline, adjustable weights, district profiles with forecasts and income drivers, side-by-side comparison, improvement suggestions, a what-if simulator and a budget planner, in English or Kannada. Also known as a district development index, choropleth and policy simulator.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a state planning office's working dashboard — exact, calm, newspaper-graphics standard.
+   IDEA: the district atlas page — the map is the instrument, everything else reads off it.
+   PICTURE: Karnataka's districts as a large choropleth, sand (lagging) to deep teal (developed).
+   COLOUR and TYPE: steel ground, ink, teal ramp, one alarm red for the selected district; Inter Tight + Inter, Noto Sans Kannada.
+   LAYOUT: map beside a ranked list, then profile, compare, suggestions, simulator, budget planner, findings. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f7,#141719);--panel:light-dark(#fff,#1d2124);--ink:light-dark(#111517,#eef1f2);--mute:light-dark(#5b6670,#9aa6ae);--line:light-dark(#d5dbe0,#30373c);--acc:#e8251a;--good:light-dark(#0b7a5a,#6fdcb7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans Kannada",system-ui,sans-serif;overflow-x:clip}
+:lang(kn) body,html[lang=kn] body{font-family:"Noto Sans Kannada",Inter,sans-serif}
+h1,h2,h3{font-family:"Inter Tight","Noto Sans Kannada",Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,46px)}h2{font-size:clamp(22px,2.6vw,30px)}h3{font-size:17px}
+.band{padding:clamp(20px,3vw,44px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}.pt0{padding-top:0}
+.mute{color:var(--mute)}.scroll{overflow-x:auto}.small{font-size:13px}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+select,input[type=number]{min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:16px}
+.btn{min-height:44px;padding:10px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600}.btn.ghost{background:none;color:var(--ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.up{color:var(--good)}.down{color:var(--acc)}.est{font-size:11px;font-weight:600;padding:1px 6px;border-radius:999px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);margin-left:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{background:var(--panel);border-bottom:1px solid var(--line)}.top .wrap{display:grid;gap:12px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:none;padding:10px 13px;min-height:44px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.nav{display:flex;gap:16px;overflow-x:auto;font-size:14px;padding-top:4px}.nav a{color:var(--mute);white-space:nowrap}
+</style>
+<header class="band top"><div class="wrap">
+  <div class="ctl" style="justify-content:space-between"><h1 id="headline">Karnataka district development</h1>
+    <div class="seg" id="lang"><button aria-pressed="true" data-l="en">English</button><button aria-pressed="false" data-l="kn">ಕನ್ನಡ</button></div></div>
+  <p class="mute" id="lede" style="margin:0;max-width:72ch">Loading the district data…</p>
+  <div class="ctl"><span class="small mute" data-t="year">Year</span><div class="seg" id="years"></div>
+    <button class="btn ghost" id="play" data-t="play">▶ Play timeline</button>
+    <span class="small mute" data-t="colourBy">Colour map by</span><select id="layer" aria-label="Map layer"></select></div>
+  <nav class="nav"><a href="#map-sec" data-t="navMap">Map</a><a href="#weights" data-t="navWeights">Weights</a><a href="#profile-sec" data-t="navProfile">District</a><a href="#compare" data-t="navCompare">Compare</a><a href="#suggest" data-t="navSuggest">Suggestions</a><a href="#simulator" data-t="navSim">What-if</a><a href="#budget" data-t="navBudget">Budget planner</a><a href="#findings" data-t="navFind">Findings</a><a href="#downloads" data-t="navDl">Downloads</a></nav>
+</div></header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+.map{position:relative}.map svg{width:100%;height:min(72vh,700px);display:block}
+.map path{stroke:var(--panel);stroke-width:.8;cursor:pointer;transition:fill .4s}.map path:hover{stroke:var(--ink);stroke-width:1.6}.map path.sel{stroke:var(--acc);stroke-width:2.6}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 9px;border-radius:6px;font-size:13px;display:none;white-space:nowrap;z-index:2}
+.legend{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:8px}.legend i{flex:1;height:10px;border-radius:5px;max-width:260px}
+.rank{max-height:680px;overflow:auto;display:grid;gap:2px}
+.row{display:grid;grid-template-columns:24px minmax(0,1fr) 54px;gap:8px;align-items:center;padding:6px;border-radius:6px;border:0;background:none;text-align:left;min-height:36px}
+.row:hover,.row.sel{background:color-mix(in srgb,var(--acc) 10%,transparent)}.row.sel{outline:1.5px solid var(--acc)}
+.bar{height:8px;border-radius:4px;margin-top:3px}.row b{font-weight:600;font-size:14px}
+@media(max-width:860px){.main{grid-template-columns:1fr}.rank{max-height:420px}}
+</style>
+<section class="band" id="map-sec"><div class="wrap main">
+  <div class="card map" id="mapbox"><svg id="map" role="img" aria-label="Map of Karnataka districts"></svg><div class="tip" id="tip"></div>
+    <div class="legend"><span id="lgLo" class="num"></span><i id="lgBar"></i><span id="lgHi" class="num"></span></div>
+    <p class="small mute" style="margin:6px 0 0" data-t="mapNote">Click a district on the map or in the list. Boundaries are the 2011 ones: Vijayanagara (formed 2021) sits inside Ballari's shape and is listed separately.</p></div>
+  <div class="card"><h3 id="rankTitle"></h3><p class="small mute" style="margin:2px 0 8px" data-t="rankNote">Number on the right is the score; grey text is the rank range under other reasonable weightings.</p><div class="rank" id="rank"></div></div>
+</div></section>
+
+<style>
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px 20px;margin-top:12px}
+.wgrid label{display:grid;grid-template-columns:minmax(0,1fr) 36px;font-size:14px;gap:2px 8px}.wgrid input{grid-column:1/-1;accent-color:var(--acc);width:100%}
+</style>
+<section class="band pt0" id="weights"><div class="wrap card">
+  <div class="ctl" style="justify-content:space-between"><h2 data-t="weightsTitle">How much should each parameter count?</h2>
+    <div class="seg" id="wpreset"><button aria-pressed="true" data-p="eq" data-t="equal">Equal</button><button aria-pressed="false" data-p="pca" data-t="pca">Data-driven (PCA)</button></div></div>
+  <p class="small mute" style="margin:6px 0 0" data-t="weightsNote">Move a slider to change a parameter's weight; the map, ranks, tiers and simulator update at once. "Data-driven" uses weights from principal component analysis of the nine scores.</p>
+  <div class="wgrid" id="wgrid"></div>
+</div></section>
+
+<style>
+.prof{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px}
+.big{font:700 clamp(44px,6vw,64px)/1 "Inter Tight",sans-serif}.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600;color:#fff}
+.subs{display:grid;gap:8px}.sub{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14px}
+.track{position:relative;height:12px;background:var(--bg);border-radius:6px}.track .f{position:absolute;inset:0 auto 0 0;border-radius:6px}.track .m{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.spark{width:100%;height:96px;display:block}.drv{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:4px 10px;font-size:14px}
+@media(max-width:760px){.prof{grid-template-columns:1fr}.sub{grid-template-columns:minmax(0,118px) minmax(0,1fr) 40px}}
+</style>
+<section class="band pt0" id="profile-sec"><div class="wrap card prof" id="profile"></div></section>
+
+<style>.ctab{width:100%;border-collapse:collapse;font-size:14px}.ctab th,.ctab td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}.ctab th:first-child,.ctab td:first-child{text-align:left}</style>
+<section class="band pt0" id="compare"><div class="wrap card">
+  <div class="ctl" style="justify-content:space-between"><h2 id="cmpTitle"></h2><label class="ctl small"><span data-t="compareWith">Compare with</span><select id="cmpSel"></select></label></div>
+  <div class="scroll" style="margin-top:12px"><table class="ctab" id="cmpTab"></table></div>
+</div></section>
+
+<style>.sug{display:grid;gap:10px}.sg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:10px}.gain{font:700 20px "Inter Tight",sans-serif;color:var(--good)}</style>
+<section class="band pt0" id="suggest"><div class="wrap card">
+  <h2 id="sugTitle"></h2>
+  <p class="mute small" style="margin:6px 0 14px" data-t="sugNote">Each suggestion lifts one indicator to the level of the state's top quarter of districts this year and shows the points that alone would add. Census-2011 and land-cover indicators are not treated as levers.</p>
+  <div class="sug" id="sug"></div><p style="margin:14px 0 0"><button class="btn" id="applyAll" data-t="tryAll">Try all of these in the simulator</button></p>
+</div></section>
+
+<style>
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:24px;align-items:start}.out{position:sticky;top:12px}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.kpi div{border:1px solid var(--line);border-radius:10px;padding:10px}.kpi b{display:block;font:700 24px "Inter Tight",sans-serif}
+.delta{font-size:13px;font-weight:600}
+details{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--panel)}summary{padding:12px 14px;cursor:pointer;font-weight:600;min-height:44px}
+.sl{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:8px 14px;border-top:1px solid var(--line);font-size:14px}.sl input{width:100%;min-height:32px;accent-color:var(--acc)}.sl .v{font-size:13px;color:var(--mute)}
+@media(max-width:860px){.sim{grid-template-columns:1fr}.out{position:static}}
+</style>
+<section class="band pt0" id="simulator"><div class="wrap">
+  <h2 data-t="simTitle">What-if simulator</h2>
+  <p class="mute" style="margin:6px 0 16px;max-width:78ch" data-t="simIntro">Change any indicator for the selected district and see its new score, rank, tier and estimated per-capita income. Other districts stay as they are. Values marked "est." were filled in or corrected during data cleaning.</p>
+  <div class="sim"><div id="sliders"></div>
+    <div class="card out"><h3 id="simName"></h3>
+      <div class="kpi"><div><span class="small mute" data-t="score">Development index</span><b class="num" id="kDdi"></b><span class="delta" id="dDdi"></span></div>
+        <div><span class="small mute" data-t="rank">Rank</span><b class="num" id="kRank"></b><span class="delta" id="dRank"></span></div>
+        <div><span class="small mute" data-t="tier">Tier</span><b id="kTier" style="font-size:16px"></b></div>
+        <div><span class="small mute" data-t="pciEst">Per-capita income (est.)</span><b class="num" id="kPci" style="font-size:19px"></b><span class="delta" id="dPci"></span></div></div>
+      <div class="subs" id="simSubs"></div>
+      <p style="margin:14px 0 0"><button class="btn ghost" id="reset" data-t="reset">Reset all changes</button></p>
+      <p class="small mute" style="margin:10px 0 0" data-t="simCaveat">Income change comes from a ridge model trained across districts (about 12% error on held-out years). Within districts, year-to-year changes in these scores have not shown a clear link to income (see Findings), so treat it as association, not a promise.</p></div></div>
+</div></section>
+
+<style>.bud{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}.ctab input{width:96px;min-height:36px;text-align:right}@media(max-width:860px){.bud{grid-template-columns:1fr}}</style>
+<section class="band pt0" id="budget"><div class="wrap card">
+  <h2 id="budTitle"></h2>
+  <p class="mute small" style="margin:6px 0 14px;max-width:80ch" data-t="budNote">Enter a budget and the planner spends it step by step on whichever government-built item adds the most index points per rupee, up to the state's high end for each indicator. The unit costs are rough illustrative assumptions, not official figures: replace them with your own.</p>
+  <div class="bud"><div>
+      <label class="ctl"><span data-t="budget">Budget (₹ crore)</span><input type="number" id="budIn" value="200" min="0" step="10"></label>
+      <div class="scroll" style="margin-top:12px"><table class="ctab" id="costTab"></table></div></div>
+    <div><button class="btn" id="budGo" data-t="plan">Plan the spending</button><div id="budOut" style="margin-top:14px"></div></div></div>
+</div></section>
+
+<style>.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.fgrid .card h3{margin-bottom:6px}</style>
+<section class="band pt0" id="findings"><div class="wrap">
+  <h2 data-t="findTitle">What the analysis found</h2><div class="fgrid" id="find" style="margin-top:14px"></div>
+</div></section>
+
+<section class="band pt0" id="downloads"><div class="wrap card">
+  <h2 data-t="dlTitle">Downloads</h2>
+  <p class="mute small" style="margin:6px 0 12px" data-t="dlNote">The CSV holds every district's scores for the selected year with your current weights. The PDF is a one-page report on the selected district.</p>
+  <div class="ctl"><button class="btn" id="dlCsv" data-t="dlCsv">Download year data (CSV)</button><button class="btn ghost" id="dlPdf" data-t="dlPdf">Download district report (PDF)</button><span class="small mute" id="dlMsg"></span></div>
+</div></section>
+
+<footer class="band pt0 small mute"><div class="wrap"><p data-t="foot">How the index works: 36 indicators across nine parameters, each turned into a rate per person (using each year's projected population), per area or a share; scaled 0–100 within each year between the 5th and 95th percentile of districts (reversed where lower is better); averaged into nine scores and then into the index with the chosen weights. Dense urban districts can score low on per-person coverage counts. Data: Karnataka at a Glance 2018-19 to 2024-25 (no 2020-21 edition), Directorate of Economics &amp; Statistics. Kannada text is a machine-assisted translation.</p></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const RAMP=["#f2e6cc","#e9c98a","#c9a85a","#7fa58c","#3f7f6e","#123f3b"],TC=["#123f3b","#3f7f6e","#c9a85a","#b5522f"];
+const PN={en:{agriculture:"Agriculture",education:"Education",healthcare:"Healthcare",industry_economy:"Industry & economy",road_transport:"Roads & transport",digital_connectivity:"Digital connectivity",human_capital:"Human capital",energy_environment:"Energy & environment",public_amenities:"Public amenities"},
+ kn:{agriculture:"ಕೃಷಿ",education:"ಶಿಕ್ಷಣ",healthcare:"ಆರೋಗ್ಯ",industry_economy:"ಕೈಗಾರಿಕೆ ಮತ್ತು ಆರ್ಥಿಕತೆ",road_transport:"ರಸ್ತೆ ಮತ್ತು ಸಾರಿಗೆ",digital_connectivity:"ಡಿಜಿಟಲ್ ಸಂಪರ್ಕ",human_capital:"ಮಾನವ ಸಂಪನ್ಮೂಲ",energy_environment:"ಇಂಧನ ಮತ್ತು ಪರಿಸರ",public_amenities:"ಸಾರ್ವಜನಿಕ ಸೌಲಭ್ಯಗಳು"}};
+const KD={"Belagavi":"ಬೆಳಗಾವಿ","Bagalkote":"ಬಾಗಲಕೋಟೆ","Vijayapura":"ವಿಜಯಪುರ","Kalaburagi":"ಕಲಬುರಗಿ","Bidar":"ಬೀದರ್","Raichur":"ರಾಯಚೂರು","Koppal":"ಕೊಪ್ಪಳ","Gadag":"ಗದಗ","Dharwad":"ಧಾರವಾಡ","Uttara Kannada":"ಉತ್ತರ ಕನ್ನಡ","Haveri":"ಹಾವೇರಿ","Ballari":"ಬಳ್ಳಾರಿ","Chitradurga":"ಚಿತ್ರದುರ್ಗ","Davanagere":"ದಾವಣಗೆರೆ","Shivamogga":"ಶಿವಮೊಗ್ಗ","Udupi":"ಉಡುಪಿ","Chikkamagaluru":"ಚಿಕ್ಕಮಗಳೂರು","Tumakuru":"ತುಮಕೂರು","Kolar":"ಕೋಲಾರ","Bengaluru Urban":"ಬೆಂಗಳೂರು ನಗರ","Bengaluru Rural":"ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ","Mandya":"ಮಂಡ್ಯ","Hassan":"ಹಾಸನ","Dakshina Kannada":"ದಕ್ಷಿಣ ಕನ್ನಡ","Kodagu":"ಕೊಡಗು","Mysuru":"ಮೈಸೂರು","Chamarajanagar":"ಚಾಮರಾಜನಗರ","Chikkaballapura":"ಚಿಕ್ಕಬಳ್ಳಾಪುರ","Ramanagara":"ರಾಮನಗರ","Yadgir":"ಯಾದಗಿರಿ","Vijayanagara":"ವಿಜಯನಗರ"};
+const FK={irrigated_share_pct:"ನಿವ್ವಳ ನೀರಾವರಿ ಪ್ರದೇಶ",cropping_intensity_pct:"ಬೆಳೆ ತೀವ್ರತೆ",foodgrain_yield_t_per_ha:"ಆಹಾರಧಾನ್ಯ ಉತ್ಪಾದನೆ",milk_per_1000_pop:"ಹಾಲು ಉತ್ಪಾದನೆ",school_enrolment_per_1000:"ಶಾಲಾ ದಾಖಲಾತಿ",schools_per_lakh:"ಶಾಲೆಗಳು",primary_pupil_teacher_ratio:"ಪ್ರಾಥಮಿಕ ವಿದ್ಯಾರ್ಥಿ-ಶಿಕ್ಷಕ ಅನುಪಾತ",literacy_rate_2011:"ಸಾಕ್ಷರತಾ ದರ (2011)",engineering_students_per_lakh:"ಎಂಜಿನಿಯರಿಂಗ್ ವಿದ್ಯಾರ್ಥಿಗಳು",immunisation_per_1000:"ಲಸಿಕೆ ಪಡೆದ ಮಕ್ಕಳು",measles_coverage_ratio:"ದಡಾರ ಲಸಿಕೆ ವ್ಯಾಪ್ತಿ",factories_per_lakh:"ಕಾರ್ಖಾನೆಗಳು",factory_workers_per_1000:"ಕಾರ್ಖಾನೆ ಕಾರ್ಮಿಕರು",ssi_units_per_lakh:"ಸಣ್ಣ ಕೈಗಾರಿಕೆಗಳು",bank_branches_per_lakh:"ಬ್ಯಾಂಕ್ ಶಾಖೆಗಳು",bank_deposits_per_capita_rs:"ಬ್ಯಾಂಕ್ ಠೇವಣಿ",credit_deposit_ratio_pct:"ಸಾಲ-ಠೇವಣಿ ಅನುಪಾತ",highway_km_per_100km2:"ಹೆದ್ದಾರಿ ಮತ್ತು ಜಿಲ್ಲಾ ರಸ್ತೆಗಳು",rural_road_km_per_100km2:"ಗ್ರಾಮೀಣ ರಸ್ತೆಗಳು",pct_habitations_all_weather_road:"ಸರ್ವಋತು ರಸ್ತೆ ಸಂಪರ್ಕ",railway_km_per_100km2:"ರೈಲು ಮಾರ್ಗ",mobiles_per_1000:"ಮೊಬೈಲ್ ಸಂಪರ್ಕಗಳು",internet_per_1000:"ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕಗಳು",landlines_per_1000:"ಸ್ಥಿರ ದೂರವಾಣಿ",post_offices_per_lakh:"ಅಂಚೆ ಕಚೇರಿಗಳು",non_agri_worker_share:"ಕೃಷಿಯೇತರ ಕಾರ್ಮಿಕರ ಪಾಲು (2011)",main_worker_share:"ಪ್ರಧಾನ ಕಾರ್ಮಿಕರ ಪಾಲು (2011)",female_literacy_2011:"ಮಹಿಳಾ ಸಾಕ್ಷರತೆ (2011)",electricity_kwh_per_capita:"ವಿದ್ಯುತ್ ಬಳಕೆ",electricity_consumers_per_1000:"ವಿದ್ಯುತ್ ಸಂಪರ್ಕಗಳು",forest_cover_pct:"ಅರಣ್ಯ ವ್ಯಾಪ್ತಿ",anganwadis_per_lakh:"ಅಂಗನವಾಡಿ ಕೇಂದ್ರಗಳು",pct_habitations_50lpcd_water:"50 ಲೀ./ದಿನಕ್ಕಿಂತ ಹೆಚ್ಚು ನೀರು",police_stations_per_lakh:"ಪೊಲೀಸ್ ಠಾಣೆಗಳು",ration_shops_per_lakh:"ಪಡಿತರ ಅಂಗಡಿಗಳು",piped_water_schemes_per_lakh:"ಕೊಳವೆ ನೀರು ಯೋಜನೆಗಳು"};
+const TX={en:{},kn:{year:"ವರ್ಷ",play:"▶ ಕಾಲರೇಖೆ ಪ್ಲೇ",pause:"❚❚ ನಿಲ್ಲಿಸು",colourBy:"ನಕ್ಷೆ ಬಣ್ಣ",navMap:"ನಕ್ಷೆ",navWeights:"ತೂಕ",navProfile:"ಜಿಲ್ಲೆ",navCompare:"ಹೋಲಿಕೆ",navSuggest:"ಸಲಹೆಗಳು",navSim:"ಏನಾದರೆ",navBudget:"ಬಜೆಟ್ ಯೋಜಕ",navFind:"ಫಲಿತಾಂಶಗಳು",navDl:"ಡೌನ್‌ಲೋಡ್",
+ mapNote:"ನಕ್ಷೆಯಲ್ಲಿ ಅಥವಾ ಪಟ್ಟಿಯಲ್ಲಿ ಜಿಲ್ಲೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ. ಗಡಿಗಳು 2011ರವು: ವಿಜಯನಗರ (2021ರಲ್ಲಿ ರಚನೆ) ಬಳ್ಳಾರಿಯ ಆಕಾರದೊಳಗಿದೆ.",rankNote:"ಬಲಭಾಗದ ಸಂಖ್ಯೆ ಅಂಕ; ಬೂದು ಪಠ್ಯ ಇತರ ತೂಕಗಳಲ್ಲಿ ಶ್ರೇಣಿ ವ್ಯಾಪ್ತಿ.",weightsTitle:"ಪ್ರತಿ ಅಂಶಕ್ಕೆ ಎಷ್ಟು ತೂಕ?",equal:"ಸಮಾನ",pca:"ದತ್ತಾಂಶ ಆಧಾರಿತ (PCA)",weightsNote:"ಸ್ಲೈಡರ್ ಸರಿಸಿ ತೂಕ ಬದಲಿಸಿ; ನಕ್ಷೆ, ಶ್ರೇಣಿ, ಹಂತ ಮತ್ತು ಸಿಮ್ಯುಲೇಟರ್ ತಕ್ಷಣ ಬದಲಾಗುತ್ತವೆ.",compareWith:"ಇದರೊಂದಿಗೆ ಹೋಲಿಸಿ",sugNote:"ಪ್ರತಿ ಸಲಹೆ ಒಂದು ಸೂಚಕವನ್ನು ರಾಜ್ಯದ ಮೇಲಿನ ಕಾಲುಭಾಗದ ಮಟ್ಟಕ್ಕೆ ಏರಿಸುತ್ತದೆ ಮತ್ತು ಅದರಿಂದ ಸೇರುವ ಅಂಕಗಳನ್ನು ತೋರಿಸುತ್ತದೆ.",tryAll:"ಇವೆಲ್ಲವನ್ನೂ ಸಿಮ್ಯುಲೇಟರ್‌ನಲ್ಲಿ ಪ್ರಯತ್ನಿಸಿ",simTitle:"ಏನಾದರೆ ಸಿಮ್ಯುಲೇಟರ್",simIntro:"ಆಯ್ದ ಜಿಲ್ಲೆಯ ಯಾವುದೇ ಸೂಚಕ ಬದಲಿಸಿ ಹೊಸ ಅಂಕ, ಶ್ರೇಣಿ, ಹಂತ ಮತ್ತು ಅಂದಾಜು ತಲಾ ಆದಾಯ ನೋಡಿ. \"est.\" ಗುರುತಿನ ಮೌಲ್ಯಗಳು ಸ್ವಚ್ಛಗೊಳಿಸುವಾಗ ತುಂಬಿದ ಅಥವಾ ತಿದ್ದಿದವು.",score:"ಅಭಿವೃದ್ಧಿ ಸೂಚ್ಯಂಕ",rank:"ಶ್ರೇಣಿ",tier:"ಹಂತ",pciEst:"ತಲಾ ಆದಾಯ (ಅಂದಾಜು)",reset:"ಎಲ್ಲ ಬದಲಾವಣೆ ರದ್ದು",simCaveat:"ಆದಾಯ ಬದಲಾವಣೆ ಜಿಲ್ಲೆಗಳಾದ್ಯಂತ ತರಬೇತಿ ಪಡೆದ ಮಾದರಿಯಿಂದ ಬರುತ್ತದೆ; ಇದು ಸಂಬಂಧ, ಖಾತರಿ ಅಲ್ಲ.",budNote:"ಬಜೆಟ್ ನಮೂದಿಸಿ; ಯೋಜಕ ಪ್ರತಿ ರೂಪಾಯಿಗೆ ಹೆಚ್ಚು ಅಂಕ ಸೇರಿಸುವ ಸರ್ಕಾರಿ ಕಾಮಗಾರಿಗೆ ಹಂತ ಹಂತವಾಗಿ ಖರ್ಚು ಮಾಡುತ್ತದೆ. ಘಟಕ ವೆಚ್ಚಗಳು ಸ್ಥೂಲ ಊಹೆಗಳು, ಅಧಿಕೃತವಲ್ಲ.",budget:"ಬಜೆಟ್ (₹ ಕೋಟಿ)",plan:"ಖರ್ಚು ಯೋಜಿಸಿ",findTitle:"ವಿಶ್ಲೇಷಣೆಯ ಫಲಿತಾಂಶಗಳು",dlTitle:"ಡೌನ್‌ಲೋಡ್‌ಗಳು",dlNote:"CSV ಆಯ್ದ ವರ್ಷದ ಎಲ್ಲ ಜಿಲ್ಲೆಗಳ ಅಂಕಗಳು; PDF ಆಯ್ದ ಜಿಲ್ಲೆಯ ವರದಿ.",dlCsv:"ವರ್ಷದ ದತ್ತಾಂಶ (CSV)",dlPdf:"ಜಿಲ್ಲಾ ವರದಿ (PDF)",foot:"ಸೂಚ್ಯಂಕ: ಒಂಬತ್ತು ಅಂಶಗಳಲ್ಲಿ 36 ಸೂಚಕಗಳು, ಪ್ರತಿ ವರ್ಷ 0–100ಕ್ಕೆ ಮಾಪನ, ಆಯ್ದ ತೂಕಗಳೊಂದಿಗೆ ಸರಾಸರಿ. ದತ್ತಾಂಶ: ಕರ್ನಾಟಕ ಒಂದು ನೋಟ 2018-19 ರಿಂದ 2024-25. ಕನ್ನಡ ಪಠ್ಯ ಯಂತ್ರ-ಸಹಾಯಿತ ಅನುವಾದ."}};
+const TN={en:["Tier 1 · Most developed","Tier 2 · Developing","Tier 3 · Lagging","Tier 4 · Least developed"],kn:["ಹಂತ 1 · ಹೆಚ್ಚು ಅಭಿವೃದ್ಧಿ","ಹಂತ 2 · ಅಭಿವೃದ್ಧಿಶೀಲ","ಹಂತ 3 · ಹಿಂದುಳಿದ","ಹಂತ 4 · ಅತಿ ಹಿಂದುಳಿದ"]};
+let D,year,layer="ddi",sel=null,cmp="__state",changes={},lang="en",W=null,timer=null;
+const L=(en,kn)=>lang==="kn"?kn:en, dn=d=>lang==="kn"&&KD[d]?KD[d]:d, pn=p=>PN[lang][p], fl=i=>lang==="kn"&&FK[D.features[i].id]?FK[D.features[i].id]:D.features[i].label;
+const fmt=v=>v==null||isNaN(v)?"–":(Math.abs(v)>=1000?Math.round(v).toLocaleString("en-IN"):Math.abs(v)>=10?v.toFixed(1):v.toFixed(2));
+const rs=v=>"₹"+Math.round(v).toLocaleString("en-IN");
+function col(t){t=Math.max(0,Math.min(1,t||0));const i=Math.min(RAMP.length-2,Math.floor(t*(RAMP.length-1))),f=t*(RAMP.length-1)-i,h=(s,k)=>parseInt(s.substr(1+2*k,2),16),a=RAMP[i],b=RAMP[i+1];return `rgb(${[0,1,2].map(k=>Math.round(h(a,k)+(h(b,k)-h(a,k))*f)).join(",")})`}
+const rowsY=()=>D.rows.filter(r=>r.y===year),row=d=>D.rows.find(r=>r.y===year&&r.d===d);
+const wsum=()=>W.reduce((a,b)=>a+b,0)||1, idx=sub=>sub.reduce((a,v,i)=>a+v*W[i],0)/wsum();
+function scaled(i,v){const [lo,hi]=D.bounds[year][D.features[i].id];const s=hi>lo?(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo)*100:50;return D.features[i].hib?s:100-s}
+const PI=()=>D.params.map(p=>D.features.map((f,i)=>f.p===p?i:-1).filter(i=>i>=0));
+function score(x){const sub=PI().map(ii=>ii.reduce((a,i)=>a+scaled(i,x[i]),0)/ii.length);return{sub,ddi:idx(sub)}}
+const tierOf=v=>v>=D.tierCuts[0]?0:v>=D.tierCuts[1]?1:v>=D.tierCuts[2]?2:3;
+const ridge=x=>{const r=D.ridge;return r.b+x.reduce((a,v,i)=>a+r.coef[i]*(v-r.mean[i])/r.std[i],0)};
+const val=r=>layer==="ddi"?idx(r.sub):r.sub[D.params.indexOf(layer)];
+const sorted=()=>rowsY().slice().sort((a,b)=>val(b)-val(a)), rankOf=d=>rowsY().slice().sort((a,b)=>idx(b.sub)-idx(a.sub)).findIndex(x=>x.d===d)+1;
+const med=a=>{a=[...a].sort((p,q)=>p-q);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
+const quant=(a,q)=>{a=[...a].sort((p,q2)=>p-q2);const k=(a.length-1)*q,f=Math.floor(k);return a[f]+(a[Math.min(f+1,a.length-1)]-a[f])*(k-f)};
+const T=k=>TX[lang][k];
+function i18n(){document.documentElement.lang=lang;document.querySelectorAll("[data-t]").forEach(e=>{if(!e.dataset.en)e.dataset.en=e.textContent;e.textContent=T(e.dataset.t)||e.dataset.en});
+  $("play").textContent=timer?L("❚❚ Pause","❚❚ ನಿಲ್ಲಿಸು"):L("▶ Play timeline",T("play"));
+  $("layer").innerHTML=`<option value="ddi">${L("Overall development index","ಒಟ್ಟು ಅಭಿವೃದ್ಧಿ ಸೂಚ್ಯಂಕ")}</option>`+D.params.map(p=>`<option value="${p}">${pn(p)}</option>`).join("");$("layer").value=layer}
+
+function drawMap(){const m=D.map,s=$("map"),rs_=rowsY(),vs=rs_.map(val),lo=Math.min(...vs),hi=Math.max(...vs);
+  s.setAttribute("viewBox",`0 0 ${m.w} ${m.h}`);
+  if(!s.childElementCount)s.innerHTML=Object.entries(m.paths).map(([d,p])=>`<path d="${p}" data-d="${esc(d)}"></path>`).join("");
+  s.querySelectorAll("path").forEach(p=>{const d=p.dataset.d,r=row(d);p.setAttribute("fill",r?col((val(r)-lo)/(hi-lo||1)):"#ccc");p.classList.toggle("sel",d===sel||(sel==="Vijayanagara"&&d==="Ballari"));
+    p.onmousemove=e=>{const b=$("mapbox").getBoundingClientRect(),tip=$("tip");tip.textContent=`${dn(d)}${d==="Ballari"&&year>="2021"?L(" (shape incl. Vijayanagara)"," (ವಿಜಯನಗರ ಸೇರಿ)"):""} · ${val(r).toFixed(1)} · #${sorted().findIndex(x=>x.d===d)+1}`;tip.style.display="block";tip.style.left=Math.min(e.clientX-b.left+12,b.width-230)+"px";tip.style.top=(e.clientY-b.top+12)+"px"};
+    p.onmouseleave=()=>$("tip").style.display="none";p.onclick=()=>select(d)});
+  $("lgLo").textContent=lo.toFixed(0);$("lgHi").textContent=hi.toFixed(0);$("lgBar").style.background=`linear-gradient(90deg,${RAMP.join(",")})`}
+function drawRank(){const rs_=sorted(),hi=Math.max(...rs_.map(val));
+  $("rankTitle").textContent=`${layer==="ddi"?L("Development index","ಅಭಿವೃದ್ಧಿ ಸೂಚ್ಯಂಕ"):pn(layer)}, ${year}`;
+  $("rank").innerHTML=rs_.map((r,i)=>`<button class="row ${r.d===sel?"sel":""}" data-d="${esc(r.d)}"><span class="num small mute">${i+1}</span><span><b>${esc(dn(r.d))}</b> ${layer==="ddi"&&r.rr?`<span class="small mute">(${r.rr[0]}–${r.rr[1]})</span>`:""}<div class="bar" style="width:${val(r)/hi*100}%;background:${TC[tierOf(idx(r.sub))]}"></div></span><span class="num" style="text-align:right">${val(r).toFixed(1)}</span></button>`).join("");
+  $("rank").querySelectorAll(".row").forEach(b=>b.onclick=()=>select(b.dataset.d))}
+function drawWeights(){$("wgrid").innerHTML=D.params.map((p,i)=>`<label>${pn(p)}<span class="num" id="wv${i}">${W[i].toFixed(1)}</span><input type="range" min="0" max="3" step="0.1" value="${W[i]}" id="w${i}" aria-label="${pn(p)}"></label>`).join("");
+  D.params.forEach((p,i)=>$("w"+i).oninput=e=>{W[i]=+e.target.value;$("wv"+i).textContent=W[i].toFixed(1);preset(null);refresh(false)})}
+function preset(k){$("wpreset").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===k));
+  if(k){W=k==="eq"?D.params.map(()=>1):D.pcaWeights.map(w=>+(w*9).toFixed(2));drawWeights();refresh(false)}}
+
+function drawProfile(){const r=row(sel),rs_=rowsY(),rk=rankOf(sel),t=tierOf(idx(r.sub)),mi=D.params.map((p,i)=>med(rs_.map(x=>x.sub[i])));
+  const hist=D.years.map(y=>D.rows.find(x=>x.y===y&&x.d===sel)).filter(Boolean),fc=(D.forecast[sel]||[]);
+  const pts=hist.map(h=>[+h.y.slice(0,4),idx(h.sub)]),eqShift=idx(r.sub)-r.ddi,fpts=fc.map(f=>[+f[0].slice(0,4),f[1]+eqShift,f[2]+eqShift,f[3]+eqShift]);
+  const all=[...pts.map(p=>p[1]),...fpts.flatMap(f=>[f[2],f[3]])],mn=Math.min(...all)-2,mx=Math.max(...all)+2,x0=2018,x1=2026,Wd=300,H=96,X=v=>8+(v-x0)/(x1-x0)*(Wd-16),Y=v=>H-8-(v-mn)/(mx-mn)*(H-20);
+  const band=fpts.length?`<path d="M${X(pts.at(-1)[0])},${Y(pts.at(-1)[1])} ${fpts.map(f=>`L${X(f[0])},${Y(f[3])}`).join(" ")} ${fpts.slice().reverse().map(f=>`L${X(f[0])},${Y(f[2])}`).join(" ")} Z" fill="currentColor" opacity=".12"/>`:"";
+  const sh=r.shap?r.shap.map((v,i)=>[i,v]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,6):[];
+  $("profile").innerHTML=`<div><h2>${esc(dn(sel))}</h2><p class="mute small" style="margin:4px 0 12px">${year}${sel==="Ballari"&&year>="2021"?L(" · excludes Vijayanagara from 2021-22"," · 2021-22ರಿಂದ ವಿಜಯನಗರ ಹೊರತು"):""}</p>
+    <div class="big num">${idx(r.sub).toFixed(1)}</div><div class="small mute">${L("development index (0–100) · rank","ಅಭಿವೃದ್ಧಿ ಸೂಚ್ಯಂಕ · ಶ್ರೇಣಿ")} ${rk} / ${rs_.length}${r.rr?` · ${L("range under other weights","ಇತರ ತೂಕಗಳಲ್ಲಿ")} ${r.rr[0]}–${r.rr[1]}`:""}</div>
+    <p style="margin:12px 0"><span class="chip" style="background:${TC[t]}">${TN[lang][t]}</span></p>
+    <p class="small" style="margin:0 0 4px"><b>${L("Per-capita income","ತಲಾ ಆದಾಯ")}</b> <span class="num">${r.pci?rs(r.pci):"–"}</span> · <b>${L("Population","ಜನಸಂಖ್ಯೆ")}</b> <span class="num">${r.pop?(r.pop/1e5).toFixed(1)+L(" lakh"," ಲಕ್ಷ"):"–"}</span></p>
+    <svg class="spark" viewBox="0 0 ${Wd} ${H}" preserveAspectRatio="none" aria-label="Index trend and forecast">${band}<polyline fill="none" stroke="currentColor" stroke-width="2" points="${pts.map(p=>X(p[0])+","+Y(p[1])).join(" ")}"/>${fpts.length?`<polyline fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4" points="${X(pts.at(-1)[0])},${Y(pts.at(-1)[1])} ${fpts.map(f=>X(f[0])+","+Y(f[1])).join(" ")}"/>`:""}${pts.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3" fill="${p[0]===+year.slice(0,4)?"#e8251a":"currentColor"}"/>`).join("")}</svg>
+    <div class="small mute" style="display:flex;justify-content:space-between"><span>2018-19</span><span>${L("dashed = forecast to 2026-27 (80% band)","ಡ್ಯಾಶ್ = 2026-27ರವರೆಗೆ ಮುನ್ಸೂಚನೆ")}</span></div></div>
+    <div><h3 style="margin-bottom:10px">${L("Nine parameters","ಒಂಬತ್ತು ಅಂಶಗಳು")} <span class="small mute">(${L("black tick = state median","ಕಪ್ಪು ಗುರುತು = ರಾಜ್ಯ ಮಧ್ಯಮ")})</span></h3><div class="subs">${D.params.map((p,i)=>`<div class="sub"><span>${pn(p)}</span><div class="track"><div class="f" style="width:${r.sub[i]}%;background:${col(r.sub[i]/100)}"></div><div class="m" style="left:${mi[i]}%"></div></div><span class="num" style="text-align:right">${r.sub[i].toFixed(0)}</span></div>`).join("")}</div>
+    ${sh.length?`<h3 style="margin:18px 0 8px">${L("What drives its income estimate","ಆದಾಯ ಅಂದಾಜನ್ನು ಪ್ರಭಾವಿಸುವವು")} <span class="small mute">(SHAP)</span></h3><div class="drv">${sh.map(([i,v])=>`<span>${esc(fl(i))}${r.est.includes(i)?'<span class="est">est.</span>':""}</span><span class="num ${v>0?"up":"down"}" style="text-align:right">${v>0?"+":""}${(100*(Math.exp(v)-1)).toFixed(1)}%</span>`).join("")}</div><p class="small mute" style="margin:6px 0 0">${L("How much each indicator pushes this district's estimated income above or below the state average.","ಪ್ರತಿ ಸೂಚಕ ಈ ಜಿಲ್ಲೆಯ ಅಂದಾಜು ಆದಾಯವನ್ನು ರಾಜ್ಯ ಸರಾಸರಿಗಿಂತ ಎಷ್ಟು ಏರಿಸುತ್ತದೆ/ಇಳಿಸುತ್ತದೆ.")}</p>`:""}</div>`}
+
+function drawCompare(){const rs_=rowsY(),r=row(sel);let o,name;
+  if(cmp==="__state"){name=L("State median","ರಾಜ್ಯ ಮಧ್ಯಮ");o={sub:D.params.map((p,i)=>med(rs_.map(x=>x.sub[i]))),x:D.features.map((f,i)=>med(rs_.map(x=>x.x[i]))),pci:med(rs_.filter(x=>x.pci).map(x=>x.pci))}}
+  else if(cmp==="__t1"){const t1=rs_.filter(x=>tierOf(idx(x.sub))===0);name=L("Tier 1 average","ಹಂತ 1 ಸರಾಸರಿ");const av=a=>a.reduce((p,q)=>p+q,0)/a.length;o={sub:D.params.map((p,i)=>av(t1.map(x=>x.sub[i]))),x:D.features.map((f,i)=>av(t1.map(x=>x.x[i]))),pci:av(t1.filter(x=>x.pci).map(x=>x.pci))}}
+  else{o=row(cmp);name=dn(cmp);if(!o){cmp="__state";return drawCompare()}}
+  $("cmpTitle").textContent=`${dn(sel)} ${L("vs","ವಿರುದ್ಧ")} ${name}`;
+  const opts=[["__state",L("State median","ರಾಜ್ಯ ಮಧ್ಯಮ")],["__t1",L("Tier 1 average","ಹಂತ 1 ಸರಾಸರಿ")],...rs_.map(x=>x.d).filter(d=>d!==sel).sort().map(d=>[d,dn(d)])];
+  $("cmpSel").innerHTML=opts.map(([v,t])=>`<option value="${esc(v)}" ${v===cmp?"selected":""}>${esc(t)}</option>`).join("");
+  const line=(lab,a,b,unit,hib=true)=>{const better=a==null||b==null?"":(hib?a>b:a<b)?"up":a===b?"":"down";return `<tr><td>${esc(lab)}${unit?` <span class="small mute">${esc(unit)}</span>`:""}</td><td class="num ${better}">${fmt(a)}</td><td class="num">${fmt(b)}</td></tr>`};
+  $("cmpTab").innerHTML=`<thead><tr><th></th><th>${esc(dn(sel))}</th><th>${esc(name)}</th></tr></thead><tbody>${line(L("Development index","ಅಭಿವೃದ್ಧಿ ಸೂಚ್ಯಂಕ"),idx(r.sub),idx(o.sub))}${line(L("Per-capita income","ತಲಾ ಆದಾಯ"),r.pci,o.pci,"₹")}
+    ${D.params.map((p,i)=>line(pn(p),r.sub[i],o.sub[i])).join("")}${D.features.map((f,i)=>f.fixed?"":line(fl(i),r.x[i],o.x[i],f.unit,f.hib)).join("")}</tbody>`}
+
+function suggestions(){const r=row(sel),rs_=rowsY(),base=score(r.x).ddi,out=[];
+  D.features.forEach((f,i)=>{if(f.fixed)return;const tgt=quant(rs_.map(x=>x.x[i]),f.hib?.75:.25);if(f.hib?r.x[i]>=tgt:r.x[i]<=tgt)return;const x=r.x.slice();x[i]=tgt;const g=score(x).ddi-base;if(g>0.05)out.push({i,tgt,g})});
+  return out.sort((a,b)=>b.g-a.g).slice(0,6)}
+function drawSug(){const s=suggestions(),r=row(sel);$("sugTitle").textContent=L(`Where ${dn(sel)} can gain most`,`${dn(sel)} ಹೆಚ್ಚು ಲಾಭ ಪಡೆಯಬಹುದಾದ ಕ್ಷೇತ್ರಗಳು`);
+  $("sug").innerHTML=s.length?s.map(o=>{const f=D.features[o.i];return `<div class="sg"><div><b>${f.hib?L("Raise","ಹೆಚ್ಚಿಸಿ:"):L("Bring down","ಕಡಿಮೆ ಮಾಡಿ:")} ${esc(lang==="kn"?fl(o.i):f.label.charAt(0).toLowerCase()+f.label.slice(1))}</b>${r.est.includes(o.i)?'<span class="est">est.</span>':""}<div class="small mute">${L("from","")} <span class="num">${fmt(r.x[o.i])}</span> → <span class="num">${fmt(o.tgt)}</span> ${esc(f.unit)} · ${pn(f.p)}</div></div><div class="gain num">+${o.g.toFixed(1)}</div></div>`}).join(""):`<p class="mute">${L("Already at or above the top-quarter level on every adjustable indicator this year.","ಈ ವರ್ಷ ಎಲ್ಲ ಸೂಚಕಗಳಲ್ಲೂ ಈಗಾಗಲೇ ಮೇಲಿನ ಮಟ್ಟದಲ್ಲಿದೆ.")}</p>`;
+  $("applyAll").onclick=()=>{changes={};s.forEach(o=>changes[o.i]=o.tgt);drawSim();$("simulator").scrollIntoView({behavior:"smooth"})}}
+
+const smax=i=>{const b=D.bounds[year][D.features[i].id][1],v=row(sel).x[i];return +(Math.max(2*v,1.25*b,1e-6)).toPrecision(3)};
+function drawSim(){const r=row(sel);$("simName").textContent=`${dn(sel)}, ${year}`;
+  $("sliders").innerHTML=D.params.map(p=>`<details ${Object.keys(changes).some(i=>D.features[i].p===p)?"open":""}><summary>${pn(p)}</summary>${D.features.map((f,i)=>f.p!==p?"":`<div class="sl"><label for="s${i}">${esc(fl(i))}${r.est.includes(i)?'<span class="est">est.</span>':""}${f.fixed?` <span class="mute small">(${L("fixed","ಸ್ಥಿರ")})</span>`:""}</label><input type="range" id="s${i}" min="0" max="${smax(i)}" step="${smax(i)/400}" value="${i in changes?changes[i]:r.x[i]}" ${f.fixed?"disabled":""}><span class="v" id="v${i}"></span></div>`).join("")}</details>`).join("");
+  D.features.forEach((f,i)=>$("s"+i).oninput=e=>{changes[i]=+e.target.value;update()});update()}
+function evalX(x){const r=row(sel),s=score(x),b=score(r.x),others=rowsY().filter(o=>o.d!==sel).map(o=>idx(o.sub));
+  return{s,b,rk:others.filter(v=>v>s.ddi).length+1,rk0:others.filter(v=>v>b.ddi).length+1,n:others.length+1,pci:r.pci?r.pci*Math.exp(ridge(x)-ridge(r.x)):null}}
+function update(){const r=row(sel),x=r.x.map((v,i)=>i in changes?changes[i]:v);
+  D.features.forEach((f,i)=>{const c=r.x[i]?Math.round((x[i]/r.x[i]-1)*100):0;$("v"+i).textContent=`${fmt(x[i])} ${f.unit}${i in changes&&x[i]!==r.x[i]?(r.x[i]?` (${c>0?"+":""}${c}%)`:` (${L("now 0","ಈಗ 0")})`):""}`});
+  const e=evalX(x),t=tierOf(e.s.ddi),dd=e.s.ddi-e.b.ddi,dp=e.pci&&r.pci?(e.pci/r.pci-1)*100:0;
+  $("kDdi").textContent=e.s.ddi.toFixed(1);$("dDdi").textContent=Math.abs(dd)>.004?`${dd>0?"+":""}${dd.toFixed(1)} ${L("pts","ಅಂಕ")}`:"";$("dDdi").className="delta "+(dd>0?"up":"down");
+  $("kRank").textContent=`${e.rk} / ${e.n}`;$("dRank").textContent=e.rk!==e.rk0?`${e.rk<e.rk0?"▲":"▼"} ${Math.abs(e.rk-e.rk0)}`:"";$("dRank").className="delta "+(e.rk<e.rk0?"up":"down");
+  $("kTier").textContent=TN[lang][t];$("kTier").style.color=TC[t];$("kPci").textContent=e.pci?rs(e.pci):"–";$("dPci").textContent=Math.abs(dp)>=.05?`${dp>0?"+":""}${dp.toFixed(1)}%`:"";$("dPci").className="delta "+(dp>0?"up":"down");
+  $("simSubs").innerHTML=D.params.map((p,i)=>`<div class="sub" style="grid-template-columns:minmax(0,118px) minmax(0,1fr) 40px"><span class="small">${pn(p)}</span><div class="track"><div class="f" style="width:${e.s.sub[i]}%;background:${col(e.s.sub[i]/100)}"></div><div class="m" style="left:${e.b.sub[i]}%"></div></div><span class="num small" style="text-align:right">${e.s.sub[i].toFixed(0)}</span></div>`).join("")}
+
+/* ---- budget planner: unit costs are illustrative assumptions (₹ lakh per unit) ---- */
+const LEVERS=[
+ {f:"schools_per_lakh",en:"New school",kn:"ಹೊಸ ಶಾಲೆ",cost:60,per:r=>1e5/r.pop},
+ {f:"anganwadis_per_lakh",en:"Anganwadi centre",kn:"ಅಂಗನವಾಡಿ ಕೇಂದ್ರ",cost:15,per:r=>1e5/r.pop},
+ {f:"rural_road_km_per_100km2",en:"Rural road (per km)",kn:"ಗ್ರಾಮೀಣ ರಸ್ತೆ (ಕಿ.ಮೀ.)",cost:45,per:r=>100/r.area},
+ {f:"highway_km_per_100km2",en:"District/state road (per km)",kn:"ಜಿಲ್ಲಾ/ರಾಜ್ಯ ರಸ್ತೆ (ಕಿ.ಮೀ.)",cost:250,per:r=>100/r.area},
+ {f:"piped_water_schemes_per_lakh",en:"Piped water scheme",kn:"ಕೊಳವೆ ನೀರು ಯೋಜನೆ",cost:120,per:r=>1e5/r.pop},
+ {f:"police_stations_per_lakh",en:"Police station",kn:"ಪೊಲೀಸ್ ಠಾಣೆ",cost:400,per:r=>1e5/r.pop},
+ {f:"irrigated_share_pct",en:"Irrigation (per hectare)",kn:"ನೀರಾವರಿ (ಹೆಕ್ಟೇರ್)",cost:2,per:r=>100/r.sown},
+ {f:"electricity_consumers_per_1000",en:"Electricity connection",kn:"ವಿದ್ಯುತ್ ಸಂಪರ್ಕ",cost:0.3,per:r=>1000/r.pop}];
+function drawCosts(){$("budTitle").textContent=L(`Budget planner for ${dn(sel)}`,`${dn(sel)} ಬಜೆಟ್ ಯೋಜಕ`);
+  $("costTab").innerHTML=`<thead><tr><th>${L("Item","ವಸ್ತು")}</th><th>${L("Cost per unit (₹ lakh)","ಘಟಕ ವೆಚ್ಚ (₹ ಲಕ್ಷ)")}</th></tr></thead><tbody>${LEVERS.map((l,k)=>`<tr><td>${esc(L(l.en,l.kn))}</td><td><input type="number" min="0" step="any" value="${l.cost}" id="c${k}" aria-label="${esc(l.en)}"></td></tr>`).join("")}</tbody>`;
+  LEVERS.forEach((l,k)=>$("c"+k).onchange=e=>{l.cost=Math.max(0,+e.target.value||0)})}
+function plan(){const r=row(sel),B=(+$("budIn").value||0)*100,fi=Object.fromEntries(D.features.map((f,i)=>[f.id,i])),x=r.x.slice(),units=LEVERS.map(()=>0);let spent=0;
+  const use=LEVERS.map((l,k)=>({...l,k,i:fi[l.f],step:Math.max(1,Math.round(B/150/Math.max(l.cost,1e-6)))})).filter(l=>l.cost>0&&l.i!=null&&isFinite(l.per(r)));
+  for(let it=0;it<2000&&spent<B;it++){const base=score(x).ddi;let best=null;
+    for(const l of use){const c=l.cost*l.step;if(spent+c>B)continue;const hi=D.bounds[year][l.f][1];if(x[l.i]>=hi)continue;const y=x.slice();y[l.i]=Math.min(hi,x[l.i]+l.per(r)*l.step);const g=(score(y).ddi-base)/c;if(g>0&&(!best||g>best.g))best={l,g,v:y[l.i],c}}
+    if(!best)break;x[best.l.i]=best.v;units[best.l.k]+=best.l.step;spent+=best.c}
+  const e=evalX(x),t=tierOf(e.s.ddi);
+  $("budOut").innerHTML=`<div class="kpi"><div><span class="small mute">${L("Index","ಸೂಚ್ಯಂಕ")}</span><b class="num">${e.b.ddi.toFixed(1)} → ${e.s.ddi.toFixed(1)}</b></div><div><span class="small mute">${L("Rank","ಶ್ರೇಣಿ")}</span><b class="num">${e.rk0} → ${e.rk}</b></div><div><span class="small mute">${L("Tier","ಹಂತ")}</span><b style="font-size:15px;color:${TC[t]}">${TN[lang][t]}</b></div><div><span class="small mute">${L("Spent","ಖರ್ಚು")}</span><b class="num">₹${(spent/100).toFixed(1)} ${L("cr","ಕೋ")}</b></div></div>
+   <table class="ctab"><thead><tr><th>${L("Item","ವಸ್ತು")}</th><th>${L("Units","ಘಟಕಗಳು")}</th><th>₹ ${L("crore","ಕೋಟಿ")}</th></tr></thead><tbody>${LEVERS.map((l,k)=>units[k]?`<tr><td>${esc(L(l.en,l.kn))}</td><td class="num">${units[k].toLocaleString("en-IN")}</td><td class="num">${(units[k]*l.cost/100).toFixed(1)}</td></tr>`:"").join("")||`<tr><td colspan="3" class="mute">${L("Nothing affordable adds points at these costs.","ಈ ವೆಚ್ಚಗಳಲ್ಲಿ ಯಾವುದೂ ಅಂಕ ಸೇರಿಸುವುದಿಲ್ಲ.")}</td></tr>`}</tbody></table>
+   <p style="margin:12px 0 0"><button class="btn ghost" id="budSim">${L("Open this plan in the simulator","ಈ ಯೋಜನೆಯನ್ನು ಸಿಮ್ಯುಲೇಟರ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ")}</button></p>`;
+  $("budSim").onclick=()=>{changes={};x.forEach((v,i)=>{if(v!==r.x[i])changes[i]=v});drawSim();$("simulator").scrollIntoView({behavior:"smooth"})}}
+
+function drawFind(){const I=D.insights,m=I.moran.at(-1),best=I.scores.filter(s=>s.test.startsWith("time")).sort((a,b)=>a.mape_pct-b.mape_pct)[0],un=I.scores.filter(s=>s.test.startsWith("unseen")).sort((a,b)=>a.mape_pct-b.mape_pct)[0];
+  const sig=I.fe.filter(f=>f.p_value<0.05);
+  const cards=[[L("Development clusters on the map","ಅಭಿವೃದ್ಧಿ ಭೌಗೋಳಿಕವಾಗಿ ಗುಂಪುಗೂಡುತ್ತದೆ"),L(`Neighbouring districts have similar scores (Moran's I ${m.morans_i}, p ${m.p_value}, ${m.year}). The coast and Malnad form a high cluster; Kalyana Karnataka in the north-east a low one, so regional programmes may work better than district-by-district ones.`,`ನೆರೆಯ ಜಿಲ್ಲೆಗಳ ಅಂಕಗಳು ಹೋಲುತ್ತವೆ (Moran's I ${m.morans_i}). ಕರಾವಳಿ ಮತ್ತು ಮಲೆನಾಡು ಉನ್ನತ ಗುಂಪು; ಕಲ್ಯಾಣ ಕರ್ನಾಟಕ ಕೆಳ ಗುಂಪು.`)],
+   [L("Income model accuracy","ಆದಾಯ ಮಾದರಿಯ ನಿಖರತೆ"),L(`Predicting the two most recent years from earlier ones, the best model (${best.model.replace("_"," ")}) is off by ${best.mape_pct.toFixed(1)}% on average. For districts it has never seen it is off by ${un.mape_pct.toFixed(1)}%.`,`ಇತ್ತೀಚಿನ ಎರಡು ವರ್ಷಗಳಿಗೆ ಸರಾಸರಿ ದೋಷ ${best.mape_pct.toFixed(1)}%; ಕಾಣದ ಜಿಲ್ಲೆಗಳಿಗೆ ${un.mape_pct.toFixed(1)}%.`)],
+   [L("Within districts, no clear income link yet","ಜಿಲ್ಲೆಯೊಳಗೆ ಸ್ಪಷ್ಟ ಸಂಬಂಧ ಇನ್ನೂ ಇಲ್ಲ"),L(`Comparing each district only with itself over time (district and year fixed effects), ${sig.length?sig.length+" parameter(s) showed":"no parameter showed"} a statistically clear link with income over these six years. Cross-district patterns describe how districts differ; they do not yet prove what change would raise income.`,`ಪ್ರತಿ ಜಿಲ್ಲೆಯನ್ನು ಅದರೊಂದಿಗೇ ಹೋಲಿಸಿದಾಗ, ಆರು ವರ್ಷಗಳಲ್ಲಿ ಯಾವುದೇ ಅಂಶ ಆದಾಯದೊಂದಿಗೆ ಸ್ಪಷ್ಟ ಸಂಬಂಧ ತೋರಿಸಿಲ್ಲ.`)],
+   [L("Data-driven weights","ದತ್ತಾಂಶ ಆಧಾರಿತ ತೂಕ"),L(`The first principal component explains ${(I.pcaVar[0]*100).toFixed(0)}% of the variation in the nine scores. It leans on human capital, industry, digital connectivity, energy and education, and gives agriculture and healthcare no weight because they move against the others.`,`ಮೊದಲ ಪ್ರಧಾನ ಘಟಕ ${(I.pcaVar[0]*100).toFixed(0)}% ವ್ಯತ್ಯಾಸ ವಿವರಿಸುತ್ತದೆ.`)],
+   [L("Forecasts","ಮುನ್ಸೂಚನೆಗಳು"),L(`Back-tested on 2023-24 and 2024-25, keeping each district's latest score beat straight-line trends (error ${I.fcMae} points), so the forecast is mostly flat with an 80% band. Scores are relative to other districts each year.`,`ಇತ್ತೀಚಿನ ಅಂಕವನ್ನೇ ಮುಂದುವರಿಸುವುದು ಉತ್ತಮ ಎಂದು ಪರೀಕ್ಷೆ ತೋರಿಸಿದೆ (ದೋಷ ${I.fcMae}).`)],
+   [L("Rank stability","ಶ್ರೇಣಿ ಸ್ಥಿರತೆ"),L("Grey ranges in the ranking show each district's 5th–95th percentile rank across 3,000 random weightings. Narrow ranges are robust; wide ones depend on what you value.","ಶ್ರೇಣಿ ಪಟ್ಟಿಯ ಬೂದು ವ್ಯಾಪ್ತಿ 3,000 ಯಾದೃಚ್ಛಿಕ ತೂಕಗಳಲ್ಲಿ ಶ್ರೇಣಿಯನ್ನು ತೋರಿಸುತ್ತದೆ.")]];
+  $("find").innerHTML=cards.map(([h,p])=>`<div class="card"><h3>${esc(h)}</h3><p class="small" style="margin:0">${esc(p)}</p></div>`).join("")}
+
+async function save(filename,data,mime){const msg=$("dlMsg");msg.textContent="";
+  try{const dl=window.claude?await claude.use("downloads"):null;if(dl){await dl.save({filename,data});msg.textContent=L("Saved.","ಉಳಿಸಲಾಗಿದೆ.");return}}catch(e){msg.textContent=L("Download was declined or unavailable.","ಡೌನ್‌ಲೋಡ್ ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.");return}
+  const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:mime}));const a=document.createElement("a");a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+function csv(){const q=v=>{v=v==null?"":String(v);return /[",\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v};
+  const head=["year","district","development_index","rank","tier",...D.params.map(p=>p+"_index"),"per_capita_income_rs",...D.features.map(f=>f.id)];
+  const rs_=rowsY().slice().sort((a,b)=>idx(b.sub)-idx(a.sub));return [head.join(","),...rs_.map((r,k)=>[year,r.d,idx(r.sub).toFixed(2),k+1,TN.en[tierOf(idx(r.sub))],...r.sub.map(v=>v.toFixed(2)),r.pci??"",...r.x.map(v=>v==null?"":+v.toFixed(4))].map(q).join(","))].join("\n")}
+async function pdf(){const msg=$("dlMsg");try{if(!window.jspdf){msg.textContent=L("Loading PDF tool…","PDF ಉಪಕರಣ ಲೋಡ್…");await new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";s.onload=ok;s.onerror=no;document.head.append(s)})}
+  const {jsPDF}=window.jspdf,doc=new jsPDF({unit:"pt",format:"a4"}),r=row(sel),s=suggestions();let y=56;const P=(t,sz=11,b=false)=>{doc.setFont("helvetica",b?"bold":"normal");doc.setFontSize(sz);doc.splitTextToSize(t,500).forEach(l=>{doc.text(l,48,y);y+=sz*1.35})};
+  P(`${sel} - district development report, ${year}`,18,true);y+=6;P(`Development index ${idx(r.sub).toFixed(1)} / 100 · rank ${rankOf(sel)} of ${rowsY().length} · ${TN.en[tierOf(idx(r.sub))]}`,12);
+  P(`Per-capita income: ${r.pci?"Rs "+Math.round(r.pci).toLocaleString("en-IN"):"n/a"} · Population: ${r.pop?(r.pop/1e5).toFixed(1)+" lakh":"n/a"}`);y+=8;P("Nine parameter scores (0-100)",13,true);
+  D.params.map((p,i)=>`${PN.en[p]}: ${r.sub[i].toFixed(0)}`).forEach(t=>P(t));y+=8;P("Largest gains available",13,true);
+  (s.length?s:[]).forEach(o=>{const f=D.features[o.i];P(`${f.hib?"Raise":"Lower"} ${f.label} from ${fmt(r.x[o.i])} to ${fmt(o.tgt)} ${f.unit}: +${o.g.toFixed(1)} points`)});
+  y+=8;P("Weights used: "+D.params.map((p,i)=>`${PN.en[p]} ${W[i].toFixed(1)}`).join(", "),9);P("Source: Karnataka at a Glance 2018-19 to 2024-25; index and models from the Karnataka District Development project.",9);
+  await save(`${sel.replace(/\s+/g,"_")}_${year}_report.pdf`,doc.output("blob"),"application/pdf")}catch(e){msg.textContent=L("Could not build the PDF here.","PDF ರಚಿಸಲಾಗಲಿಲ್ಲ.")}}
+
+function refresh(full=true){drawMap();drawRank();drawProfile();drawCompare();drawSug();if(full)drawSim();else update();drawCosts();$("budOut").innerHTML="";
+  const rs_=rowsY().slice().sort((a,b)=>idx(b.sub)-idx(a.sub));
+  $("headline").textContent=L(`${rs_[0].d} leads Karnataka's development index in ${year}; ${rs_.at(-1).d} trails`,`${year}ರಲ್ಲಿ ${dn(rs_[0].d)} ಮುಂದು; ${dn(rs_.at(-1).d)} ಹಿಂದೆ`);
+  $("lede").textContent=L(`Top: ${rs_.slice(0,3).map(r=>r.d).join(", ")}. Bottom: ${rs_.slice(-3).map(r=>r.d).join(", ")}. Each district is scored 0–100 on ${D.features.length} indicators across nine parameters; change the weights, compare districts, test what-if changes or plan a budget below.`,`ಮೇಲೆ: ${rs_.slice(0,3).map(r=>dn(r.d)).join(", ")}. ಕೆಳಗೆ: ${rs_.slice(-3).map(r=>dn(r.d)).join(", ")}. ಪ್ರತಿ ಜಿಲ್ಲೆಗೆ ಒಂಬತ್ತು ಅಂಶಗಳ ${D.features.length} ಸೂಚಕಗಳ ಆಧಾರದಲ್ಲಿ 0–100 ಅಂಕ.`)}
+function select(d){sel=d;changes={};try{localStorage.setItem("kdd-sel",d)}catch(e){}refresh()}
+function setYear(y){year=y;if(!row(sel))sel=rowsY()[0].d;$("years").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.textContent===y));changes={};refresh()}
+
+fetch("data.json").then(r=>r.json()).then(j=>{D=j;W=D.params.map(()=>1);
+  $("years").innerHTML=D.years.map(y=>`<button aria-pressed="false">${y}</button>`).join("");$("years").querySelectorAll("button").forEach(b=>b.onclick=()=>{stop();setYear(b.textContent)});
+  $("layer").onchange=e=>{layer=e.target.value;drawMap();drawRank()};$("reset").onclick=()=>{changes={};drawSim()};
+  $("wpreset").querySelectorAll("button").forEach(b=>b.onclick=()=>preset(b.dataset.p));
+  $("cmpSel").onchange=e=>{cmp=e.target.value;drawCompare()};$("budGo").onclick=plan;
+  $("lang").querySelectorAll("button").forEach(b=>b.onclick=()=>{lang=b.dataset.l;$("lang").querySelectorAll("button").forEach(c=>c.setAttribute("aria-pressed",c===b));try{localStorage.setItem("kdd-lang",lang)}catch(e){}i18n();drawWeights();drawFind();refresh()});
+  $("play").onclick=()=>{if(timer){stop();return}let k=0;setYear(D.years[0]);timer=setInterval(()=>{k++;if(k>=D.years.length){stop();return}setYear(D.years[k])},1600);i18n()};
+  $("dlCsv").onclick=()=>save(`karnataka_districts_${year}.csv`,csv(),"text/csv");$("dlPdf").onclick=pdf;
+  let s0=null,l0=null;try{s0=localStorage.getItem("kdd-sel");l0=localStorage.getItem("kdd-lang")}catch(e){}
+  if(l0==="kn"){lang="kn";$("lang").querySelectorAll("button").forEach(c=>c.setAttribute("aria-pressed",c.dataset.l==="kn"))}
+  sel=s0&&D.rows.some(r=>r.d===s0)?s0:"Raichur";i18n();drawWeights();drawFind();setYear(D.years.at(-1))
+}).catch(e=>{$("lede").textContent="Could not load data.json. Serve this folder with a web server (python -m http.server) and reload."});
+function stop(){if(timer){clearInterval(timer);timer=null;i18n()}}
+}
+</script>
+</body></html>

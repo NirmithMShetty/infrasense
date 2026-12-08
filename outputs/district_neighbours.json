@@ -1,0 +1,196 @@
+{
+ "Bagalkote": [
+  "Belagavi",
+  "Gadag",
+  "Koppal",
+  "Raichur",
+  "Vijayapura"
+ ],
+ "Ballari": [
+  "Chitradurga",
+  "Davanagere",
+  "Gadag",
+  "Haveri",
+  "Koppal",
+  "Raichur"
+ ],
+ "Belagavi": [
+  "Bagalkote",
+  "Dharwad",
+  "Gadag",
+  "Uttara Kannada",
+  "Vijayapura"
+ ],
+ "Bengaluru Rural": [
+  "Bengaluru Urban",
+  "Chikkaballapura",
+  "Kolar",
+  "Ramanagara",
+  "Tumakuru"
+ ],
+ "Bengaluru Urban": [
+  "Bengaluru Rural",
+  "Kolar",
+  "Ramanagara"
+ ],
+ "Bidar": [
+  "Kalaburagi"
+ ],
+ "Chamarajanagar": [
+  "Mandya",
+  "Mysuru",
+  "Ramanagara"
+ ],
+ "Chikkaballapura": [
+  "Bengaluru Rural",
+  "Kolar",
+  "Tumakuru"
+ ],
+ "Chikkamagaluru": [
+  "Chitradurga",
+  "Dakshina Kannada",
+  "Davanagere",
+  "Hassan",
+  "Shivamogga",
+  "Tumakuru",
+  "Udupi"
+ ],
+ "Chitradurga": [
+  "Ballari",
+  "Chikkamagaluru",
+  "Davanagere",
+  "Tumakuru"
+ ],
+ "Dakshina Kannada": [
+  "Chikkamagaluru",
+  "Hassan",
+  "Kodagu",
+  "Udupi"
+ ],
+ "Davanagere": [
+  "Ballari",
+  "Chikkamagaluru",
+  "Chitradurga",
+  "Haveri",
+  "Shivamogga"
+ ],
+ "Dharwad": [
+  "Belagavi",
+  "Gadag",
+  "Haveri",
+  "Uttara Kannada"
+ ],
+ "Gadag": [
+  "Bagalkote",
+  "Ballari",
+  "Belagavi",
+  "Dharwad",
+  "Haveri",
+  "Koppal"
+ ],
+ "Hassan": [
+  "Chikkamagaluru",
+  "Dakshina Kannada",
+  "Kodagu",
+  "Mandya",
+  "Mysuru",
+  "Tumakuru"
+ ],
+ "Haveri": [
+  "Ballari",
+  "Davanagere",
+  "Dharwad",
+  "Gadag",
+  "Shivamogga",
+  "Uttara Kannada"
+ ],
+ "Kalaburagi": [
+  "Bidar",
+  "Vijayapura",
+  "Yadgir"
+ ],
+ "Kodagu": [
+  "Dakshina Kannada",
+  "Hassan",
+  "Mysuru"
+ ],
+ "Kolar": [
+  "Bengaluru Rural",
+  "Bengaluru Urban",
+  "Chikkaballapura"
+ ],
+ "Koppal": [
+  "Bagalkote",
+  "Ballari",
+  "Gadag",
+  "Raichur"
+ ],
+ "Mandya": [
+  "Chamarajanagar",
+  "Hassan",
+  "Mysuru",
+  "Ramanagara",
+  "Tumakuru"
+ ],
+ "Mysuru": [
+  "Chamarajanagar",
+  "Hassan",
+  "Kodagu",
+  "Mandya"
+ ],
+ "Raichur": [
+  "Bagalkote",
+  "Ballari",
+  "Koppal",
+  "Vijayapura",
+  "Yadgir"
+ ],
+ "Ramanagara": [
+  "Bengaluru Rural",
+  "Bengaluru Urban",
+  "Chamarajanagar",
+  "Mandya",
+  "Tumakuru"
+ ],
+ "Shivamogga": [
+  "Chikkamagaluru",
+  "Davanagere",
+  "Haveri",
+  "Udupi",
+  "Uttara Kannada"
+ ],
+ "Tumakuru": [
+  "Bengaluru Rural",
+  "Chikkaballapura",
+  "Chikkamagaluru",
+  "Chitradurga",
+  "Hassan",
+  "Mandya",
+  "Ramanagara"
+ ],
+ "Udupi": [
+  "Chikkamagaluru",
+  "Dakshina Kannada",
+  "Shivamogga",
+  "Uttara Kannada"
+ ],
+ "Uttara Kannada": [
+  "Belagavi",
+  "Dharwad",
+  "Haveri",
+  "Shivamogga",
+  "Udupi"
+ ],
+ "Vijayapura": [
+  "Bagalkote",
+  "Belagavi",
+  "Kalaburagi",
+  "Raichur",
+  "Yadgir"
+ ],
+ "Yadgir": [
+  "Kalaburagi",
+  "Raichur",
+  "Vijayapura"
+ ]
+}

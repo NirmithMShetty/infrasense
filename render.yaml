@@ -1,0 +1,15 @@
+# Render.com blueprint: New > Blueprint > pick this repo. Free plan sleeps when idle.
+services:
+  - type: web
+    name: karnataka-ddi-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /years
+  - type: web
+    name: karnataka-ddi-dashboard
+    runtime: static
+    staticPublishPath: dashboard
+    buildCommand: "echo static"
+databases:
+  - name: karnataka-ddi-db
+    plan: free

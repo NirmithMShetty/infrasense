@@ -1,0 +1,140 @@
+parameter,column,unit,description,source_table_in_report,source_column_code_by_edition,non_missing_cells
+agriculture,net_sown_area_ha,hectares,Net area sown,Land Utilization,2018-19: 168; 2019-20: 349; 2021-22: 398; 2022-23..2024-25: 398,182/184
+agriculture,area_sown_more_than_once_ha,hectares,Area sown more than once,Land Utilization,2018-19: 169; 2019-20: 350; 2021-22: 399; 2022-23..2024-25: 399,180/184
+agriculture,total_cropped_area_ha,hectares,Total (gross) cropped area,Land Utilization,2018-19: 170; 2019-20: 351; 2021-22: 400; 2022-23..2024-25: 400,182/184
+agriculture,fallow_land_total_ha,hectares,Fallow land (current + other),Land Utilization,2018-19: 167; 2019-20: 348; 2021-22: 397; 2022-23..2024-25: 397,182/184
+agriculture,gross_irrigated_area_ha,hectares,"Gross area irrigated, all sources",Gross and Net Area Irrigated,2018-19: 188; 2019-20: 370; 2021-22: 49; 2022-23..2024-25: 419,184/184
+agriculture,net_irrigated_area_ha,hectares,"Net area irrigated, all sources",Gross and Net Area Irrigated,2018-19: 189; 2019-20: 371; 2021-22: 50; 2022-23..2024-25: 420,184/184
+agriculture,rice_production_t,tonnes,Rice production,Production of Important Crops,2018-19: 223; 2019-20: 448; 2021-22: 507; 2022-23..2024-25: 507,184/184
+agriculture,maize_production_t,tonnes,Maize production,Production of Important Crops,2018-19: 226; 2019-20: 451; 2021-22: 510; 2022-23..2024-25: 510,184/184
+agriculture,ragi_production_t,tonnes,Ragi production,Production of Important Crops,2018-19: 227; 2019-20: 452; 2021-22: 511; 2022-23..2024-25: 511,182/184
+agriculture,cereals_production_t,tonnes,Total cereals production,Production of Important Crops,2018-19: 230; 2019-20: 455; 2021-22: 514; 2022-23..2024-25: 514,184/184
+agriculture,pulses_production_t,tonnes,Total pulses production,Production of Important Crops,2018-19: 239; 2019-20: 464; 2021-22: 523; 2022-23..2024-25: 523,184/184
+agriculture,foodgrains_production_t,tonnes,Total food grains production,Production of Important Crops,2018-19: 240; 2019-20: 465; 2021-22: 524; 2022-23..2024-25: 524,184/184
+agriculture,oilseeds_production_t,tonnes,Total oilseeds production,Production of Important Oil Seeds,2018-19: 249; 2019-20: 475; 2021-22: 534; 2022-23..2024-25: 534,184/184
+agriculture,cotton_production,as printed (bales/tonnes),Cotton production,Production of Commercial Crops,2018-19: 250; 2019-20: 476; 2021-22: 535; 2022-23..2024-25: 535,184/184
+agriculture,sugarcane_production_t,tonnes,Sugarcane production,Production of Commercial Crops,2018-19: 251; 2019-20: 477; 2021-22: 536; 2022-23..2024-25: 536,184/184
+agriculture,artificial_inseminations,number,Artificial inseminations done,Artificial Insemination and Dairy Production,2018-19: 377; 2019-20: 817; 2021-22: 893; 2022-23..2024-25: 893,184/184
+agriculture,milk_production,'000 tonnes (as printed),Milk production,Artificial Insemination and Dairy Production,2018-19: 378; 2019-20: 818; 2021-22: 894; 2022-23..2024-25: 894,184/184
+agriculture,egg_production,lakh (as printed),Egg production,Artificial Insemination and Dairy Production,2018-19: 379; 2019-20: 819; 2021-22: 896; 2022-23..2024-25: 896,184/184
+agriculture,fish_catch_t,tonnes,Fish catch,Fisheries,2018-19: 382; 2019-20: 822; 2021-22: 899; 2022-23..2024-25: 899,184/184
+agriculture,veterinary_institutions_total,number,"Veterinary institutions (hospitals, dispensaries, etc.), total",Veterinary Hospitals,2018-19: 376; 2019-20: 816; 2021-22: 892; 2022-23..2024-25: 892,182/184
+agriculture,cropping_intensity_pct,percent,Derived: total_cropped_area_ha / net_sown_area_ha * 100,,computed,
+agriculture,net_irrigated_share_of_net_sown_pct,percent,Derived: net_irrigated_area_ha / net_sown_area_ha * 100,,computed,
+education,lower_primary_schools,number,Lower primary schools (classes 1-5),Lower Primary Schools and Students,2018-19: 553; 2019-20: 1042; 2021-22: 1199; 2022-23..2024-25: 1195,184/184
+education,lower_primary_enrolment,students,"Lower primary enrolment, total",Lower Primary Schools and Students,2018-19: 556; 2019-20: 1045; 2021-22: 1202; 2022-23..2024-25: 1198,184/184
+education,higher_primary_schools,number,Higher primary schools (classes 6-8),Higher Primary Schools and Students,2018-19: 557; 2019-20: 1046; 2021-22: 1215; 2022-23..2024-25: 1211,184/184
+education,higher_primary_enrolment,students,"Higher primary enrolment, total",Higher Primary Schools and Students,2018-19: 560; 2019-20: 1049; 2021-22: 1218; 2022-23..2024-25: 1214,184/184
+education,high_schools,number,High schools,High Schools and Students,2018-19: 561; 2019-20: 1050; 2021-22: 1227; 2022-23..2024-25: 1227,184/184
+education,high_school_enrolment,students,"High school enrolment, total",High Schools and Students,2018-19: 564; 2019-20: 1053; 2021-22: 1230; 2022-23..2024-25: 1230,184/184
+education,primary_school_teachers,number,"Primary school teachers, total",Primary School Teachers and Student Teacher Ratio,2018-19: 568; 2019-20: 1057; 2021-22: 1261; 2022-23..2024-25: 1261,184/184
+education,primary_pupil_teacher_ratio,ratio,Primary student-teacher ratio,Primary School Teachers and Student Teacher Ratio,2018-19: 569; 2019-20: 1058; 2021-22: 1262; 2022-23..2024-25: 1262,181/184
+education,high_school_teachers,number,"High school teachers, total",High School Teachers and Student Teacher Ratio,2018-19: 573; 2019-20: 1062; 2021-22: 1266; 2022-23..2024-25: 1266,184/184
+education,high_school_pupil_teacher_ratio,ratio,High school student-teacher ratio,High School Teachers and Student Teacher Ratio,2018-19: 574; 2019-20: n/a; 2021-22: 1267; 2022-23..2024-25: 1267,146/184
+education,pu_colleges,number,Pre-university colleges,"Pre-University Colleges, Students and Lecturers",2018-19: 601; 2019-20: 1091; 2021-22: 1299; 2022-23..2024-25: 1299,184/184
+education,engineering_colleges_govt,number,Government engineering colleges,Engineering Colleges and Students,2018-19: 640; 2019-20: 1143; 2021-22: 1459; 2022-23..2024-25: 1459,184/184
+education,engineering_students_govt,students,Students in government engineering colleges,Engineering Colleges and Students,2018-19: 643; 2019-20: 1144; 2021-22: 1462; 2022-23..2024-25: 1462,184/184
+education,engineering_colleges_private,number,Private (aided+unaided) engineering colleges,Engineering Colleges and Students,2018-19: 644; 2019-20: 1147; 2021-22: 1463; 2022-23..2024-25: 1463,184/184
+education,engineering_students_private,students,Students in private engineering colleges,Engineering Colleges and Students,2018-19: 647; 2019-20: 1148; 2021-22: 1466; 2022-23..2024-25: 1466,183/184
+education,literacy_rate_male_2011,percent,"Male literacy rate, Census 2011 (same every year)",Literacy Rate,2018-19: 549; 2019-20: 1038; 2021-22: 58; 2022-23..2024-25: 1158,184/184
+education,literacy_rate_female_2011,percent,"Female literacy rate, Census 2011 (same every year)",Literacy Rate,2018-19: 550; 2019-20: 1039; 2021-22: 59; 2022-23..2024-25: 1159,184/184
+education,literacy_rate_total_2011,percent,"Total literacy rate, Census 2011 (same every year)",Literacy Rate,2018-19: 551; 2019-20: 1040; 2021-22: 60; 2022-23..2024-25: 1160,184/184
+education,engineering_colleges_total,number,Derived: govt + private,,computed,
+education,engineering_students_total,students,Derived: govt + private,,computed,
+healthcare,immunisation_col1_pentavalent_dpt,children,Children immunised: DPT/Pentavalent,Immunisation given to Children,2018-19: 676; 2019-20: 1181; 2021-22: 1500; 2022-23..2024-25: 1500,184/184
+healthcare,immunisation_col2_polio,children,Children immunised: Polio,Immunisation given to Children,2018-19: 677; 2019-20: 1185; 2021-22: 1501; 2022-23..2024-25: 1501,184/184
+healthcare,immunisation_col3_bcg,children,Children immunised: BCG,Immunisation given to Children,2018-19: 678; 2019-20: 1183; 2021-22: 1502; 2022-23..2024-25: 1502,184/184
+healthcare,immunisation_col4_measles,children,Children immunised: Measles / MR,Immunisation given to Children,2018-19: 679; 2019-20: 1186; 2021-22: 1503; 2022-23..2024-25: 1503,183/184
+healthcare,sterilisation_vasectomy,number,Vasectomies,Family Welfare Services,2018-19: 682; 2019-20: 1188; 2021-22: 1507; 2022-23..2024-25: 1507,184/184
+healthcare,sterilisation_tubectomy,number,Tubectomies,Family Welfare Services,2018-19: 683; 2019-20: 1189; 2021-22: 1508; 2022-23..2024-25: 1508,184/184
+healthcare,iud_users,number,IUD users,Family Welfare Services,2018-19: 684; 2019-20: 1190; 2021-22: 1509; 2022-23..2024-25: 1509,184/184
+healthcare,tb_patients_identified,number,TB patients identified / notified (definition changed from 2021-22),"AIDS, Leprosy and TB / Tuberculosis cases",2018-19: 705; 2019-20: 1207; 2021-22: 1531; 2022-23..2024-25: 1531,184/184
+industry_economy,gddp_current_rs_lakh,Rs lakh,"Gross District Domestic Product, current prices",District Income and Per Capita Income,2018-19: 52; 2019-20: 63; 2021-22: 66; 2022-23..2024-25: 66,184/184
+industry_economy,nddp_current_rs_lakh,Rs lakh,"Net District Domestic Product, current prices",District Income and Per Capita Income,2018-19: 53; 2019-20: 64; 2021-22: 67; 2022-23..2024-25: 67,184/184
+industry_economy,gddp_constant_2011_12_rs_lakh,Rs lakh,"GDDP, constant 2011-12 prices",District Income and Per Capita Income,2018-19: 54; 2019-20: 65; 2021-22: 68; 2022-23..2024-25: 68,184/184
+industry_economy,nddp_constant_2011_12_rs_lakh,Rs lakh,"NDDP, constant 2011-12 prices",District Income and Per Capita Income,2018-19: 55; 2019-20: 66; 2021-22: 69; 2022-23..2024-25: 69,184/184
+industry_economy,per_capita_income_current_rs,Rs,"Per capita income, current prices",District Income and Per Capita Income,2018-19: 56; 2019-20: 67; 2021-22: 70; 2022-23..2024-25: 70,184/184
+industry_economy,per_capita_income_constant_rs,Rs,"Per capita income, constant 2011-12 prices",District Income and Per Capita Income,2018-19: 57; 2019-20: 68; 2021-22: 71; 2022-23..2024-25: 71,184/184
+industry_economy,factories_total,number,"Registered factories, total (cumulative)",Number of Factories and Employees,2018-19: 409; 2019-20: 849; 2021-22: 926; 2022-23..2024-25: 926,182/184
+industry_economy,factory_employees_male,persons,"Factory employees, male",Number of Factories and Employees,2018-19: 410; 2019-20: 850; 2021-22: 927; 2022-23..2024-25: 927,184/184
+industry_economy,factory_employees_female,persons,"Factory employees, female",Number of Factories and Employees,2018-19: 411; 2019-20: 851; 2021-22: 928; 2022-23..2024-25: 928,184/184
+industry_economy,ssi_units_cumulative,number,"Small-scale units registered at District Industries Centre, total (cumulative)",Small Scale Units Registered in DIC,2018-19: 442; 2019-20: 894; 2021-22: 977; 2022-23..2024-25: 977,184/184
+industry_economy,ssi_workers_cumulative,persons,"Workers in registered small-scale units, total (cumulative)",Small Scale Units Registered in DIC,2018-19: 443; 2019-20: 904; 2021-22: 981; 2022-23..2024-25: 981,184/184
+industry_economy,industrial_estates,number,Industrial estates,"Industrial Estates, Sheds and Plots",2018-19: 412; 2019-20: 914; 2021-22: 971; 2022-23..2024-25: 990,179/184
+industry_economy,industrial_sheds,number,Industrial sheds,"Industrial Estates, Sheds and Plots",2018-19: 413; 2019-20: 915; 2021-22: 972; 2022-23..2024-25: 991,176/184
+industry_economy,industrial_plots,number,Industrial plots,"Industrial Estates, Sheds and Plots",2018-19: 414; 2019-20: 916; 2021-22: 973; 2022-23..2024-25: 992,179/184
+industry_economy,cane_crushed_mt,tonnes,Sugarcane crushed by working sugar factories,Sugar Factories and Enterprises,2018-19: 445; 2019-20: 911; 2021-22: 988; 2022-23..2024-25: 988,183/184
+industry_economy,bank_branches_public,number,Public sector bank branches,Bankwise Deposits and Credits,2018-19: 452; 2019-20: 925; 2021-22: 1002; 2022-23..2024-25: 1002,184/184
+industry_economy,bank_deposits_public_rs_lakh,Rs lakh,Public sector bank deposits,Bankwise Deposits and Credits,2018-19: 453; 2019-20: 932; 2021-22: 1009; 2022-23..2024-25: 1009,184/184
+industry_economy,bank_credit_public_rs_lakh,Rs lakh,Public sector bank credit / total loans,Bankwise Deposits and Credits,2018-19: 454; 2019-20: 931; 2021-22: 1008; 2022-23..2024-25: 1008,184/184
+industry_economy,bank_branches_rrb,number,Regional Rural Bank branches,Bankwise Deposits and Credits,2018-19: 458; 2019-20: 917; 2021-22: 994; 2022-23..2024-25: 994,184/184
+industry_economy,bank_deposits_rrb_rs_lakh,Rs lakh,RRB deposits,Bankwise Deposits and Credits,2018-19: 459; 2019-20: 924; 2021-22: 1001; 2022-23..2024-25: 1001,184/184
+industry_economy,bank_credit_rrb_rs_lakh,Rs lakh,RRB credit / total loans,Bankwise Deposits and Credits,2018-19: 460; 2019-20: 923; 2021-22: 1000; 2022-23..2024-25: 1000,180/184
+industry_economy,bank_branches_private,number,Private sector bank branches,Bankwise Deposits and Credits,2018-19: 461; 2019-20: 941; 2021-22: 1018; 2022-23..2024-25: 1018,184/184
+industry_economy,bank_deposits_private_rs_lakh,Rs lakh,Private sector bank deposits,Bankwise Deposits and Credits,2018-19: 462; 2019-20: 948; 2021-22: 1025; 2022-23..2024-25: 1025,184/184
+industry_economy,bank_credit_private_rs_lakh,Rs lakh,Private sector bank credit / total loans,Bankwise Deposits and Credits,2018-19: 463; 2019-20: 947; 2021-22: 1024; 2022-23..2024-25: 1024,183/184
+industry_economy,credit_coop_societies,number,"Credit co-operative societies, total",Credit Co-operative Societies,2018-19: 480; 2019-20: 965; 2021-22: 1049; 2022-23..2024-25: 1049,184/184
+industry_economy,credit_coop_members,persons,Members of credit co-operative societies,Credit Co-operative Societies,2018-19: 481; 2019-20: 966; 2021-22: 1050; 2022-23..2024-25: 1050,184/184
+industry_economy,bank_branches_total,number,Derived: public + RRB + private (foreign excluded),,computed,
+industry_economy,bank_deposits_total_rs_lakh,Rs lakh,Derived: public + RRB + private,,computed,
+industry_economy,bank_credit_total_rs_lakh,Rs lakh,Derived: public + RRB + private,,computed,
+industry_economy,credit_deposit_ratio_pct,percent,Derived: bank_credit_total / bank_deposits_total * 100,,computed,
+road_transport,national_highway_km,km,National highway length,P.W.D Road Length,2018-19: 519; 2019-20: 1006; 2021-22: 1104; 2022-23..2024-25: 1104,184/184
+road_transport,state_highway_km,km,State highway length,P.W.D Road Length,2018-19: 520; 2019-20: 1007; 2021-22: 1105; 2022-23..2024-25: 1105,184/184
+road_transport,major_district_roads_km,km,Major district roads length,P.W.D Road Length,2018-19: 521; 2019-20: 1008; 2021-22: 1106; 2022-23..2024-25: 1106,184/184
+road_transport,major_bridges,number,Major bridges,P.W.D Road Length,2018-19: 522; 2019-20: 1009; 2021-22: 1107; 2022-23..2024-25: 1107,181/184
+road_transport,railway_line_km,km,Railway line length,P.W.D Road Length,2018-19: 522a; 2019-20: 1010; 2021-22: 1108; 2022-23..2024-25: 1108,182/184
+road_transport,rural_roads_pucca_km,km,Rural (panchayat) roads: pucca,Length of Rural Roads,2018-19: 523; 2019-20: 1011; 2021-22: 1109; 2022-23..2024-25: 1109,184/184
+road_transport,rural_roads_wbm_km,km,Rural roads: water-bound macadam,Length of Rural Roads,2018-19: 524; 2019-20: 1012; 2021-22: 1110; 2022-23..2024-25: 1110,184/184
+road_transport,rural_roads_kaccha_km,km,Rural roads: kaccha,Length of Rural Roads,2018-19: 525; 2019-20: 1013; 2021-22: 1111; 2022-23..2024-25: 1111,184/184
+road_transport,rural_roads_total_km,km,Rural roads: total,Length of Rural Roads,2018-19: 526; 2019-20: 1014; 2021-22: 1112; 2022-23..2024-25: 1112,180/184
+road_transport,habitations_total,number,Total habitations,Habitations with All Weather Roads,2018-19: 527; 2019-20: 1015; 2021-22: 1113; 2022-23..2024-25: 1113,184/184
+road_transport,habitations_with_all_weather_road,number,Habitations with all-weather road access,Habitations with All Weather Roads,2018-19: 528; 2019-20: 1016; 2021-22: 1114; 2022-23..2024-25: 1114,184/184
+road_transport,pct_habitations_all_weather_road,percent,Share of habitations with all-weather road access,Habitations with All Weather Roads,2018-19: 528a; 2019-20: 1017; 2021-22: 1115; 2022-23..2024-25: 1115,183/184
+digital_connectivity,post_offices,number,Post offices,"Post Offices, Telephone Exchanges and Telephones",2018-19: 529; 2019-20: 1018; 2021-22: 1120; 2022-23..2024-25: 1120,184/184
+digital_connectivity,telephone_exchanges,number,Telephone exchanges,"Post Offices, Telephone Exchanges and Telephones",2018-19: 530; 2019-20: 1019; 2021-22: 1121; 2022-23..2024-25: 1121,184/184
+digital_connectivity,landline_telephones,number,Landline telephones,"Post Offices, Telephone Exchanges and Telephones",2018-19: 531; 2019-20: 1020; 2021-22: 1122; 2022-23..2024-25: 1122,181/184
+digital_connectivity,mobile_phones,number,Mobile phone connections,"Post Offices, Telephone Exchanges and Telephones",2018-19: 532; 2019-20: 1021; 2021-22: 1123; 2022-23..2024-25: 1123,184/184
+digital_connectivity,internet_connections,number,Internet connections,"Post Offices, Telephone Exchanges and Telephones",2018-19: 533; 2019-20: 1022; 2021-22: 1124; 2022-23..2024-25: 1124,184/184
+digital_connectivity,grama_panchayats_total,number,Grama panchayats,"Taluks, Hoblies, Grama Panchayaths (table 1.1)",2018-19: n/a; 2019-20: n/a; 2021-22: 5; 2022-23..2024-25: 6,124/184
+digital_connectivity,grama_panchayats_with_internet,number,Grama panchayats with internet connection (from 2021-22 only),"Taluks, Hoblies, Grama Panchayaths (table 1.1)",2018-19: n/a; 2019-20: n/a; 2021-22: 7; 2022-23..2024-25: 7,124/184
+digital_connectivity,grama_panchayats_with_common_service_centre,number,Grama panchayats with Common Service Centre (from 2021-22 only),"Taluks, Hoblies, Grama Panchayaths (table 1.1)",2018-19: n/a; 2019-20: n/a; 2021-22: 8; 2022-23..2024-25: 8,124/184
+digital_connectivity,pct_grama_panchayats_with_internet,percent,Derived: grama_panchayats_with_internet / grama_panchayats_total * 100,,computed,
+human_capital,literates_total_2011,persons,"Literates, Census 2011 (same every year)",Literates,2018-19: 542; 2019-20: 1031; 2021-22: 1133; 2022-23..2024-25: 1133,184/184
+human_capital,main_workers_total_2011,persons,"Main workers, Census 2011",Main Workers,2018-19: 1182; 2019-20: 236; 2021-22: 285; 2022-23..2024-25: 285,184/184
+human_capital,marginal_workers_total_2011,persons,"Marginal workers, Census 2011",Marginal Workers,2018-19: 1191; 2019-20: 246; 2021-22: 295; 2022-23..2024-25: 295,184/184
+human_capital,total_workers_2011,persons,"Total workers, Census 2011",Total Workers,2018-19: 1245; 2019-20: 306; 2021-22: 355; 2022-23..2024-25: 355,184/184
+human_capital,cultivators_2011,persons,"Cultivators, Census 2011",Agricultural Cultivators,2018-19: 1209; 2019-20: 266; 2021-22: 315; 2022-23..2024-25: 315,184/184
+human_capital,agricultural_labourers_2011,persons,"Agricultural labourers, Census 2011",Agricultural Labourers,2018-19: 1218; 2019-20: 276; 2021-22: 325; 2022-23..2024-25: 325,184/184
+human_capital,household_industry_workers_2011,persons,"Household industry workers, Census 2011",Workers in Household Industries,2018-19: 1227; 2019-20: 286; 2021-22: 335; 2022-23..2024-25: 335,184/184
+human_capital,other_workers_2011,persons,"Other workers, Census 2011",Other Workers,2018-19: 1236; 2019-20: 296; 2021-22: 345; 2022-23..2024-25: 345,184/184
+human_capital,non_agricultural_workers_2011,persons,"Non-agricultural workers, Census 2011",Non-Agricultural Workers,2018-19: 1254; 2019-20: 316; 2021-22: 365; 2022-23..2024-25: 365,184/184
+human_capital,mgnrega_persondays_lakh,lakh person-days,MGNREGA person-days generated,MGNREGA physical progress,2018-19: 878; 2019-20: 1394; 2021-22: 1816; 2022-23..2024-25: 1820,184/184
+human_capital,projected_population,persons,Projected population for the calendar year the report year ends in (e.g. 2024-25 report -> 2025),Projected Population (table 2.12),2018-19: 2.12; 2019-20: 2.12; 2021-22: 2.12; 2022-23..2024-25: 2.12,184/184
+energy_environment,electricity_consumers_domestic,number,Electricity consumers: domestic (HT+LT),Sectorwise Electricity Consumers,2018-19: 944; 2019-20: 1485+1486; 2021-22: 19+20; 2022-23..2024-25: 1915+1916,184/184
+energy_environment,electricity_consumers_industrial,number,Electricity consumers: industrial (HT+LT),Sectorwise Electricity Consumers,2018-19: 945; 2019-20: 1487+1488; 2021-22: 21+22; 2022-23..2024-25: 1917+1918,183/184
+energy_environment,electricity_consumers_commercial,number,Electricity consumers: commercial (HT+LT),Sectorwise Electricity Consumers,2018-19: 946; 2019-20: 1489+1490; 2021-22: 23+1916; 2022-23..2024-25: 1919+1920,184/184
+energy_environment,electricity_consumers_ip_sets,number,Electricity consumers: irrigation pump sets,Sectorwise Electricity Consumers,2018-19: 947; 2019-20: 1491+1492; 2021-22: 1917+1918; 2022-23..2024-25: 1921+1922,184/184
+energy_environment,electricity_consumers_total,number,Electricity consumers: total,Sectorwise Electricity Consumers,2018-19: 949; 2019-20: 1500; 2021-22: 1926; 2022-23..2024-25: 1930,184/184
+energy_environment,electricity_consumption_domestic_mu,million units,Electricity consumption: domestic,Sectorwise Electricity Consumption,2018-19: 950; 2019-20: 1501+1502; 2021-22: 1927+1928; 2022-23..2024-25: 1931+1932,184/184
+energy_environment,electricity_consumption_industry_mu,million units,Electricity consumption: industry,Sectorwise Electricity Consumption,2018-19: 951; 2019-20: 1503+1504; 2021-22: 1929+1930; 2022-23..2024-25: 1933+1934,184/184
+energy_environment,electricity_consumption_commercial_mu,million units,Electricity consumption: commercial,Sectorwise Electricity Consumption,2018-19: 952; 2019-20: 1505+1506; 2021-22: 1931+1932; 2022-23..2024-25: 1935+1936,184/184
+energy_environment,electricity_consumption_ip_sets_mu,million units,Electricity consumption: irrigation pump sets,Sectorwise Electricity Consumption,2018-19: 953; 2019-20: 1507+1508; 2021-22: 1933+1934; 2022-23..2024-25: 1937+1938,184/184
+energy_environment,electricity_consumption_total_mu,million units,Electricity consumption: total,Sectorwise Electricity Consumption,2018-19: 956; 2019-20: 1516; 2021-22: 1942; 2022-23..2024-25: 1946,184/184
+energy_environment,geographical_area_ha,hectares,Geographical area,Land Utilization,2018-19: 156; 2019-20: 334; 2021-22: 383; 2022-23..2024-25: 383,184/184
+energy_environment,forest_area_ha,hectares,Forest area,Land Utilization,2018-19: 157; 2019-20: 335; 2021-22: 384; 2022-23..2024-25: 384,184/184
+energy_environment,normal_annual_rainfall_mm,mm,Normal (long-term average) annual rainfall,"Raingauge Stations, Annual Normal Rainfall",2018-19: 144; 2019-20: 322; 2021-22: 371; 2022-23..2024-25: 371,182/184
+energy_environment,actual_rainfall_latest_year_mm,mm,"Actual annual rainfall, latest calendar year in the report",Actual Annual Rainfall,2018-19: 155; 2019-20: n/a; 2021-22: 382; 2022-23..2024-25: 382,141/184
+energy_environment,forest_cover_pct,percent,Derived: forest_area_ha / geographical_area_ha * 100,,computed,
+public_amenities,police_stations,number,Police stations,"Police Stations, Prisons and Prisoners",2018-19: 20; 2019-20: 16; 2021-22: 9; 2022-23..2024-25: 19,184/184
+public_amenities,fire_stations,number,Fire stations,Fire Stations,2018-19: 24; 2019-20: 20; 2021-22: 23; 2022-23..2024-25: 23,184/184
+public_amenities,ration_shops_total,number,"Ration (fair price) shops, total",Ration Shops and Card Holders,2018-19: 30; 2019-20: 26; 2021-22: 29; 2022-23..2024-25: 29,182/184
+public_amenities,anganwadi_centres_own_building,number,Anganwadi centres in own building,Anganawadi Centres,2018-19: 851; 2019-20: 1356; 2021-22: 1710; 2022-23..2024-25: 1710,184/184
+public_amenities,anganwadi_centres_total,number,"Anganwadi centres, total",Anganawadi Centres,2018-19: 854; 2019-20: 1359; 2021-22: 1713; 2022-23..2024-25: 1713,184/184
+public_amenities,habitations_total_dw,number,Habitations (drinking-water survey),Habitations having drinking water facility,2018-19: 883; 2019-20: 1396; 2021-22: 1819; 2022-23..2024-25: 1823,184/184
+public_amenities,pct_habitations_above_50_lpcd,percent,Share of habitations getting more than 50 litres per capita per day,Habitations having drinking water facility,2018-19: 888a; 2019-20: 1402; 2021-22: 1825; 2022-23..2024-25: 1829,170/184
+public_amenities,borewells_cumulative,number,Drinking-water borewells (cumulative),Drinking Water Supply Facilities,2018-19: 890; 2019-20: 1404; 2021-22: 1827; 2022-23..2024-25: 1831,184/184
+public_amenities,piped_water_schemes_cumulative,number,Piped water supply schemes (cumulative),Drinking Water Supply Facilities,2018-19: 892; 2019-20: 1406; 2021-22: 1829; 2022-23..2024-25: 1833,180/184
+public_amenities,mini_water_schemes_cumulative,number,Mini water supply schemes (cumulative),Drinking Water Supply Facilities,2018-19: 894; 2019-20: 1408; 2021-22: 1831; 2022-23..2024-25: 1835,184/184
+public_amenities,urban_local_bodies_total,number,"Urban local bodies, total",Urban Local Bodies,2018-19: 17; 2019-20: 15; 2021-22: 8; 2022-23..2024-25: 18,182/184
+public_amenities,pct_anganwadis_own_building,percent,Derived: anganwadi_centres_own_building / anganwadi_centres_total * 100,,computed,
