@@ -82,3 +82,901 @@ urban_local_bodies_total,2021-22,Shivamogga,1.0,,OCR value inconsistent with sta
 literacy_rate_total_2011,2021-22,Haveri,714.0,,impossible percentage from OCR; set blank
 literacy_rate_total_2011,2022-23,Haveri,714.0,,impossible percentage from OCR; set blank
 pct_habitations_all_weather_road,2019-20,Vijayapura,110.75,,impossible percentage from OCR; set blank
+ssi_units_cumulative,2019-20,Belagavi,6515,61449.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+ssi_units_cumulative,2019-20,Bagalkote,1047,4713.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+ssi_units_cumulative,2019-20,Vijayapura,3200,16730.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+ssi_units_cumulative,2019-20,Kalaburagi,30,11035.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+ssi_units_cumulative,2019-20,Bidar,633,2863.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+ssi_units_cumulative,2019-20,Raichur,3190,12378.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+ssi_units_cumulative,2019-20,Koppal,434,8492.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+ssi_units_cumulative,2019-20,Gadag,3623,7509.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+ssi_units_cumulative,2019-20,Dharwad,8970,41499.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+ssi_units_cumulative,2019-20,Uttara Kannada,3909,11361.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+ssi_units_cumulative,2019-20,Haveri,1207,1243.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+ssi_units_cumulative,2019-20,Ballari,11301,25149.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+ssi_units_cumulative,2019-20,Chitradurga,1470,13429.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+ssi_units_cumulative,2019-20,Davanagere,2250,13051.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+ssi_units_cumulative,2019-20,Shivamogga,3420,20135.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+ssi_units_cumulative,2019-20,Udupi,15432,15280.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+ssi_units_cumulative,2019-20,Chikkamagaluru,996,5912.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+ssi_units_cumulative,2019-20,Tumakuru,3781,34057.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+ssi_units_cumulative,2019-20,Kolar,12299,18917.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+ssi_units_cumulative,2019-20,Bengaluru Urban,205696,204723.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+ssi_units_cumulative,2019-20,Bengaluru Rural,12538,37757.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+ssi_units_cumulative,2019-20,Mandya,807,13835.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+ssi_units_cumulative,2019-20,Hassan,4364,17560.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+ssi_units_cumulative,2019-20,Dakshina Kannada,1987,19664.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+ssi_units_cumulative,2019-20,Kodagu,1121,5412.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+ssi_units_cumulative,2019-20,Mysuru,80624,42774.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+ssi_units_cumulative,2019-20,Chamarajanagar,3138,9758.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+ssi_units_cumulative,2019-20,Chikkaballapura,832,4139.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+ssi_units_cumulative,2019-20,Ramanagara,4654,7007.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+ssi_units_cumulative,2019-20,Yadgir,784,5337.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_private,2019-20,Belagavi,11189,17445.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_private,2019-20,Bagalkote,447,733.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_private,2019-20,Vijayapura,2879,4736.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_private,2019-20,Kalaburagi,4747,8005.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_private,2019-20,Bidar,586,955.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_private,2019-20,Raichur,154,272.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_private,2019-20,Gadag,1851,3199.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_private,2019-20,Dharwad,932,1491.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_private,2019-20,Uttara Kannada,1482,2268.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_private,2019-20,Haveri,338,584.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_private,2019-20,Ballari,707,1234.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_private,2019-20,Chitradurga,101,186.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_private,2019-20,Davanagere,847,1494.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_private,2019-20,Shivamogga,503,978.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_private,2019-20,Udupi,11990,16954.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_private,2019-20,Chikkamagaluru,1402,2376.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_private,2019-20,Tumakuru,7347,12902.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_private,2019-20,Kolar,383,650.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_private,2019-20,Bengaluru Urban,18419,27907.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_private,2019-20,Bengaluru Rural,594,912.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_private,2019-20,Mandya,820,1450.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_private,2019-20,Hassan,1837,3292.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_private,2019-20,Dakshina Kannada,10368,16272.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_private,2019-20,Kodagu,356,592.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_private,2019-20,Mysuru,2098,3801.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_private,2019-20,Chamarajanagar,55,107.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_private,2019-20,Chikkaballapura,489,787.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_private,2019-20,Ramanagara,211,372.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_private,2019-20,Yadgir,70,110.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_govt,2019-20,Raichur,135,232.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_govt,2019-20,Uttara Kannada,387,599.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_govt,2019-20,Haveri,488,887.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_govt,2019-20,Ballari,48,75.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_govt,2019-20,Davanagere,267,602.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_govt,2019-20,Bengaluru Urban,406,643.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_govt,2019-20,Mandya,70,151.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_govt,2019-20,Hassan,103,219.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_govt,2019-20,Dakshina Kannada,4520,5782.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_govt,2019-20,Kodagu,472,898.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_govt,2019-20,Chamarajanagar,466,766.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_govt,2019-20,Ramanagara,72,146.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col2_polio,2019-20,Belagavi,80212,88534.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col2_polio,2019-20,Bagalkote,39211,45623.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col2_polio,2019-20,Vijayapura,57280,43105.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col2_polio,2019-20,Kalaburagi,68573,63735.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col2_polio,2019-20,Bidar,32097,35537.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col2_polio,2019-20,Raichur,50338,44540.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col2_polio,2019-20,Koppal,30584,26901.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col2_polio,2019-20,Gadag,20741,20436.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col2_polio,2019-20,Dharwad,38582,35624.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col2_polio,2019-20,Uttara Kannada,19651,20884.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col2_polio,2019-20,Haveri,28293,28827.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col2_polio,2019-20,Ballari,62557,58753.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col2_polio,2019-20,Chitradurga,26895,27371.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col2_polio,2019-20,Davanagere,37147,167115.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col2_polio,2019-20,Shivamogga,23831,25795.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col2_polio,2019-20,Udupi,16065,12053.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col2_polio,2019-20,Chikkamagaluru,15914,14182.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col2_polio,2019-20,Tumakuru,40143,42041.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col2_polio,2019-20,Kolar,23730,18750.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col2_polio,2019-20,Bengaluru Urban,166439,313387.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col2_polio,2019-20,Bengaluru Rural,15352,8883.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col2_polio,2019-20,Mandya,23176,20001.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col2_polio,2019-20,Hassan,31138,22664.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col2_polio,2019-20,Dakshina Kannada,25990,26254.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col2_polio,2019-20,Kodagu,7239,7223.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col2_polio,2019-20,Mysuru,40452,33977.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col2_polio,2019-20,Chamarajanagar,10984,11481.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col2_polio,2019-20,Chikkaballapura,26757,14859.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col2_polio,2019-20,Ramanagara,14696,13554.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col2_polio,2019-20,Yadgir,27314,26174.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col4_measles,2019-20,Belagavi,56092,94195.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col4_measles,2019-20,Bagalkote,55201,44173.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col4_measles,2019-20,Vijayapura,36230,46821.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col4_measles,2019-20,Kalaburagi,35953,58611.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col4_measles,2019-20,Bidar,35525,32448.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col4_measles,2019-20,Raichur,31688,47203.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col4_measles,2019-20,Koppal,22637,30907.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col4_measles,2019-20,Gadag,15945,19531.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col4_measles,2019-20,Dharwad,35624,34316.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col4_measles,2019-20,Uttara Kannada,15880,19448.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col4_measles,2019-20,Haveri,19221,28767.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col4_measles,2019-20,Ballari,59754,58048.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col4_measles,2019-20,Chitradurga,16289,26342.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col4_measles,2019-20,Davanagere,23121,169762.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col4_measles,2019-20,Shivamogga,20894,25038.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col4_measles,2019-20,Udupi,12898,13970.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col4_measles,2019-20,Chikkamagaluru,12163,13699.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col4_measles,2019-20,Tumakuru,42231,35955.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col4_measles,2019-20,Kolar,25222,23860.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col4_measles,2019-20,Bengaluru Urban,52255,176442.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col4_measles,2019-20,Bengaluru Rural,15158,14707.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col4_measles,2019-20,Mandya,15029,21248.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col4_measles,2019-20,Hassan,22856,21746.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col4_measles,2019-20,Dakshina Kannada,26254,25546.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col4_measles,2019-20,Kodagu,7239,7056.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col4_measles,2019-20,Mysuru,32375,38050.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col4_measles,2019-20,Chamarajanagar,7772,11145.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col4_measles,2019-20,Chikkaballapura,14291,17549.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col4_measles,2019-20,Ramanagara,13554,13511.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+immunisation_col4_measles,2019-20,Yadgir,20345,33541.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+ssi_units_cumulative,2018-19,Bagalkote,1783,14182.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_workers_cumulative,2018-19,Bagalkote,10345,69926.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_units_cumulative,2018-19,Kalaburagi,437,17460.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_workers_cumulative,2018-19,Kalaburagi,4580,52373.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_units_cumulative,2018-19,Bidar,602,1851.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_workers_cumulative,2018-19,Bidar,4484,17499.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_units_cumulative,2018-19,Koppal,303,7933.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_workers_cumulative,2018-19,Koppal,1914,39814.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_units_cumulative,2018-19,Gadag,6196,6194.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_workers_cumulative,2018-19,Gadag,30149,30139.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_units_cumulative,2018-19,Uttara Kannada,1437,14200.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_workers_cumulative,2018-19,Uttara Kannada,7627,77336.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_units_cumulative,2018-19,Haveri,846,12817.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_workers_cumulative,2018-19,Haveri,4037,54767.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_units_cumulative,2018-19,Ballari,1250,24401.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_workers_cumulative,2018-19,Ballari,11277,155705.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_units_cumulative,2018-19,Chitradurga,590,13015.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_workers_cumulative,2018-19,Chitradurga,6386,85954.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_units_cumulative,2018-19,Davanagere,882,12197.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_workers_cumulative,2018-19,Davanagere,5175,54883.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_units_cumulative,2018-19,Tumakuru,32054,31127.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_workers_cumulative,2018-19,Tumakuru,176932,177971.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_units_cumulative,2018-19,Bengaluru Urban,166015,166018.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_workers_cumulative,2018-19,Bengaluru Urban,1778264,1778261.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_units_cumulative,2018-19,Mandya,333,13227.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_workers_cumulative,2018-19,Mandya,2380,67218.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_units_cumulative,2018-19,Hassan,610,16616.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_workers_cumulative,2018-19,Hassan,5890,76770.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_units_cumulative,2018-19,Dakshina Kannada,1825,17883.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_workers_cumulative,2018-19,Dakshina Kannada,8228,98129.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_units_cumulative,2018-19,Kodagu,5072,5077.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_units_cumulative,2018-19,Mysuru,2443,37411.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_workers_cumulative,2018-19,Mysuru,21830,249402.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_units_cumulative,2018-19,Chamarajanagar,217,9487.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_workers_cumulative,2018-19,Chamarajanagar,1441,43280.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_units_cumulative,2018-19,Ramanagara,5427,5521.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_workers_cumulative,2018-19,Ramanagara,49759,50934.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_units_cumulative,2018-19,Yadgir,4403,4460.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+ssi_workers_cumulative,2018-19,Yadgir,13183,13640.0,"used the cumulative table (p149, cols 417/418); previous table mixed single-year and cumulative figures"
+landline_telephones,2021-22,Udupi,,11884,read directly from scanned p153
+landline_telephones,2021-22,Ballari,,4781,read directly from scanned p153
+landline_telephones,2021-22,Vijayanagara,,3507,read directly from scanned p153
+engineering_students_total,2019-20,Belagavi,11189,17445.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_total,2019-20,Bagalkote,447,733.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_total,2019-20,Vijayapura,2879,4736.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_total,2019-20,Kalaburagi,4747,8005.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_total,2019-20,Bidar,586,955.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_total,2019-20,Raichur,289,504.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_total,2019-20,Gadag,1851,3199.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_total,2019-20,Dharwad,932,1491.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_total,2019-20,Uttara Kannada,1869,2867.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_total,2019-20,Haveri,826,1471.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_total,2019-20,Ballari,755,1309.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_total,2019-20,Chitradurga,101,186.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_total,2019-20,Davanagere,1114,2096.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_total,2019-20,Shivamogga,503,978.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_total,2019-20,Udupi,11990,16954.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_total,2019-20,Chikkamagaluru,1402,2376.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_total,2019-20,Tumakuru,7347,12902.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_total,2019-20,Kolar,383,650.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_total,2019-20,Bengaluru Urban,18825,28550.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_total,2019-20,Bengaluru Rural,594,912.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_total,2019-20,Mandya,890,1601.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_total,2019-20,Hassan,1940,3511.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_total,2019-20,Dakshina Kannada,14888,22054.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_total,2019-20,Kodagu,828,1490.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_total,2019-20,Mysuru,2098,3801.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_total,2019-20,Chamarajanagar,521,873.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_total,2019-20,Chikkaballapura,489,787.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_total,2019-20,Ramanagara,283,518.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+engineering_students_total,2019-20,Yadgir,70,110.0,"wrong source column previously used; replaced with the correct column, sum matches printed state total"
+lower_primary_schools,2021-22,Belagavi,1254,1537.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_schools,2021-22,Bagalkote,462,656.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_schools,2021-22,Vijayapura,824,1206.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_schools,2021-22,Kalaburagi,775,1036.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_schools,2021-22,Bidar,507,735.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_schools,2021-22,Raichur,667,872.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_schools,2021-22,Koppal,384,565.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_schools,2021-22,Gadag,186,268.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_schools,2021-22,Dharwad,223,339.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_schools,2021-22,Uttara Kannada,1067,1097.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_schools,2021-22,Haveri,454,544.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_schools,2021-22,Ballari,240,354.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_schools,2021-22,Chitradurga,809,852.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_schools,2021-22,Davanagere,495,587.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_schools,2021-22,Shivamogga,902,1320.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_schools,2021-22,Udupi,583,893.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_schools,2021-22,Chikkamagaluru,673,715.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_schools,2021-22,Tumakuru,1992,2061.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_schools,2021-22,Kolar,1173,1209.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_schools,2021-22,Bengaluru Urban,497,808.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_schools,2021-22,Bengaluru Rural,648,657.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_schools,2021-22,Mandya,771.9,831.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_schools,2021-22,Hassan,1790,2133.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_schools,2021-22,Dakshina Kannada,251,289.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_schools,2021-22,Kodagu,381,524.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_schools,2021-22,Mysuru,935,1027.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_schools,2021-22,Chamarajanagar,335,370.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_schools,2021-22,Chikkaballapura,928,960.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_schools,2021-22,Ramanagara,787,822.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_schools,2021-22,Yadgir,458,611.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_schools,2021-22,Vijayanagara,391,507.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_enrolment,2021-22,Belagavi,153052,248447.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_enrolment,2021-22,Bagalkote,120131,202402.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_enrolment,2021-22,Vijayapura,146704,277000.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_enrolment,2021-22,Kalaburagi,33409,48617.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_enrolment,2021-22,Bidar,14137,29120.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_enrolment,2021-22,Raichur,149059,227845.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_enrolment,2021-22,Koppal,110932,157512.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_enrolment,2021-22,Gadag,65216,99330.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_enrolment,2021-22,Dharwad,91261,175213.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_enrolment,2021-22,Uttara Kannada,21942,25439.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_enrolment,2021-22,Haveri,84644,146427.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_enrolment,2021-22,Ballari,69860,150784.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_enrolment,2021-22,Chitradurga,83742,127743.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_enrolment,2021-22,Davanagere,15319,20002.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_enrolment,2021-22,Shivamogga,74018,132224.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_enrolment,2021-22,Udupi,30656,78674.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_enrolment,2021-22,Chikkamagaluru,40744,68087.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_enrolment,2021-22,Tumakuru,106430,177693.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_enrolment,2021-22,Kolar,45681,104840.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_enrolment,2021-22,Bengaluru Urban,417017,941609.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_enrolment,2021-22,Bengaluru Rural,12807,13146.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_enrolment,2021-22,Mandya,48986,102188.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_enrolment,2021-22,Hassan,57341,107152.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_enrolment,2021-22,Dakshina Kannada,5929,9182.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_enrolment,2021-22,Kodagu,12595,34760.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_enrolment,2021-22,Mysuru,82693,204184.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_enrolment,2021-22,Chamarajanagar,35848,61850.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_enrolment,2021-22,Chikkaballapura,43551,90140.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_enrolment,2021-22,Ramanagara,14921,16907.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_enrolment,2021-22,Yadgir,100520,144856.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+lower_primary_enrolment,2021-22,Vijayanagara,90088,137761.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p163)"
+higher_primary_schools,2021-22,Belagavi,1868,2559.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_schools,2021-22,Bagalkote,771,1106.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_schools,2021-22,Vijayapura,1070,1710.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_schools,2021-22,Kalaburagi,1077,1982.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_schools,2021-22,Bidar,736,1387.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_schools,2021-22,Raichur,838,1279.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_schools,2021-22,Koppal,573,854.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_schools,2021-22,Gadag,402,528.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_schools,2021-22,Dharwad,572,928.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_schools,2021-22,Uttara Kannada,977,1119.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_schools,2021-22,Haveri,731,971.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_schools,2021-22,Ballari,409,800.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_schools,2021-22,Chitradurga,834,1117.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_schools,2021-22,Davanagere,580,947.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_schools,2021-22,Shivamogga,940,1310.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_schools,2021-22,Udupi,375,680.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_schools,2021-22,Chikkamagaluru,656,853.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_schools,2021-22,Tumakuru,1336,1757.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_schools,2021-22,Kolar,627,994.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_schools,2021-22,Bengaluru Urban,1016,4283.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_schools,2021-22,Bengaluru Rural,435,508.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_schools,2021-22,Mandya,864,1202.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_schools,2021-22,Hassan,973,1291.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_schools,2021-22,Dakshina Kannada,661,926.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_schools,2021-22,Kodagu,258,398.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_schools,2021-22,Mysuru,1031,1665.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_schools,2021-22,Chamarajanagar,410,559.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_schools,2021-22,Chikkaballapura,521,711.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_schools,2021-22,Ramanagara,445,547.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_schools,2021-22,Yadgir,470,748.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_schools,2021-22,Vijayanagara,565,860.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_enrolment,2021-22,Belagavi,272124,497055.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_enrolment,2021-22,Bagalkote,68765,118607.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_enrolment,2021-22,Vijayapura,87186,157821.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_enrolment,2021-22,Kalaburagi,200943,411837.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_enrolment,2021-22,Bidar,34813,81352.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_enrolment,2021-22,Raichur,89111,123390.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_enrolment,2021-22,Koppal,61582,81368.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_enrolment,2021-22,Gadag,35550,56862.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_enrolment,2021-22,Dharwad,51851,102909.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_enrolment,2021-22,Uttara Kannada,76638,115513.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_enrolment,2021-22,Haveri,32771,75542.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_enrolment,2021-22,Ballari,42832,88807.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_enrolment,2021-22,Chitradurga,45926,78903.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_enrolment,2021-22,Davanagere,74724,126236.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_enrolment,2021-22,Shivamogga,44041,80372.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_enrolment,2021-22,Udupi,19368,48852.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_enrolment,2021-22,Chikkamagaluru,20263,43006.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_enrolment,2021-22,Tumakuru,50781,88557.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_enrolment,2021-22,Kolar,28086,66505.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_enrolment,2021-22,Bengaluru Urban,115438,527011.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_enrolment,2021-22,Bengaluru Rural,36902,51839.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_enrolment,2021-22,Mandya,26261,67383.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_enrolment,2021-22,Hassan,23076,47060.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_enrolment,2021-22,Dakshina Kannada,84810,248669.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_enrolment,2021-22,Kodagu,6616,19893.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_enrolment,2021-22,Mysuru,62914,136024.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_enrolment,2021-22,Chamarajanagar,21406,36345.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_enrolment,2021-22,Chikkaballapura,24465,51806.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_enrolment,2021-22,Ramanagara,36656,54629.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_enrolment,2021-22,Yadgir,53633,76037.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+higher_primary_enrolment,2021-22,Vijayanagara,48959,78632.0,"previous value came from the government-schools table; all-schools table used, as in every other year (pdf p167)"
+fallow_land_total_ha,2021-22,Bagalkote,1277,11277.0,read from yearbook page image (pdf p52); column sums to printed state total
+fallow_land_total_ha,2021-22,Ballari,84725,30099.0,read from yearbook page image (pdf p52); column sums to printed state total
+fallow_land_total_ha,2021-22,Ramanagara,,30487.0,read from yearbook page image (pdf p52); column sums to printed state total
+fallow_land_total_ha,2021-22,Vijayanagara,,14139.0,read from yearbook page image (pdf p52); column sums to printed state total
+net_sown_area_ha,2021-22,Ramanagara,,173337.0,read from yearbook page image (pdf p52); column sums to printed state total
+net_sown_area_ha,2021-22,Vijayanagara,,333594.0,read from yearbook page image (pdf p52); column sums to printed state total
+area_sown_more_than_once_ha,2021-22,Udupi,,43681.0,read from yearbook page image (pdf p52); column sums to printed state total
+area_sown_more_than_once_ha,2021-22,Bengaluru Urban,,9527.0,read from yearbook page image (pdf p52); column sums to printed state total
+area_sown_more_than_once_ha,2021-22,Ramanagara,,8883.0,read from yearbook page image (pdf p52); column sums to printed state total
+area_sown_more_than_once_ha,2021-22,Vijayanagara,,75249.0,read from yearbook page image (pdf p52); column sums to printed state total
+total_cropped_area_ha,2021-22,Chitradurga,571637,577637.0,read from yearbook page image (pdf p52); column sums to printed state total
+total_cropped_area_ha,2021-22,Ramanagara,,182220.0,read from yearbook page image (pdf p52); column sums to printed state total
+total_cropped_area_ha,2021-22,Vijayanagara,,408843.0,read from yearbook page image (pdf p52); column sums to printed state total
+factories_total,2021-22,Vijayapura,,117.0,read from yearbook page image (pdf p123); column sums to printed state total
+factories_total,2021-22,Chamarajanagar,,41.0,read from yearbook page image (pdf p123); column sums to printed state total
+factory_employees_female,2021-22,Bagalkote,119,1119.0,read from yearbook page image (pdf p123); column sums to printed state total
+factory_employees_female,2021-22,Chamarajanagar,159,1159.0,read from yearbook page image (pdf p123); column sums to printed state total
+national_highway_km,2021-22,Gadag,11.05,111.05,read from yearbook page image (pdf p150); column sums to printed state total
+national_highway_km,2021-22,Ballari,257.15,157.15,read from yearbook page image (pdf p150); column sums to printed state total
+major_bridges,2021-22,Raichur,,61.0,read from yearbook page image (pdf p150); column sums to printed state total
+major_bridges,2021-22,Dharwad,,11.0,read from yearbook page image (pdf p150); column sums to printed state total
+major_bridges,2021-22,Chikkaballapura,,13.0,read from yearbook page image (pdf p150); column sums to printed state total
+railway_line_km,2021-22,Bidar,,119.0,read from yearbook page image (pdf p150); column sums to printed state total
+railway_line_km,2021-22,Bengaluru Rural,,118.0,read from yearbook page image (pdf p150); column sums to printed state total
+rural_roads_total_km,2021-22,Kalaburagi,,11261.19,read from yearbook page image (pdf p151); column sums to printed state total
+rural_roads_total_km,2021-22,Uttara Kannada,,11767.65,read from yearbook page image (pdf p151); column sums to printed state total
+rural_roads_total_km,2021-22,Tumakuru,,11399.47,read from yearbook page image (pdf p151); column sums to printed state total
+rural_roads_total_km,2021-22,Bengaluru Urban,,1711.24,read from yearbook page image (pdf p151); column sums to printed state total
+ration_shops_total,2021-22,Dakshina Kannada,,458.0,read from yearbook page image (pdf p6); column sums to printed state total
+ration_shops_total,2021-22,Ramanagara,,559.0,read from yearbook page image (pdf p6); column sums to printed state total
+piped_water_schemes_cumulative,2021-22,Kalaburagi,,1111.0,read from yearbook page image (pdf p265); column sums to printed state total
+piped_water_schemes_cumulative,2021-22,Dharwad,,1251.0,read from yearbook page image (pdf p265); column sums to printed state total
+piped_water_schemes_cumulative,2021-22,Davanagere,,1101.0,read from yearbook page image (pdf p265); column sums to printed state total
+piped_water_schemes_cumulative,2021-22,Mandya,,1530.0,read from yearbook page image (pdf p265); column sums to printed state total
+mini_water_schemes_cumulative,2021-22,Bagalkote,166,1166.0,read from yearbook page image (pdf p265); column sums to printed state total
+mini_water_schemes_cumulative,2021-22,Mandya,4148,3148.0,read from yearbook page image (pdf p265); column sums to printed state total
+immunisation_col4_measles,2021-22,Raichur,4150,41150.0,read from yearbook page image (pdf p210); column sums to printed state total
+immunisation_col4_measles,2021-22,Chamarajanagar,,11081.0,read from yearbook page image (pdf p210); column sums to printed state total
+bank_credit_rrb_rs_lakh,2021-22,Gadag,,160718.95,read from yearbook page image (pdf p134); column sums to printed state total
+bank_credit_rrb_rs_lakh,2021-22,Bengaluru Rural,,24244.16,read from yearbook page image (pdf p134); column sums to printed state total
+bank_credit_rrb_rs_lakh,2021-22,Hassan,,111257.27,read from yearbook page image (pdf p134); column sums to printed state total
+bank_credit_rrb_rs_lakh,2021-22,Yadgir,,25271.96,read from yearbook page image (pdf p134); column sums to printed state total
+bank_branches_private,2021-22,Uttara Kannada,4,41.0,read from yearbook page image (pdf p137); column sums to printed state total
+bank_branches_private,2021-22,Bengaluru Urban,1222,1185.0,read from yearbook page image (pdf p137); column sums to printed state total
+bank_credit_private_rs_lakh,2021-22,Bengaluru Rural,,383346.34,read from yearbook page image (pdf p137); column sums to printed state total
+bank_deposits_private_rs_lakh,2021-22,Kalaburagi,246759,210909.1,read from yearbook page image (pdf p137); column sums to printed state total
+bank_deposits_private_rs_lakh,2021-22,Koppal,111437,43494.5,read from yearbook page image (pdf p137); column sums to printed state total
+urban_local_bodies_total,2021-22,Shivamogga,,11.0,read from yearbook page image (pdf p3); column sums to printed state total
+urban_local_bodies_total,2021-22,Tumakuru,,11.0,read from yearbook page image (pdf p3); column sums to printed state total
+veterinary_institutions_total,2021-22,Davanagere,,156.0,read from yearbook page image (pdf p118); column sums to printed state total
+veterinary_institutions_total,2021-22,Chamarajanagar,,83.0,read from yearbook page image (pdf p118); column sums to printed state total
+industrial_sheds,2021-22,Uttara Kannada,,110.0,read from yearbook page image (pdf p133); column sums to printed state total
+industrial_sheds,2021-22,Kolar,,110.0,read from yearbook page image (pdf p133); column sums to printed state total
+cane_crushed_mt,2021-22,Belagavi,2231118,22311118.0,read from yearbook page image (pdf p132); column sums to printed state total
+cane_crushed_mt,2021-22,Davanagere,,153821.19,read from yearbook page image (pdf p132); column sums to printed state total
+electricity_consumption_domestic_mu,2021-22,Belagavi,560.63,560.64,read from yearbook page image (pdf p284); column sums to printed state total
+electricity_consumption_domestic_mu,2021-22,Dharwad,433.57,645.68,read from yearbook page image (pdf p284); column sums to printed state total
+electricity_consumption_domestic_mu,2021-22,Mysuru,587.57,550.67,read from yearbook page image (pdf p284); column sums to printed state total
+electricity_consumption_domestic_mu,2021-22,Ramanagara,374.82,199.59,read from yearbook page image (pdf p284); column sums to printed state total
+electricity_consumption_domestic_mu,2021-22,Yadgir,83.7,83.71,read from yearbook page image (pdf p284); column sums to printed state total
+electricity_consumption_industry_mu,2021-22,Haveri,92.26,92.27,read from yearbook page image (pdf p284); column sums to printed state total
+electricity_consumption_commercial_mu,2021-22,Mysuru,151.356,215.94,read from yearbook page image (pdf p284); column sums to printed state total
+electricity_consumption_commercial_mu,2021-22,Ramanagara,119.51,55.61,read from yearbook page image (pdf p284); column sums to printed state total
+electricity_consumers_ip_sets,2021-22,Gadag,40945,41545.0,read from yearbook page image (pdf p282); column sums to printed state total
+electricity_consumers_industrial,2021-22,Chikkamagaluru,,7786.0,read from yearbook page image (pdf p281); column sums to printed state total
+electricity_consumers_industrial,2021-22,Vijayanagara,7499,7399.0,read from yearbook page image (pdf p281); column sums to printed state total
+primary_pupil_teacher_ratio,2021-22,Chikkamagaluru,,21.0,read from yearbook page image (pdf p178)
+primary_pupil_teacher_ratio,2021-22,Tumakuru,9,19.0,read from yearbook page image (pdf p178)
+primary_pupil_teacher_ratio,2021-22,Bengaluru Rural,7,17.0,read from yearbook page image (pdf p178)
+primary_pupil_teacher_ratio,2021-22,Ramanagara,9,19.0,read from yearbook page image (pdf p178)
+high_school_pupil_teacher_ratio,2021-22,Belagavi,,17.0,read from yearbook page image (pdf p179)
+high_school_pupil_teacher_ratio,2021-22,Dharwad,,17.0,read from yearbook page image (pdf p179)
+high_school_pupil_teacher_ratio,2021-22,Chitradurga,,13.0,read from yearbook page image (pdf p179)
+high_school_pupil_teacher_ratio,2021-22,Davanagere,,21.0,read from yearbook page image (pdf p179)
+pct_habitations_above_50_lpcd,2021-22,Uttara Kannada,,10.55,read from yearbook page image (pdf p264)
+pct_habitations_above_50_lpcd,2021-22,Ballari,,20.43,read from yearbook page image (pdf p264)
+pct_habitations_above_50_lpcd,2021-22,Dakshina Kannada,,15.06,read from yearbook page image (pdf p264)
+net_irrigated_share_of_net_sown_pct,2021-22,Ramanagara,,23.93,read from yearbook page image (pdf p54)
+net_irrigated_share_of_net_sown_pct,2021-22,Vijayanagara,,26.25,read from yearbook page image (pdf p54)
+cereals_production_t,2021-22,Uttara Kannada,147213,147211.0,read from yearbook page image (pdf p67)
+ssi_units_cumulative,2022-23,Vijayapura,45968,25968.0,read from yearbook page image (pdf p309); column sums to printed state total
+ssi_units_cumulative,2022-23,Dakshina Kannada,5604,25604.0,read from yearbook page image (pdf p309); column sums to printed state total
+milk_production,2018-19,Belagavi,857310,879.0,previous value was the 'Animals Treated' column; milk production column used (pdf p143)
+milk_production,2018-19,Bagalkote,525079,250.0,previous value was the 'Animals Treated' column; milk production column used (pdf p143)
+milk_production,2018-19,Vijayapura,301268,216.0,previous value was the 'Animals Treated' column; milk production column used (pdf p143)
+milk_production,2018-19,Kalaburagi,776405,164.0,previous value was the 'Animals Treated' column; milk production column used (pdf p143)
+milk_production,2018-19,Bidar,436677,154.0,previous value was the 'Animals Treated' column; milk production column used (pdf p143)
+milk_production,2018-19,Raichur,398436,170.0,previous value was the 'Animals Treated' column; milk production column used (pdf p143)
+milk_production,2018-19,Koppal,446680,177.0,previous value was the 'Animals Treated' column; milk production column used (pdf p143)
+milk_production,2018-19,Gadag,265911,81.0,previous value was the 'Animals Treated' column; milk production column used (pdf p143)
+milk_production,2018-19,Dharwad,481999,138.0,previous value was the 'Animals Treated' column; milk production column used (pdf p143)
+milk_production,2018-19,Uttara Kannada,638805,170.0,previous value was the 'Animals Treated' column; milk production column used (pdf p143)
+milk_production,2018-19,Haveri,349260,151.0,previous value was the 'Animals Treated' column; milk production column used (pdf p143)
+milk_production,2018-19,Ballari,604641,196.0,previous value was the 'Animals Treated' column; milk production column used (pdf p143)
+milk_production,2018-19,Chitradurga,488261,194.0,previous value was the 'Animals Treated' column; milk production column used (pdf p143)
+milk_production,2018-19,Davanagere,1301751,311.0,previous value was the 'Animals Treated' column; milk production column used (pdf p143)
+milk_production,2018-19,Shivamogga,534026,276.0,previous value was the 'Animals Treated' column; milk production column used (pdf p143)
+milk_production,2018-19,Udupi,207115,176.0,previous value was the 'Animals Treated' column; milk production column used (pdf p143)
+milk_production,2018-19,Chikkamagaluru,429139,160.0,previous value was the 'Animals Treated' column; milk production column used (pdf p143)
+milk_production,2018-19,Tumakuru,623215,733.0,previous value was the 'Animals Treated' column; milk production column used (pdf p143)
+milk_production,2018-19,Kolar,741924,327.0,previous value was the 'Animals Treated' column; milk production column used (pdf p143)
+milk_production,2018-19,Bengaluru Urban,313531,290.0,previous value was the 'Animals Treated' column; milk production column used (pdf p143)
+milk_production,2018-19,Bengaluru Rural,331883,261.0,previous value was the 'Animals Treated' column; milk production column used (pdf p143)
+milk_production,2018-19,Mandya,893432,389.0,previous value was the 'Animals Treated' column; milk production column used (pdf p143)
+milk_production,2018-19,Hassan,631424,492.0,previous value was the 'Animals Treated' column; milk production column used (pdf p143)
+milk_production,2018-19,Dakshina Kannada,301292,192.0,previous value was the 'Animals Treated' column; milk production column used (pdf p143)
+milk_production,2018-19,Kodagu,216826,52.0,previous value was the 'Animals Treated' column; milk production column used (pdf p143)
+milk_production,2018-19,Mysuru,595174,327.0,previous value was the 'Animals Treated' column; milk production column used (pdf p143)
+milk_production,2018-19,Chamarajanagar,308080,176.0,previous value was the 'Animals Treated' column; milk production column used (pdf p143)
+milk_production,2018-19,Chikkaballapura,739424,346.0,previous value was the 'Animals Treated' column; milk production column used (pdf p143)
+milk_production,2018-19,Ramanagara,387155,359.0,previous value was the 'Animals Treated' column; milk production column used (pdf p143)
+milk_production,2018-19,Yadgir,211816,92.0,previous value was the 'Animals Treated' column; milk production column used (pdf p143)
+egg_production,2018-19,Belagavi,879,2019.0,previous value was the milk column; egg production column used (pdf p143)
+egg_production,2018-19,Bagalkote,250,1751.0,previous value was the milk column; egg production column used (pdf p143)
+egg_production,2018-19,Vijayapura,216,371.0,previous value was the milk column; egg production column used (pdf p143)
+egg_production,2018-19,Kalaburagi,164,445.0,previous value was the milk column; egg production column used (pdf p143)
+egg_production,2018-19,Bidar,154,642.0,previous value was the milk column; egg production column used (pdf p143)
+egg_production,2018-19,Raichur,170,755.0,previous value was the milk column; egg production column used (pdf p143)
+egg_production,2018-19,Koppal,177,8993.0,previous value was the milk column; egg production column used (pdf p143)
+egg_production,2018-19,Gadag,81,316.0,previous value was the milk column; egg production column used (pdf p143)
+egg_production,2018-19,Dharwad,138,649.0,previous value was the milk column; egg production column used (pdf p143)
+egg_production,2018-19,Uttara Kannada,170,804.0,previous value was the milk column; egg production column used (pdf p143)
+egg_production,2018-19,Haveri,151,987.0,previous value was the milk column; egg production column used (pdf p143)
+egg_production,2018-19,Ballari,196,4619.0,previous value was the milk column; egg production column used (pdf p143)
+egg_production,2018-19,Chitradurga,194,3732.0,previous value was the milk column; egg production column used (pdf p143)
+egg_production,2018-19,Davanagere,311,4360.0,previous value was the milk column; egg production column used (pdf p143)
+egg_production,2018-19,Shivamogga,276,819.0,previous value was the milk column; egg production column used (pdf p143)
+egg_production,2018-19,Udupi,176,357.0,previous value was the milk column; egg production column used (pdf p143)
+egg_production,2018-19,Chikkamagaluru,160,330.0,previous value was the milk column; egg production column used (pdf p143)
+egg_production,2018-19,Tumakuru,733,1243.0,previous value was the milk column; egg production column used (pdf p143)
+egg_production,2018-19,Kolar,327,1599.0,previous value was the milk column; egg production column used (pdf p143)
+egg_production,2018-19,Bengaluru Urban,290,1848.0,previous value was the milk column; egg production column used (pdf p143)
+egg_production,2018-19,Bengaluru Rural,261,1805.0,previous value was the milk column; egg production column used (pdf p143)
+egg_production,2018-19,Mandya,389,1074.0,previous value was the milk column; egg production column used (pdf p143)
+egg_production,2018-19,Hassan,492,491.0,previous value was the milk column; egg production column used (pdf p143)
+egg_production,2018-19,Dakshina Kannada,192,246.0,previous value was the milk column; egg production column used (pdf p143)
+egg_production,2018-19,Kodagu,52,130.0,previous value was the milk column; egg production column used (pdf p143)
+egg_production,2018-19,Mysuru,327,17952.0,previous value was the milk column; egg production column used (pdf p143)
+egg_production,2018-19,Chamarajanagar,176,210.0,previous value was the milk column; egg production column used (pdf p143)
+egg_production,2018-19,Chikkaballapura,346,762.0,previous value was the milk column; egg production column used (pdf p143)
+egg_production,2018-19,Ramanagara,359,548.0,previous value was the milk column; egg production column used (pdf p143)
+egg_production,2018-19,Yadgir,92,276.0,previous value was the milk column; egg production column used (pdf p143)
+milk_production,2019-20,Belagavi,818333,1046.0,previous value was the 'Animals Treated' column; milk production column used (pdf p-)
+milk_production,2019-20,Bagalkote,507085,227.0,previous value was the 'Animals Treated' column; milk production column used (pdf p-)
+milk_production,2019-20,Vijayapura,289832,260.0,previous value was the 'Animals Treated' column; milk production column used (pdf p-)
+milk_production,2019-20,Kalaburagi,644534,164.0,previous value was the 'Animals Treated' column; milk production column used (pdf p-)
+milk_production,2019-20,Bidar,411879,233.0,previous value was the 'Animals Treated' column; milk production column used (pdf p-)
+milk_production,2019-20,Raichur,447172,179.0,previous value was the 'Animals Treated' column; milk production column used (pdf p-)
+milk_production,2019-20,Koppal,405308,201.0,previous value was the 'Animals Treated' column; milk production column used (pdf p-)
+milk_production,2019-20,Gadag,271485,95.0,previous value was the 'Animals Treated' column; milk production column used (pdf p-)
+milk_production,2019-20,Dharwad,457267,171.0,previous value was the 'Animals Treated' column; milk production column used (pdf p-)
+milk_production,2019-20,Uttara Kannada,611547,171.0,previous value was the 'Animals Treated' column; milk production column used (pdf p-)
+milk_production,2019-20,Haveri,491791,192.0,previous value was the 'Animals Treated' column; milk production column used (pdf p-)
+milk_production,2019-20,Ballari,674653,252.0,previous value was the 'Animals Treated' column; milk production column used (pdf p-)
+milk_production,2019-20,Chitradurga,708906,215.0,previous value was the 'Animals Treated' column; milk production column used (pdf p-)
+milk_production,2019-20,Davanagere,1301751,200.0,previous value was the 'Animals Treated' column; milk production column used (pdf p-)
+milk_production,2019-20,Shivamogga,552095,323.0,previous value was the 'Animals Treated' column; milk production column used (pdf p-)
+milk_production,2019-20,Udupi,211750,171.0,previous value was the 'Animals Treated' column; milk production column used (pdf p-)
+milk_production,2019-20,Chikkamagaluru,410386,184.0,previous value was the 'Animals Treated' column; milk production column used (pdf p-)
+milk_production,2019-20,Tumakuru,590464,765.0,previous value was the 'Animals Treated' column; milk production column used (pdf p-)
+milk_production,2019-20,Kolar,769846,326.0,previous value was the 'Animals Treated' column; milk production column used (pdf p-)
+milk_production,2019-20,Bengaluru Urban,1333415,334.0,previous value was the 'Animals Treated' column; milk production column used (pdf p-)
+milk_production,2019-20,Bengaluru Rural,325349,289.0,previous value was the 'Animals Treated' column; milk production column used (pdf p-)
+milk_production,2019-20,Mandya,772601,509.0,previous value was the 'Animals Treated' column; milk production column used (pdf p-)
+milk_production,2019-20,Hassan,541657,651.0,previous value was the 'Animals Treated' column; milk production column used (pdf p-)
+milk_production,2019-20,Dakshina Kannada,265985,216.0,previous value was the 'Animals Treated' column; milk production column used (pdf p-)
+milk_production,2019-20,Kodagu,215759,54.0,previous value was the 'Animals Treated' column; milk production column used (pdf p-)
+milk_production,2019-20,Mysuru,531399,458.0,previous value was the 'Animals Treated' column; milk production column used (pdf p-)
+milk_production,2019-20,Chamarajanagar,262617,176.0,previous value was the 'Animals Treated' column; milk production column used (pdf p-)
+milk_production,2019-20,Chikkaballapura,633684,274.0,previous value was the 'Animals Treated' column; milk production column used (pdf p-)
+milk_production,2019-20,Ramanagara,373080,410.0,previous value was the 'Animals Treated' column; milk production column used (pdf p-)
+milk_production,2019-20,Yadgir,297003,89.0,previous value was the 'Animals Treated' column; milk production column used (pdf p-)
+egg_production,2019-20,Belagavi,1046,1951.0,previous value was the milk column; egg production column used (pdf p-)
+egg_production,2019-20,Bagalkote,227,2304.0,previous value was the milk column; egg production column used (pdf p-)
+egg_production,2019-20,Vijayapura,260,421.0,previous value was the milk column; egg production column used (pdf p-)
+egg_production,2019-20,Kalaburagi,164,442.0,previous value was the milk column; egg production column used (pdf p-)
+egg_production,2019-20,Bidar,233,734.0,previous value was the milk column; egg production column used (pdf p-)
+egg_production,2019-20,Raichur,179,995.0,previous value was the milk column; egg production column used (pdf p-)
+egg_production,2019-20,Koppal,201,9531.0,previous value was the milk column; egg production column used (pdf p-)
+egg_production,2019-20,Gadag,95,339.0,previous value was the milk column; egg production column used (pdf p-)
+egg_production,2019-20,Dharwad,171,919.0,previous value was the milk column; egg production column used (pdf p-)
+egg_production,2019-20,Uttara Kannada,171,805.0,previous value was the milk column; egg production column used (pdf p-)
+egg_production,2019-20,Haveri,192,1035.0,previous value was the milk column; egg production column used (pdf p-)
+egg_production,2019-20,Ballari,252,6209.0,previous value was the milk column; egg production column used (pdf p-)
+egg_production,2019-20,Chitradurga,215,2542.0,previous value was the milk column; egg production column used (pdf p-)
+egg_production,2019-20,Davanagere,200,5302.0,previous value was the milk column; egg production column used (pdf p-)
+egg_production,2019-20,Shivamogga,323,883.0,previous value was the milk column; egg production column used (pdf p-)
+egg_production,2019-20,Udupi,171,415.0,previous value was the milk column; egg production column used (pdf p-)
+egg_production,2019-20,Chikkamagaluru,184,468.0,previous value was the milk column; egg production column used (pdf p-)
+egg_production,2019-20,Tumakuru,765,1618.0,previous value was the milk column; egg production column used (pdf p-)
+egg_production,2019-20,Kolar,326,2278.0,previous value was the milk column; egg production column used (pdf p-)
+egg_production,2019-20,Bengaluru Urban,334,2248.0,previous value was the milk column; egg production column used (pdf p-)
+egg_production,2019-20,Bengaluru Rural,289,2914.0,previous value was the milk column; egg production column used (pdf p-)
+egg_production,2019-20,Mandya,509,1101.0,previous value was the milk column; egg production column used (pdf p-)
+egg_production,2019-20,Hassan,651,757.0,previous value was the milk column; egg production column used (pdf p-)
+egg_production,2019-20,Dakshina Kannada,216,381.0,previous value was the milk column; egg production column used (pdf p-)
+egg_production,2019-20,Kodagu,54,186.0,previous value was the milk column; egg production column used (pdf p-)
+egg_production,2019-20,Mysuru,458,16813.0,previous value was the milk column; egg production column used (pdf p-)
+egg_production,2019-20,Chamarajanagar,176,210.0,previous value was the milk column; egg production column used (pdf p-)
+egg_production,2019-20,Chikkaballapura,274,828.0,previous value was the milk column; egg production column used (pdf p-)
+egg_production,2019-20,Ramanagara,410,880.0,previous value was the milk column; egg production column used (pdf p-)
+egg_production,2019-20,Yadgir,89,295.0,previous value was the milk column; egg production column used (pdf p-)
+milk_production,2021-22,Belagavi,1018547,1156.0,previous value was the 'Animals Treated' column; milk production column used (pdf p119)
+milk_production,2021-22,Bagalkote,530679,379.0,previous value was the 'Animals Treated' column; milk production column used (pdf p119)
+milk_production,2021-22,Vijayapura,394455,447.0,previous value was the 'Animals Treated' column; milk production column used (pdf p119)
+milk_production,2021-22,Kalaburagi,911830,283.0,previous value was the 'Animals Treated' column; milk production column used (pdf p119)
+milk_production,2021-22,Bidar,522257,212.0,previous value was the 'Animals Treated' column; milk production column used (pdf p119)
+milk_production,2021-22,Raichur,526820,265.0,previous value was the 'Animals Treated' column; milk production column used (pdf p119)
+milk_production,2021-22,Koppal,368266,268.0,previous value was the 'Animals Treated' column; milk production column used (pdf p119)
+milk_production,2021-22,Gadag,234263,127.0,previous value was the 'Animals Treated' column; milk production column used (pdf p119)
+milk_production,2021-22,Dharwad,524313,213.0,previous value was the 'Animals Treated' column; milk production column used (pdf p119)
+milk_production,2021-22,Uttara Kannada,874195,186.0,previous value was the 'Animals Treated' column; milk production column used (pdf p119)
+milk_production,2021-22,Haveri,576552,255.0,previous value was the 'Animals Treated' column; milk production column used (pdf p119)
+milk_production,2021-22,Ballari,256008,302.0,previous value was the 'Animals Treated' column; milk production column used (pdf p119)
+milk_production,2021-22,Chitradurga,793715,373.0,previous value was the 'Animals Treated' column; milk production column used (pdf p119)
+milk_production,2021-22,Davanagere,681574,321.0,previous value was the 'Animals Treated' column; milk production column used (pdf p119)
+milk_production,2021-22,Shivamogga,656624,410.0,previous value was the 'Animals Treated' column; milk production column used (pdf p119)
+milk_production,2021-22,Udupi,220785,232.0,previous value was the 'Animals Treated' column; milk production column used (pdf p119)
+milk_production,2021-22,Chikkamagaluru,580862,231.0,previous value was the 'Animals Treated' column; milk production column used (pdf p119)
+milk_production,2021-22,Tumakuru,930645,983.0,previous value was the 'Animals Treated' column; milk production column used (pdf p119)
+milk_production,2021-22,Kolar,743721,434.0,previous value was the 'Animals Treated' column; milk production column used (pdf p119)
+milk_production,2021-22,Bengaluru Urban,392918,521.0,previous value was the 'Animals Treated' column; milk production column used (pdf p119)
+milk_production,2021-22,Bengaluru Rural,490634,201.0,previous value was the 'Animals Treated' column; milk production column used (pdf p119)
+milk_production,2021-22,Mandya,832367,623.0,previous value was the 'Animals Treated' column; milk production column used (pdf p119)
+milk_production,2021-22,Hassan,739676,809.0,previous value was the 'Animals Treated' column; milk production column used (pdf p119)
+milk_production,2021-22,Dakshina Kannada,342283,150.0,previous value was the 'Animals Treated' column; milk production column used (pdf p119)
+milk_production,2021-22,Kodagu,309034,69.0,previous value was the 'Animals Treated' column; milk production column used (pdf p119)
+milk_production,2021-22,Mysuru,669864,661.0,previous value was the 'Animals Treated' column; milk production column used (pdf p119)
+milk_production,2021-22,Chamarajanagar,350764,288.0,previous value was the 'Animals Treated' column; milk production column used (pdf p119)
+milk_production,2021-22,Chikkaballapura,797334,380.0,previous value was the 'Animals Treated' column; milk production column used (pdf p119)
+milk_production,2021-22,Ramanagara,429436,564.0,previous value was the 'Animals Treated' column; milk production column used (pdf p119)
+milk_production,2021-22,Yadgir,356816,112.0,previous value was the 'Animals Treated' column; milk production column used (pdf p119)
+milk_production,2021-22,Vijayanagara,391692,119.0,previous value was the 'Animals Treated' column; milk production column used (pdf p119)
+egg_production,2021-22,Belagavi,1156,2505.0,previous value was the milk column; egg production column used (pdf p119)
+egg_production,2021-22,Bagalkote,379,2754.0,previous value was the milk column; egg production column used (pdf p119)
+egg_production,2021-22,Vijayapura,447,696.0,previous value was the milk column; egg production column used (pdf p119)
+egg_production,2021-22,Kalaburagi,283,423.0,previous value was the milk column; egg production column used (pdf p119)
+egg_production,2021-22,Bidar,212,920.0,previous value was the milk column; egg production column used (pdf p119)
+egg_production,2021-22,Raichur,265,736.0,previous value was the milk column; egg production column used (pdf p119)
+egg_production,2021-22,Koppal,268,16240.0,previous value was the milk column; egg production column used (pdf p119)
+egg_production,2021-22,Gadag,127,473.0,previous value was the milk column; egg production column used (pdf p119)
+egg_production,2021-22,Dharwad,213,1593.0,previous value was the milk column; egg production column used (pdf p119)
+egg_production,2021-22,Uttara Kannada,186,940.0,previous value was the milk column; egg production column used (pdf p119)
+egg_production,2021-22,Haveri,255,1032.0,previous value was the milk column; egg production column used (pdf p119)
+egg_production,2021-22,Ballari,302,2936.0,previous value was the milk column; egg production column used (pdf p119)
+egg_production,2021-22,Chitradurga,373,4356.0,previous value was the milk column; egg production column used (pdf p119)
+egg_production,2021-22,Davanagere,321,5550.0,previous value was the milk column; egg production column used (pdf p119)
+egg_production,2021-22,Shivamogga,410,1083.0,previous value was the milk column; egg production column used (pdf p119)
+egg_production,2021-22,Udupi,232,495.0,previous value was the milk column; egg production column used (pdf p119)
+egg_production,2021-22,Chikkamagaluru,231,443.0,previous value was the milk column; egg production column used (pdf p119)
+egg_production,2021-22,Tumakuru,983,2836.0,previous value was the milk column; egg production column used (pdf p119)
+egg_production,2021-22,Kolar,434,4473.0,previous value was the milk column; egg production column used (pdf p119)
+egg_production,2021-22,Bengaluru Urban,521,2700.0,previous value was the milk column; egg production column used (pdf p119)
+egg_production,2021-22,Bengaluru Rural,201,2390.0,previous value was the milk column; egg production column used (pdf p119)
+egg_production,2021-22,Mandya,623,1305.0,previous value was the milk column; egg production column used (pdf p119)
+egg_production,2021-22,Hassan,809,1059.0,previous value was the milk column; egg production column used (pdf p119)
+egg_production,2021-22,Dakshina Kannada,150,405.0,previous value was the milk column; egg production column used (pdf p119)
+egg_production,2021-22,Kodagu,69,175.0,previous value was the milk column; egg production column used (pdf p119)
+egg_production,2021-22,Mysuru,661,14406.0,previous value was the milk column; egg production column used (pdf p119)
+egg_production,2021-22,Chamarajanagar,288,245.0,previous value was the milk column; egg production column used (pdf p119)
+egg_production,2021-22,Chikkaballapura,380,2021.0,previous value was the milk column; egg production column used (pdf p119)
+egg_production,2021-22,Ramanagara,564,1352.0,previous value was the milk column; egg production column used (pdf p119)
+egg_production,2021-22,Yadgir,112,382.0,previous value was the milk column; egg production column used (pdf p119)
+egg_production,2021-22,Vijayanagara,119,3990.0,previous value was the milk column; egg production column used (pdf p119)
+milk_production,2022-23,Belagavi,947195,789.0,previous value was the 'Animals Treated' column; milk production column used (pdf p290)
+milk_production,2022-23,Bagalkote,551938,391.0,previous value was the 'Animals Treated' column; milk production column used (pdf p290)
+milk_production,2022-23,Vijayapura,424269,416.0,previous value was the 'Animals Treated' column; milk production column used (pdf p290)
+milk_production,2022-23,Kalaburagi,932943,339.0,previous value was the 'Animals Treated' column; milk production column used (pdf p290)
+milk_production,2022-23,Bidar,484242,212.0,previous value was the 'Animals Treated' column; milk production column used (pdf p290)
+milk_production,2022-23,Raichur,506733,316.0,previous value was the 'Animals Treated' column; milk production column used (pdf p290)
+milk_production,2022-23,Koppal,377013,176.0,previous value was the 'Animals Treated' column; milk production column used (pdf p290)
+milk_production,2022-23,Gadag,262438,135.0,previous value was the 'Animals Treated' column; milk production column used (pdf p290)
+milk_production,2022-23,Dharwad,544073,264.0,previous value was the 'Animals Treated' column; milk production column used (pdf p290)
+milk_production,2022-23,Uttara Kannada,728867,239.0,previous value was the 'Animals Treated' column; milk production column used (pdf p290)
+milk_production,2022-23,Haveri,653385,253.0,previous value was the 'Animals Treated' column; milk production column used (pdf p290)
+milk_production,2022-23,Ballari,309719,423.0,previous value was the 'Animals Treated' column; milk production column used (pdf p290)
+milk_production,2022-23,Chitradurga,777958,214.0,previous value was the 'Animals Treated' column; milk production column used (pdf p290)
+milk_production,2022-23,Davanagere,648206,473.0,previous value was the 'Animals Treated' column; milk production column used (pdf p290)
+milk_production,2022-23,Shivamogga,602049,686.0,previous value was the 'Animals Treated' column; milk production column used (pdf p290)
+milk_production,2022-23,Udupi,231780,223.0,previous value was the 'Animals Treated' column; milk production column used (pdf p290)
+milk_production,2022-23,Chikkamagaluru,564900,258.0,previous value was the 'Animals Treated' column; milk production column used (pdf p290)
+milk_production,2022-23,Tumakuru,860132,1088.0,previous value was the 'Animals Treated' column; milk production column used (pdf p290)
+milk_production,2022-23,Kolar,750716,472.0,previous value was the 'Animals Treated' column; milk production column used (pdf p290)
+milk_production,2022-23,Bengaluru Urban,440240,616.0,previous value was the 'Animals Treated' column; milk production column used (pdf p290)
+milk_production,2022-23,Bengaluru Rural,660320,369.0,previous value was the 'Animals Treated' column; milk production column used (pdf p290)
+milk_production,2022-23,Mandya,766214,349.0,previous value was the 'Animals Treated' column; milk production column used (pdf p290)
+milk_production,2022-23,Hassan,657284,782.0,previous value was the 'Animals Treated' column; milk production column used (pdf p290)
+milk_production,2022-23,Dakshina Kannada,334139,142.0,previous value was the 'Animals Treated' column; milk production column used (pdf p290)
+milk_production,2022-23,Kodagu,289004,88.0,previous value was the 'Animals Treated' column; milk production column used (pdf p290)
+milk_production,2022-23,Mysuru,689764,819.0,previous value was the 'Animals Treated' column; milk production column used (pdf p290)
+milk_production,2022-23,Chamarajanagar,393401,296.0,previous value was the 'Animals Treated' column; milk production column used (pdf p290)
+milk_production,2022-23,Chikkaballapura,778153,523.0,previous value was the 'Animals Treated' column; milk production column used (pdf p290)
+milk_production,2022-23,Ramanagara,426003,570.0,previous value was the 'Animals Treated' column; milk production column used (pdf p290)
+milk_production,2022-23,Yadgir,361395,103.0,previous value was the 'Animals Treated' column; milk production column used (pdf p290)
+milk_production,2022-23,Vijayanagara,401632,119.0,previous value was the 'Animals Treated' column; milk production column used (pdf p290)
+egg_production,2022-23,Belagavi,789,2989.0,previous value was the milk column; egg production column used (pdf p290)
+egg_production,2022-23,Bagalkote,391,3065.0,previous value was the milk column; egg production column used (pdf p290)
+egg_production,2022-23,Vijayapura,416,364.0,previous value was the milk column; egg production column used (pdf p290)
+egg_production,2022-23,Kalaburagi,339,402.0,previous value was the milk column; egg production column used (pdf p290)
+egg_production,2022-23,Bidar,212,920.0,previous value was the milk column; egg production column used (pdf p290)
+egg_production,2022-23,Raichur,316,812.0,previous value was the milk column; egg production column used (pdf p290)
+egg_production,2022-23,Koppal,176,13976.0,previous value was the milk column; egg production column used (pdf p290)
+egg_production,2022-23,Gadag,135,466.0,previous value was the milk column; egg production column used (pdf p290)
+egg_production,2022-23,Dharwad,264,1084.0,previous value was the milk column; egg production column used (pdf p290)
+egg_production,2022-23,Uttara Kannada,239,922.0,previous value was the milk column; egg production column used (pdf p290)
+egg_production,2022-23,Haveri,253,571.0,previous value was the milk column; egg production column used (pdf p290)
+egg_production,2022-23,Ballari,423,7256.0,previous value was the milk column; egg production column used (pdf p290)
+egg_production,2022-23,Chitradurga,214,2188.0,previous value was the milk column; egg production column used (pdf p290)
+egg_production,2022-23,Davanagere,473,5656.0,previous value was the milk column; egg production column used (pdf p290)
+egg_production,2022-23,Shivamogga,686,1171.0,previous value was the milk column; egg production column used (pdf p290)
+egg_production,2022-23,Udupi,223,393.0,previous value was the milk column; egg production column used (pdf p290)
+egg_production,2022-23,Chikkamagaluru,258,351.0,previous value was the milk column; egg production column used (pdf p290)
+egg_production,2022-23,Tumakuru,1088,2863.0,previous value was the milk column; egg production column used (pdf p290)
+egg_production,2022-23,Kolar,472,4799.0,previous value was the milk column; egg production column used (pdf p290)
+egg_production,2022-23,Bengaluru Urban,616,2837.0,previous value was the milk column; egg production column used (pdf p290)
+egg_production,2022-23,Bengaluru Rural,369,3831.0,previous value was the milk column; egg production column used (pdf p290)
+egg_production,2022-23,Mandya,349,1211.0,previous value was the milk column; egg production column used (pdf p290)
+egg_production,2022-23,Hassan,782,952.0,previous value was the milk column; egg production column used (pdf p290)
+egg_production,2022-23,Dakshina Kannada,142,359.0,previous value was the milk column; egg production column used (pdf p290)
+egg_production,2022-23,Kodagu,88,200.0,previous value was the milk column; egg production column used (pdf p290)
+egg_production,2022-23,Mysuru,819,20634.0,previous value was the milk column; egg production column used (pdf p290)
+egg_production,2022-23,Chamarajanagar,296,258.0,previous value was the milk column; egg production column used (pdf p290)
+egg_production,2022-23,Chikkaballapura,523,2093.0,previous value was the milk column; egg production column used (pdf p290)
+egg_production,2022-23,Ramanagara,570,1340.0,previous value was the milk column; egg production column used (pdf p290)
+egg_production,2022-23,Yadgir,103,275.0,previous value was the milk column; egg production column used (pdf p290)
+egg_production,2022-23,Vijayanagara,119,3990.0,previous value was the milk column; egg production column used (pdf p290)
+milk_production,2023-24,Belagavi,1003329,753.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2023-24,Bagalkote,519473,394.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2023-24,Vijayapura,408956,433.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2023-24,Kalaburagi,932943,300.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2023-24,Bidar,484242,305.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2023-24,Raichur,381925,289.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2023-24,Koppal,377013,287.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2023-24,Gadag,210544,159.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2023-24,Dharwad,572523,246.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2023-24,Uttara Kannada,644420,218.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2023-24,Haveri,607257,272.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2023-24,Ballari,27702,423.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2023-24,Chitradurga,747548,454.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2023-24,Davanagere,638271,478.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2023-24,Shivamogga,499512,705.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2023-24,Udupi,230031,269.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2023-24,Chikkamagaluru,522638,289.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2023-24,Tumakuru,831576,1122.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2023-24,Kolar,829458,0.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2023-24,Bengaluru Urban,475071,704.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2023-24,Bengaluru Rural,522569,362.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2023-24,Mandya,707215,390.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2023-24,Hassan,657284,887.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2023-24,Dakshina Kannada,328827,361.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2023-24,Kodagu,270197,92.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2023-24,Mysuru,691682,921.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2023-24,Chamarajanagar,345868,391.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2023-24,Chikkaballapura,828496,608.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2023-24,Ramanagara,407143,639.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2023-24,Yadgir,346164,122.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2023-24,Vijayanagara,318480,119.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+egg_production,2023-24,Belagavi,753,3127.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2023-24,Bagalkote,394,3121.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2023-24,Vijayapura,433,361.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2023-24,Kalaburagi,300,400.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2023-24,Bidar,305,1237.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2023-24,Raichur,289,951.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2023-24,Koppal,287,14890.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2023-24,Gadag,159,457.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2023-24,Dharwad,246,1100.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2023-24,Uttara Kannada,218,1018.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2023-24,Haveri,272,539.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2023-24,Ballari,423,7828.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2023-24,Chitradurga,454,5518.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2023-24,Davanagere,478,6270.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2023-24,Shivamogga,705,1271.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2023-24,Udupi,269,423.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2023-24,Chikkamagaluru,289,438.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2023-24,Tumakuru,1122,3013.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2023-24,Bengaluru Urban,704,3085.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2023-24,Bengaluru Rural,362,4058.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2023-24,Mandya,390,1291.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2023-24,Hassan,887,870.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2023-24,Dakshina Kannada,361,399.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2023-24,Kodagu,92,214.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2023-24,Mysuru,921,21616.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2023-24,Chamarajanagar,391,255.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2023-24,Chikkaballapura,608,2016.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2023-24,Ramanagara,639,1401.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2023-24,Yadgir,122,538.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2023-24,Vijayanagara,119,3990.0,previous value was the milk column; egg production column used (pdf p192)
+milk_production,2024-25,Belagavi,872567,825.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2024-25,Bagalkote,480809,416.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2024-25,Vijayapura,31207,461.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2024-25,Kalaburagi,675620,364.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2024-25,Bidar,484242,373.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2024-25,Raichur,506733,337.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2024-25,Koppal,254299,327.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2024-25,Gadag,210544,143.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2024-25,Dharwad,676546,279.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2024-25,Uttara Kannada,587805,254.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2024-25,Haveri,653385,266.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2024-25,Ballari,270829,446.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2024-25,Chitradurga,777958,479.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2024-25,Davanagere,687714,492.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2024-25,Shivamogga,443818,720.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2024-25,Udupi,185276,236.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2024-25,Chikkamagaluru,564900,289.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2024-25,Tumakuru,2392600,1137.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2024-25,Kolar,750716,491.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2024-25,Bengaluru Urban,360509,640.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2024-25,Bengaluru Rural,497800,384.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2024-25,Mandya,651006,364.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2024-25,Hassan,694194,817.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2024-25,Dakshina Kannada,390498,373.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2024-25,Kodagu,234962,91.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2024-25,Mysuru,689764,859.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2024-25,Chamarajanagar,289796,307.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2024-25,Chikkaballapura,774615,544.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2024-25,Ramanagara,368143,595.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2024-25,Yadgir,298269,152.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+milk_production,2024-25,Vijayanagara,320430,0.0,previous value was the 'Animals Treated' column; milk production column used (pdf p192)
+egg_production,2024-25,Belagavi,825,3115.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2024-25,Bagalkote,416,3185.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2024-25,Vijayapura,461,396.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2024-25,Kalaburagi,364,445.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2024-25,Bidar,373,1125.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2024-25,Raichur,337,878.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2024-25,Koppal,327,16368.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2024-25,Gadag,143,496.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2024-25,Dharwad,279,1150.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2024-25,Uttara Kannada,254,982.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2024-25,Haveri,266,618.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2024-25,Ballari,446,7486.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2024-25,Chitradurga,479,6120.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2024-25,Davanagere,492,6132.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2024-25,Shivamogga,720,1260.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2024-25,Udupi,236,408.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2024-25,Chikkamagaluru,289,432.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2024-25,Tumakuru,1137,3095.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2024-25,Kolar,491,5348.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2024-25,Bengaluru Urban,640,2961.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2024-25,Bengaluru Rural,384,3958.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2024-25,Mandya,364,1291.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2024-25,Hassan,817,1026.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2024-25,Dakshina Kannada,373,401.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2024-25,Kodagu,91,212.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2024-25,Mysuru,859,21229.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2024-25,Chamarajanagar,307,270.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2024-25,Chikkaballapura,544,2237.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2024-25,Ramanagara,595,1408.0,previous value was the milk column; egg production column used (pdf p192)
+egg_production,2024-25,Yadgir,152,561.0,previous value was the milk column; egg production column used (pdf p192)
+bank_deposits_total_rs_lakh,2021-22,Kalaburagi,1753650.1,1717800.2,recomputed from corrected inputs
+credit_deposit_ratio_pct,2021-22,Kalaburagi,67.71,69.12,recomputed from corrected inputs
+bank_deposits_total_rs_lakh,2021-22,Koppal,588369,520426.5,recomputed from corrected inputs
+credit_deposit_ratio_pct,2021-22,Koppal,72.65,82.13,recomputed from corrected inputs
+bank_credit_total_rs_lakh,2021-22,Gadag,,523301.64,recomputed from corrected inputs
+credit_deposit_ratio_pct,2021-22,Gadag,,82.74,recomputed from corrected inputs
+bank_branches_total,2021-22,Uttara Kannada,230,267.0,recomputed from corrected inputs
+cropping_intensity_pct,2021-22,Chitradurga,127.35,128.68,recomputed from corrected inputs
+bank_branches_total,2021-22,Bengaluru Urban,2692,2655.0,recomputed from corrected inputs
+bank_credit_total_rs_lakh,2021-22,Bengaluru Rural,,902867.71,recomputed from corrected inputs
+credit_deposit_ratio_pct,2021-22,Bengaluru Rural,,69.18,recomputed from corrected inputs
+bank_credit_total_rs_lakh,2021-22,Hassan,,1132228.27,recomputed from corrected inputs
+credit_deposit_ratio_pct,2021-22,Hassan,,90.55,recomputed from corrected inputs
+cropping_intensity_pct,2021-22,Ramanagara,,105.12,recomputed from corrected inputs
+bank_credit_total_rs_lakh,2021-22,Yadgir,,178764.24,recomputed from corrected inputs
+credit_deposit_ratio_pct,2021-22,Yadgir,,47.78,recomputed from corrected inputs
+cropping_intensity_pct,2021-22,Vijayanagara,,122.56,recomputed from corrected inputs
+primary_pupil_teacher_ratio,2019-20,Bidar,,38.0,"read from yearbook (text edition, col 1058)"
+primary_pupil_teacher_ratio,2022-23,Haveri,,43.0,read from yearbook (pdf p372)
+engineering_students_total,2024-25,Koppal,,1549.0,read from yearbook (pdf p318-319)
+pct_habitations_all_weather_road,2023-24,Bagalkote,71.24,77.24,read from yearbook (pdf p241)
+pct_habitations_above_50_lpcd,2018-19,Bengaluru Urban,,20.3,read from yearbook (pdf p228)
+pct_habitations_above_50_lpcd,2018-19,Ramanagara,,7.82,read from yearbook (pdf p228)
+pct_habitations_above_50_lpcd,2019-20,Ballari,,22.59,"read from yearbook (text edition, col 1402)"
+pct_habitations_above_50_lpcd,2019-20,Kodagu,,11.06,"read from yearbook (text edition, col 1402)"
+pct_habitations_above_50_lpcd,2019-20,Chikkaballapura,,9.64,"read from yearbook (text edition, col 1402)"
+pct_habitations_above_50_lpcd,2019-20,Ramanagara,,10.96,"read from yearbook (text edition, col 1402)"
+pct_habitations_above_50_lpcd,2022-23,Dakshina Kannada,,14.43,read from yearbook (pdf p492)
+pct_habitations_above_50_lpcd,2022-23,Mysuru,,52.53,read from yearbook (pdf p492)
+pct_habitations_above_50_lpcd,2023-24,Udupi,,52.2,read from yearbook (pdf p394)
+pct_habitations_above_50_lpcd,2023-24,Vijayanagara,,2.98,read from yearbook (pdf p394)
+pct_habitations_above_50_lpcd,2024-25,Bengaluru Rural,,92.45,read from yearbook (pdf p394)
+industrial_estates,2022-23,Belagavi,58148,20.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_estates,2022-23,Bagalkote,30273,6.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_estates,2022-23,Vijayapura,32884,4.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_estates,2022-23,Kalaburagi,32316,10.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_estates,2022-23,Bidar,27577,8.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_estates,2022-23,Raichur,28156,4.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_estates,2022-23,Koppal,21659,2.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_estates,2022-23,Gadag,18392,7.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_estates,2022-23,Dharwad,33724,15.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_estates,2022-23,Uttara Kannada,25964,8.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_estates,2022-23,Haveri,25061,6.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_estates,2022-23,Ballari,28587,4.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_estates,2022-23,Chitradurga,24276,7.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_estates,2022-23,Davanagere,35144,5.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_estates,2022-23,Shivamogga,40759,10.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_estates,2022-23,Udupi,27066,3.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_estates,2022-23,Chikkamagaluru,26110,3.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_estates,2022-23,Tumakuru,53446,22.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_estates,2022-23,Kolar,26406,13.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_estates,2022-23,Bengaluru Urban,222886,19.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_estates,2022-23,Bengaluru Rural,18568,3.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_estates,2022-23,Mandya,40204,7.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_estates,2022-23,Hassan,34763,7.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_estates,2022-23,Dakshina Kannada,46875,15.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_estates,2022-23,Kodagu,8893,3.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_estates,2022-23,Mysuru,48027,7.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_estates,2022-23,Chamarajanagar,19916,3.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_estates,2022-23,Chikkaballapura,18485,5.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_estates,2022-23,Ramanagara,20953,6.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_estates,2022-23,Yadgir,18503,3.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_estates,2022-23,Vijayanagara,20267,2.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_sheds,2022-23,Belagavi,20,363.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_sheds,2022-23,Bagalkote,6,72.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_sheds,2022-23,Vijayapura,4,89.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_sheds,2022-23,Kalaburagi,10,149.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_sheds,2022-23,Bidar,8,105.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_sheds,2022-23,Raichur,4,60.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_sheds,2022-23,Koppal,2,4.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_sheds,2022-23,Gadag,7,35.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_sheds,2022-23,Dharwad,15,587.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_sheds,2022-23,Uttara Kannada,8,112.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_sheds,2022-23,Haveri,6,32.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_sheds,2022-23,Ballari,4,803.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_sheds,2022-23,Chitradurga,7,104.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_sheds,2022-23,Davanagere,5,134.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_sheds,2022-23,Shivamogga,10,226.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_sheds,2022-23,Udupi,3,78.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_sheds,2022-23,Chikkamagaluru,3,42.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_sheds,2022-23,Tumakuru,22,154.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_sheds,2022-23,Kolar,13,110.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_sheds,2022-23,Bengaluru Urban,19,1805.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_sheds,2022-23,Bengaluru Rural,3,194.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_sheds,2022-23,Mandya,7,145.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_sheds,2022-23,Hassan,7,120.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_sheds,2022-23,Dakshina Kannada,15,273.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_sheds,2022-23,Kodagu,3,38.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_sheds,2022-23,Mysuru,7,536.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_sheds,2022-23,Chamarajanagar,3,47.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_sheds,2022-23,Chikkaballapura,5,95.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_sheds,2022-23,Ramanagara,6,53.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_sheds,2022-23,Vijayanagara,2,58.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_plots,2022-23,Belagavi,363,3083.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_plots,2022-23,Bagalkote,72,249.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_plots,2022-23,Vijayapura,89,1119.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_plots,2022-23,Kalaburagi,149,584.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_plots,2022-23,Bidar,105,338.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_plots,2022-23,Raichur,60,215.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_plots,2022-23,Koppal,4,518.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_plots,2022-23,Gadag,35,422.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_plots,2022-23,Dharwad,587,2625.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_plots,2022-23,Uttara Kannada,112,489.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_plots,2022-23,Haveri,32,302.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_plots,2022-23,Ballari,803,1087.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_plots,2022-23,Chitradurga,104,774.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_plots,2022-23,Davanagere,134,843.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_plots,2022-23,Shivamogga,226,634.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_plots,2022-23,Udupi,78,90.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_plots,2022-23,Chikkamagaluru,42,156.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_plots,2022-23,Tumakuru,154,2088.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_plots,2022-23,Kolar,110,2252.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_plots,2022-23,Bengaluru Urban,1805,611.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_plots,2022-23,Bengaluru Rural,194,593.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_plots,2022-23,Mandya,145,115.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_plots,2022-23,Hassan,120,229.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_plots,2022-23,Dakshina Kannada,273,934.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_plots,2022-23,Kodagu,38,49.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_plots,2022-23,Mysuru,536,308.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_plots,2022-23,Chamarajanagar,47,93.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_plots,2022-23,Chikkaballapura,95,162.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_plots,2022-23,Ramanagara,53,129.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_plots,2022-23,Yadgir,3,259.0,read from yearbook (pdf p312; the column beside it had been taken)
+industrial_plots,2022-23,Vijayanagara,58,168.0,read from yearbook (pdf p312; the column beside it had been taken)

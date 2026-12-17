@@ -2,7 +2,7 @@ feature,parameter,higher_is_better
 irrigated_share_pct,agriculture,True
 cropping_intensity_pct,agriculture,True
 foodgrain_yield_t_per_ha,agriculture,True
-milk_per_1000_pop,agriculture,True
+milk_kg_per_person,agriculture,True
 school_enrolment_per_1000,education,True
 schools_per_lakh,education,True
 primary_pupil_teacher_ratio,education,False

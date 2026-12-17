@@ -67,7 +67,7 @@ report = []
 for param, iid, rx in ALL:
     m = MAP[iid]
     for y in data:
-        codes = m[y] if y in ("2018-19", "2019-20", "2021-22") else m["2021+"]
+        codes = m[y] if y in m else m["2021+"]
         if not codes:
             report.append([param, iid, y, "", "", "", "", "not in this edition / not mapped"]); continue
         codes = codes if isinstance(codes, list) else [codes]

@@ -1,0 +1,12 @@
+.m3stage{position:relative;border-radius:10px;overflow:hidden;background:light-dark(#a3c7d1,#1c3139)}
+.m3 canvas{display:block;width:100%;aspect-ratio:1/1.04;max-height:620px;touch-action:pan-y;cursor:grab}.m3 canvas:active{cursor:grabbing}
+.m3 canvas:focus-visible{outline-offset:-3px}
+.m3hint{position:absolute;left:12px;top:10px;font-size:13px;color:light-dark(#12343d,#c7dbe1);pointer-events:none}
+.m3ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:12px;font-size:14px}
+.m3ctl label{display:flex;align-items:center;gap:8px}.m3ctl select{min-height:44px;max-width:190px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:inherit;font:inherit;font-size:16px}
+.m3ctl input{width:110px;min-height:32px;accent-color:var(--acc)}
+.m3ctl button{min-height:44px;padding:8px 14px;border:1px solid var(--ink);border-radius:8px;background:none;color:inherit;font:inherit;font-weight:600}.m3ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.m3tip{position:absolute;pointer-events:none;background:#12262c;color:#fff;padding:6px 9px;border-radius:6px;font-size:13px;max-width:calc(100% - 12px);z-index:2}
+.s3 canvas{display:block;width:100%;aspect-ratio:1.45;max-height:560px;touch-action:pan-y;cursor:grab}.s3 canvas:active{cursor:grabbing}.s3 canvas:focus-visible{outline-offset:-3px}
+.s3msg{position:absolute;inset:auto 16px 45%;margin:0;text-align:center;color:light-dark(#12343d,#c7dbe1)}
+@media(max-width:860px){.s3 canvas{aspect-ratio:1.1}}

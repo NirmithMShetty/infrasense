@@ -14,7 +14,7 @@ from models import fit_tiers
 
 LABELS = {
  "irrigated_share_pct": ("Net irrigated area", "% of net sown"), "cropping_intensity_pct": ("Cropping intensity", "%"),
- "foodgrain_yield_t_per_ha": ("Food-grain output", "t per ha sown"), "milk_per_1000_pop": ("Milk production", "per 1,000 people"),
+ "foodgrain_yield_t_per_ha": ("Food-grain output", "t per ha sown"), "milk_kg_per_person": ("Milk production", "kg per person a year"),
  "school_enrolment_per_1000": ("School enrolment", "per 1,000 people"), "schools_per_lakh": ("Schools", "per lakh people"),
  "primary_pupil_teacher_ratio": ("Primary pupil-teacher ratio", "pupils per teacher"), "literacy_rate_2011": ("Literacy rate (2011)", "%"),
  "engineering_students_per_lakh": ("Engineering students", "per lakh people"),
@@ -98,7 +98,9 @@ def main():
     for f_, ds in deps.items():
         if "pop" in src and "_div(" in "": pass
     corr = pd.read_csv(ROOT.parent / "deliver" / "qa" / "cell_corrections.csv") if (ROOT.parent / "deliver" / "qa" / "cell_corrections.csv").exists() else pd.read_csv(ROOT / "data" / "cell_corrections.csv")
-    ck = {(r.year, r.district, r.indicator) for r in corr.itertuples()}
+    # the last entry for a cell is the one in use; values read from the printed page are not estimates
+    last = {(r.year, r.district, r.indicator): str(r.reason) for r in corr.itertuples()}
+    ck = {k for k, why in last.items() if any(w in why for w in ("state total minus", "median of", "decimal point", "set blank"))}
     d2 = load(ROOT / "data" / "all_parameters_combined.csv")
     pop = d2["projected_population"]
     for i, r in enumerate(out["rows"]):

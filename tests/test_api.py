@@ -30,3 +30,11 @@ def test_simulate_raises_score():
 def test_predict_income():
     r = c.post("/predict-income", json={"indicators": {"bank_deposits_per_capita_rs": 60000}}).json()
     assert 50_000 < r["per_capita_income_rs"] < 1_500_000
+
+
+def test_sdg9_plan():
+    assert c.get("/sdg9").json()[0]["rank"] == 1
+    r = c.post("/sdg9/plan", json={"budget_rs_crore": 2000, "lagging_share": 0.6}).json()
+    assert r["spent_rs_crore"] <= 2000.01 and r["lagging_spend_rs_crore"] >= 1199
+    assert r["points_gained"] > r["points_gained_equal_split"]
+    assert c.post("/sdg9/plan", json={"budget_rs_crore": -5}).status_code == 422

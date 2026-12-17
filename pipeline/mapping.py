@@ -11,8 +11,8 @@ OVR = {
  "net_irrigated_area_ha": {"2019-20": "371", "2021+": "420"},
  "fallow_land_total_ha": {"2021+": "397"},
  "area_sown_more_than_once_ha": {"2021+": "399"},
- "milk_production": {"2021+": "894"},
- "egg_production": {"2021+": "896"},
+ "milk_production": {"2018-19": "379", "2019-20": "819", "2021+": "896"},
+ "egg_production": {"2018-19": "380", "2019-20": "820", "2021+": "897"},
  "veterinary_institutions_total": {"2021+": "892"},
  # Education
  "primary_school_teachers": {"2021+": "1261"},
@@ -20,14 +20,14 @@ OVR = {
  "high_school_teachers": {"2021+": "1266"},
  "high_school_pupil_teacher_ratio": {"2021+": "1267"},
  "engineering_colleges_govt": {"2021+": "1459"},
- "engineering_students_govt": {"2021+": "1462"},
+ "engineering_students_govt": {"2019-20": "1146", "2021+": "1462"},
  "engineering_colleges_private": {"2021+": "1463"},
- "engineering_students_private": {"2021+": "1466"},
+ "engineering_students_private": {"2019-20": "1150", "2021+": "1466"},
  # Healthcare
  "immunisation_col1_pentavalent_dpt": {"2021+": "1500"},
- "immunisation_col2_polio": {"2021+": "1501"},
+ "immunisation_col2_polio": {"2019-20": "1182", "2021+": "1501"},
  "immunisation_col3_bcg": {"2021+": "1502"},
- "immunisation_col4_measles": {"2021+": "1503"},
+ "immunisation_col4_measles": {"2019-20": "1184", "2021+": "1503"},
  "sterilisation_vasectomy": {"2021+": "1507"},
  "sterilisation_tubectomy": {"2021+": "1508"},
  "iud_users": {"2021+": "1509"},
@@ -42,8 +42,8 @@ OVR = {
  "factories_total": {"2021+": "926"},
  "factory_employees_male": {"2021+": "927"},
  "factory_employees_female": {"2021+": "928"},
- "ssi_units_cumulative": {"2021+": "977"},
- "ssi_workers_cumulative": {"2021+": "981"},
+ "ssi_units_cumulative": {"2018-19": "417", "2019-20": "900", "2021+": "977"},
+ "ssi_workers_cumulative": {"2018-19": "418", "2021+": "981"},
  "industrial_estates": {"2021+": "990"},
  "industrial_sheds": {"2021+": "991"},
  "industrial_plots": {"2021+": "992"},
@@ -105,8 +105,6 @@ EXTRA = [
 # 2021-22 edition numbers some tables differently from 2022-23..2024-25 (verified against its headers/totals)
 Y21 = {
  "gross_irrigated_area_ha": "49", "net_irrigated_area_ha": "50",
- "lower_primary_schools": "1199", "lower_primary_enrolment": "1202",
- "higher_primary_schools": "1215", "higher_primary_enrolment": "1218",
  "literacy_rate_male_2011": "58", "literacy_rate_female_2011": "59", "literacy_rate_total_2011": "60",
  "industrial_estates": "971", "industrial_sheds": "972", "industrial_plots": "973",
  "mgnrega_persondays_lakh": "1816",
@@ -122,6 +120,9 @@ Y21 = {
  "grama_panchayats_total": "5", "grama_panchayats_with_internet": "7", "grama_panchayats_with_common_service_centre": "8",
 }
 
+# 2022-23 numbers this table one column later than the editions after it
+Y22 = {"industrial_estates": "991", "industrial_sheds": "992", "industrial_plots": "993"}
+
 def final_map(spec):
     m = {}
     for param, iid, rx, ref in spec:
@@ -134,4 +135,6 @@ def final_map(spec):
         m[iid].update(codes)
     for iid in m:
         m[iid]["2021-22"] = Y21[iid] if iid in Y21 else m[iid]["2021+"]
+        if iid in Y22:
+            m[iid]["2022-23"] = Y22[iid]
     return m

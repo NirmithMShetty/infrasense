@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SDG 9 Investment Planner · Karnataka</title>
+<meta name="description" content="Plan a state budget for SDG 9 across Karnataka's 31 districts, with a guaranteed share for lagging districts, a confidence figure on every recommendation and the yearbook page behind it.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Same system as index.html: steel ground, ink, teal ramp, red only for the selected district. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f7,#141719);--panel:light-dark(#fff,#1d2124);--ink:light-dark(#111517,#eef1f2);--mute:light-dark(#5b6670,#9aa6ae);--line:light-dark(#d5dbe0,#30373c);--acc:light-dark(#d41f15,#ff6a5e);--good:light-dark(#0b7a5a,#6fdcb7);
+--roads:light-dark(#a56a00,#e0a63a);--internet:light-dark(#1f6fa8,#6db5e8);--estates:light-dark(#8a3f78,#d791c4)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans Kannada",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight","Noto Sans Kannada",Inter,sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+html[lang=kn] body{font-family:"Noto Sans Kannada",Inter,sans-serif}html[lang=kn] :is(h1,h2,h3){line-height:1.3}
+h1{font-size:clamp(28px,4vw,46px)}h2{font-size:clamp(21px,2.4vw,28px)}h3{font-size:17px}
+p{margin:0}a{color:inherit}
+.band{padding:0 max(5vw,16px) clamp(18px,2.4vw,32px)}.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--panel);border-bottom:1px solid var(--line);margin-bottom:clamp(18px,2.4vw,32px);padding-top:clamp(18px,2.4vw,32px)}
+.mute{color:var(--mute)}.small{font-size:13px}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(14px,1.6vw,20px)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+input[type=number]{min-height:44px;width:120px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);text-align:right;font-size:16px}
+input[type=range]{width:100%;min-height:32px;accent-color:var(--ink)}
+.btn{min-height:44px;padding:10px 16px;border-radius:8px;border:1px solid var(--ink);background:none;font-weight:600}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:20px;align-items:start}
+.ctl{display:grid;gap:16px}.ctl>label{display:grid;gap:4px;font-weight:500}.ctl .line{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ctl .check{display:flex;gap:10px;align-items:center;min-height:44px}.ctl .check input{width:20px;height:20px;accent-color:var(--ink);flex:none}
+details summary{cursor:pointer;min-height:44px;font-weight:500;padding-top:10px}
+.cost{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px 10px;align-items:center;font-size:14px}.cost input{width:110px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 24px;margin-bottom:18px}
+.kpi b{display:block;font:700 30px/1.15 "Inter Tight",Inter,sans-serif}
+.stack{display:flex;height:26px;border-radius:6px;overflow:hidden;gap:2px}.stack i{display:block}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:14px}.key i,.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+.roads{background:var(--roads)}.internet{background:var(--internet)}.estates{background:var(--estates)}
+.planrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,40%);gap:20px;align-items:start}
+table{border-collapse:collapse;width:100%;font-size:14px}th{text-align:left;font-weight:500;color:var(--mute);font-size:13px;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:bottom}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}td.num,th.num{text-align:right}
+tbody tr[data-i]{cursor:pointer}tbody tr[data-i]:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}tbody tr.sel{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+td button{border:0;background:none;padding:0;font-weight:600;text-align:left;min-height:24px}
+.conf{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}.conf .t{width:46px;height:7px;border-radius:4px;background:var(--line);overflow:hidden}.conf .t i{display:block;height:100%;background:var(--ink)}
+.flag{display:inline-block;font-size:12px;font-weight:600;color:var(--acc);margin-left:6px}
+.scroll{overflow:auto}.tall{max-height:640px}
+
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.seg button{border:0;background:none;padding:8px 12px;min-height:44px;font-size:14px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 9px;border-radius:6px;font-size:13px;display:none;white-space:nowrap;z-index:2}
+.legend{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:8px}.legend i{height:10px;border-radius:5px;flex:1;max-width:240px}
+.det{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+.tg{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr) 72px;gap:6px 12px;align-items:center;font-size:14px;margin-top:12px}
+.track{height:12px;border-radius:6px;background:var(--line);position:relative;overflow:hidden}.track i{position:absolute;inset:0 auto 0 0;background:var(--mute)}.track i.g{background:var(--good)}
+.work{border-top:1px solid var(--line);padding:12px 0}.work .line{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.page{position:relative;max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:8px;background:#fff}.page div{position:relative}.page img{display:block;width:100%;height:auto}
+.page .hl{position:absolute;left:0;right:0;background:rgba(255,214,0,.35);outline:2px solid #d41f15;outline-offset:-1px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.tabs button{border:1px solid var(--line);background:none;border-radius:8px;padding:8px 11px;font-size:13px;min-height:40px}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.prose>*{max-width:78ch}.prose{display:grid;gap:10px}.prose ul{margin:0;padding-left:20px;display:grid;gap:8px}.prose h3{margin-top:8px}
+.fairbox{display:grid;gap:16px}.fairbox p{max-width:74ch}
+.chart svg{width:100%;height:auto;display:block;font-size:13px;overflow:visible}.chart text{fill:var(--mute)}
+@media(max-width:980px){.two,.planrow,.det{grid-template-columns:minmax(0,1fr)}.tall{max-height:none}}
+@media(max-width:560px){.hide{display:none}.conf .t{display:none}td,th{padding-left:4px;padding-right:4px}.tg{grid-template-columns:minmax(0,110px) minmax(0,1fr) 66px}}
+[hidden]{display:none!important}
+@media print{.noprint,.page,.tabs{display:none}.tall{max-height:none}}
+</style><link rel="stylesheet" href="map3d.css?v=2"></head><body>
+
+<header class="band"><div class="wrap" style="display:grid;gap:10px">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><p class="small"><a href="index.html" data-t="back">← District development dashboard</a></p><div class="seg noprint" id="lang"><button type="button" aria-pressed="true" data-l="en">English</button><button type="button" aria-pressed="false" data-l="kn" lang="kn">ಕನ್ನಡ</button></div></div>
+  <h1 id="head">SDG 9 investment planner</h1>
+  <p class="mute" id="lede" style="max-width:74ch">Loading the district data…</p>
+</div></header>
+
+<section class="band"><div class="wrap two">
+  <form class="card ctl noprint" id="ctl" onsubmit="return false">
+    <label for="budget"><span data-t="budget">State budget (₹ crore)</span><input type="number" id="budget" min="0" max="50000" step="100" inputmode="numeric" style="width:100%;text-align:left"></label>
+    <label for="floor"><span class="line"><span data-t="floor">Guaranteed to the ten lagging districts</span><span class="num" id="floorV"></span></span><input type="range" id="floor" min="0" max="100" step="5"></label>
+    <label for="cap"><span class="line"><span data-t="cap">Most that one kind of work can get</span><span class="num" id="capV"></span></span><input type="range" id="cap" min="35" max="100" step="5"></label>
+    <div class="check"><input type="checkbox" id="bu"><label for="bu" data-t="bu">Include Bengaluru Urban, which already scores highest</label></div>
+    <details><summary data-t="costs">Unit costs</summary><div class="cost">
+      <label for="c_roads" data-t="cRoad">Paved rural road, ₹ lakh per km</label><input type="number" id="c_roads" min="1" step="1">
+      <label for="c_internet" data-t="cNet">Home broadband, ₹ per connection</label><input type="number" id="c_internet" min="100" step="100">
+      <label for="c_estates" data-t="cEst">Industrial estate, ₹ crore each</label><input type="number" id="c_estates" min="0.5" step="0.5">
+      <label for="c_km" data-t="cKm">Road needed per newly connected habitation, km</label><input type="number" id="c_km" min="0.1" step="0.1">
+    </div><p class="small mute" style="margin-top:10px" data-t="cSrc">Taken from government programmes; see <a href="#method">sources</a>.</p></details>
+    <button class="btn" type="button" id="reset" data-t="reset">Reset</button>
+  </form>
+  <div class="card">
+    <div class="kpi" id="kpi" aria-live="polite"></div>
+    <div class="stack" id="stack" role="img"></div><div class="key" id="key"></div>
+    <p class="small mute" id="unspent" style="margin-top:10px"></p>
+    <div id="fairbox" style="border-top:1px solid var(--line);margin-top:18px;padding-top:18px"><div class="fairbox">
+      <div><h2 data-t="fairH">What fairness costs</h2><p class="mute" id="fairText" style="margin-top:10px"></p></div>
+      <div class="chart" id="fair"></div></div></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap planrow">
+  <div class="card"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:6px"><h2 data-t="goes">Where the money goes</h2><button class="btn noprint" id="csv" type="button" data-t="csv">Download CSV</button></div>
+    <p class="small mute" id="confNote" style="margin-bottom:8px"></p>
+    <div class="scroll tall" tabindex="0" aria-label="Plan by district"><table><thead><tr><th data-t="thD">District</th><th data-t="thW">Work</th><th class="num" data-t="thC">₹ crore</th><th data-t="thF">Confidence</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+  <div class="card map" id="mapbox"><div class="seg noprint" id="layer"><button type="button" data-l="spend" aria-pressed="true" data-t="lSpend">Planned spending</button><button type="button" data-l="sdg9" aria-pressed="false" data-t="lScore">SDG 9 score today</button></div>
+    <div id="map" style="margin-top:10px"></div>
+    <div class="legend"><span class="num" id="lo"></span><i id="ramp"></i><span class="num" id="hi"></span></div>
+    <p class="small mute" style="margin-top:6px" data-t="vij">Taller and darker means more. Drag to turn the map; click a district to select it. Vijayanagara (formed in 2021) has no shape of its own here: it lies inside Ballari's.</p></div>
+</div></section>
+
+<section class="band" id="district"><div class="wrap card det">
+  <div><h2 id="dName"></h2><p class="mute small" id="dSub" style="margin-top:4px"></p><div class="tg" id="dTargets"></div><div id="dWorks" style="margin-top:18px"></div></div>
+  <div><h3 data-t="evH">The yearbook page behind it</h3><div class="tabs" id="evTabs"></div><p class="small mute" id="evNote" style="margin-bottom:8px"></p><div class="page" id="evPage" tabindex="0" aria-label="Scanned yearbook page"></div></div>
+</div></section>
+
+<section class="band"><div class="wrap card"><h2 data-t="scH">SDG 9 score by district, 2024-25</h2>
+  <p class="small mute" style="margin:6px 0 8px;max-width:90ch" data-t="scN">0 means the lowest district in the state on every indicator; 100 means level with the state's leading districts on all of them. The ten lowest are the lagging districts.</p>
+  <div class="scroll"><table id="scoreTab"></table></div></div></section>
+
+<section class="band" id="method"><div class="wrap card prose">
+  <h2 data-t="howH">How it works and where it can be wrong</h2>
+  <p data-t="m1"><b>Score.</b> Twelve yearbook indicators are grouped under the SDG 9 targets they speak to. Each is scaled from the lowest district to the 95th percentile, averaged within its target, and the five targets are averaged.</p>
+  <p data-t="m2"><b>Plan.</b> Each crore adds a known number of points until a district catches up with the leaders. The planner looks for the spending with the greatest total gain within the budget, the guaranteed share and the limit per kind of work. Points at the bottom of a scale count for more than points near the top. Road gains count rural residents only.</p>
+  <p data-t="m3"><b>Confidence.</b> The plan is made again 400 times with unit costs, the data and the weight of each target changed at random. Confidence is the share of those plans that still give the district at least half the amount shown. It measures how firm the choice is, not whether the project will succeed.</p>
+  <h3 data-t="costs">Unit costs</h3>
+  <ul>
+    <li data-t="u1"><b>Roads, ₹75 lakh per km.</b> Phase 1 of Karnataka's Pragati Patha, approved in 2026: 2,247.93 km for ₹1,692.54 crore (<a href="https://theprint.in/india/karnataka-to-build-5183-86-km-of-rural-roads-under-pragati-patha-scheme-with-aid-from-adb/3128222/">PTI, ThePrint</a>).</li>
+    <li data-t="u2"><b>Broadband, ₹9,800 per connection.</b> Under Amended BharatNet, ₹14,686 crore is set aside for 1.5 crore home connections, with ₹8,900 to ₹12,900 paid for each (<a href="https://www.industryodisha.com/technology/bharatnets-new-model-may-give-private-isps-direct-per-connection-subsidy">Industry Odisha</a>). This assumes fibre already reaches the village, and rests on press reports, not the agreement itself.</li>
+    <li data-t="u3"><b>Industrial estate, ₹15 crore.</b> State tenders for new estates in Belagavi (25 acres) and Vijayapura (19 acres) were ₹16.8 crore and ₹13.8 crore (<a href="https://www.tenderdetail.com/government-tenders/karnataka-state-small-industries-development-corporation-limited-tenders/1?agid=12584">KSSIDC tenders</a>). Central grants are worked out on up to ₹15 crore (<a href="https://www.tansidco.tn.gov.in/pdf/MSMEGOs/New%20Guidlines%20MSE-CDP%2024.05.2022.pdf">2022 guidelines</a>). Land may cost extra.</li>
+    <li data-t="u4"><b>1.4 km of road per habitation connected.</b> About the middle district's figure for roads built under PMGSY (<a href="evidence/p242.jpg" target="_blank" rel="noopener">yearbook table 9.3b</a>).</li>
+  </ul>
+  <h3 data-t="limH">Limits</h3>
+  <ul>
+    <li data-t="l1">Target 9.4 (cleaner industry) is missing: none of the district tables used here covers emissions. Engineering students stand in for research and innovation (9.5), which is a weak substitute.</li>
+    <li data-t="l2">The yearbook's phone and internet counts are far below the number of people who use them, so they cannot cover every operator. Read them as a comparison between districts only.</li>
+    <li data-t="l3">The yearbook lists nearly every gram panchayat as having internet, so panchayat links are not offered as a project. Having a link does not show that it works.</li>
+    <li data-t="l4">Factories, Mudra loans, highways, railways and engineering places count in the score but are not funded here, because there is no defensible cost for one more.</li>
+    <li data-t="l5">The plan assumes each crore delivers what the unit cost says. Land, terrain, upkeep and delays are not included.</li>
+  </ul>
+  <p class="small mute" data-t="src">Data: Karnataka State at a Glance 2024-25, Directorate of Economics and Statistics.</p>
+</div></section>
+
+<script src="planner.js?v=2"></script><script src="map3d.js?v=2"></script>
+<script>
+{
+const $=id=>document.getElementById(id),P=SDG9,LV=P.LEVERS;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const RAMP=["#f2e6cc","#e9c98a","#c9a85a","#7fa58c","#3f7f6e","#123f3b"],RUNS=400;
+let lang="en";try{if(localStorage.getItem("kdd-lang")==="kn")lang="kn"}catch(e){}
+const L=(en,kn)=>lang==="kn"?kn:en;
+const KD={"Belagavi":"ಬೆಳಗಾವಿ","Bagalkote":"ಬಾಗಲಕೋಟೆ","Vijayapura":"ವಿಜಯಪುರ","Kalaburagi":"ಕಲಬುರಗಿ","Bidar":"ಬೀದರ್","Raichur":"ರಾಯಚೂರು","Koppal":"ಕೊಪ್ಪಳ","Gadag":"ಗದಗ","Dharwad":"ಧಾರವಾಡ","Uttara Kannada":"ಉತ್ತರ ಕನ್ನಡ","Haveri":"ಹಾವೇರಿ","Ballari":"ಬಳ್ಳಾರಿ","Chitradurga":"ಚಿತ್ರದುರ್ಗ","Davanagere":"ದಾವಣಗೆರೆ","Shivamogga":"ಶಿವಮೊಗ್ಗ","Udupi":"ಉಡುಪಿ","Chikkamagaluru":"ಚಿಕ್ಕಮಗಳೂರು","Tumakuru":"ತುಮಕೂರು","Kolar":"ಕೋಲಾರ","Bengaluru Urban":"ಬೆಂಗಳೂರು ನಗರ","Bengaluru Rural":"ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ","Mandya":"ಮಂಡ್ಯ","Hassan":"ಹಾಸನ","Dakshina Kannada":"ದಕ್ಷಿಣ ಕನ್ನಡ","Kodagu":"ಕೊಡಗು","Mysuru":"ಮೈಸೂರು","Chamarajanagar":"ಚಾಮರಾಜನಗರ","Chikkaballapura":"ಚಿಕ್ಕಬಳ್ಳಾಪುರ","Ramanagara":"ರಾಮನಗರ","Yadgir":"ಯಾದಗಿರಿ","Vijayanagara":"ವಿಜಯನಗರ"};
+const KX={"back": "← ಜಿಲ್ಲಾ ಅಭಿವೃದ್ಧಿ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್", "budget": "ರಾಜ್ಯ ಬಜೆಟ್ (₹ ಕೋಟಿ)", "floor": "ಹಿಂದುಳಿದ ಹತ್ತು ಜಿಲ್ಲೆಗಳಿಗೆ ಖಾತರಿ ಪಾಲು", "cap": "ಒಂದು ಬಗೆಯ ಕಾಮಗಾರಿಗೆ ಗರಿಷ್ಠ ಪಾಲು", "bu": "ಈಗಾಗಲೇ ಅತಿ ಹೆಚ್ಚು ಅಂಕ ಪಡೆದಿರುವ ಬೆಂಗಳೂರು ನಗರವನ್ನೂ ಸೇರಿಸಿ", "costs": "ಘಟಕ ವೆಚ್ಚಗಳು", "cRoad": "ಡಾಂಬರು ಗ್ರಾಮೀಣ ರಸ್ತೆ, ಪ್ರತಿ ಕಿ.ಮೀ.ಗೆ ₹ ಲಕ್ಷ", "cNet": "ಮನೆ ಬ್ರಾಡ್‌ಬ್ಯಾಂಡ್, ಪ್ರತಿ ಸಂಪರ್ಕಕ್ಕೆ ₹", "cEst": "ಕೈಗಾರಿಕಾ ವಸಾಹತು, ಪ್ರತಿಯೊಂದಕ್ಕೆ ₹ ಕೋಟಿ", "cKm": "ಹೊಸದಾಗಿ ಸಂಪರ್ಕಿಸುವ ಪ್ರತಿ ಜನವಸತಿಗೆ ಬೇಕಾದ ರಸ್ತೆ, ಕಿ.ಮೀ.", "cSrc": "ಸರ್ಕಾರಿ ಯೋಜನೆಗಳಿಂದ ಪಡೆದವು; <a href=\"#method\">ಮೂಲಗಳನ್ನು<\/a> ನೋಡಿ.", "reset": "ಮೊದಲಿನಂತೆ ಮಾಡಿ", "fairH": "ಸಮಾನತೆಯ ವೆಚ್ಚ", "goes": "ಹಣ ಎಲ್ಲಿಗೆ ಹೋಗುತ್ತದೆ", "csv": "CSV ಡೌನ್‌ಲೋಡ್", "thD": "ಜಿಲ್ಲೆ", "thW": "ಕಾಮಗಾರಿ", "thC": "₹ ಕೋಟಿ", "thF": "ವಿಶ್ವಾಸ", "lSpend": "ಯೋಜಿತ ವೆಚ್ಚ", "lScore": "ಇಂದಿನ SDG 9 ಅಂಕ", "vij": "ಎತ್ತರ ಮತ್ತು ಗಾಢ ಬಣ್ಣ ಎಂದರೆ ಹೆಚ್ಚು. ತಿರುಗಿಸಲು ಎಳೆಯಿರಿ; ಆಯ್ಕೆಮಾಡಲು ಜಿಲ್ಲೆಯನ್ನು ಒತ್ತಿ. ವಿಜಯನಗರಕ್ಕೆ (2021ರಲ್ಲಿ ರಚನೆ) ಇಲ್ಲಿ ಪ್ರತ್ಯೇಕ ಆಕಾರವಿಲ್ಲ: ಅದು ಬಳ್ಳಾರಿಯ ಆಕಾರದೊಳಗಿದೆ.", "evH": "ಇದರ ಹಿಂದಿನ ವಾರ್ಷಿಕ ಪುಸ್ತಕದ ಪುಟ", "scH": "ಜಿಲ್ಲಾವಾರು SDG 9 ಅಂಕ, 2024-25", "scN": "0 ಎಂದರೆ ಎಲ್ಲ ಸೂಚಕಗಳಲ್ಲೂ ರಾಜ್ಯದ ಅತಿ ಕೆಳಗಿನ ಜಿಲ್ಲೆ; 100 ಎಂದರೆ ಎಲ್ಲದರಲ್ಲೂ ರಾಜ್ಯದ ಮುಂಚೂಣಿ ಜಿಲ್ಲೆಗಳಿಗೆ ಸಮ. ಅತಿ ಕಡಿಮೆ ಅಂಕದ ಹತ್ತು ಜಿಲ್ಲೆಗಳನ್ನು ಹಿಂದುಳಿದ ಜಿಲ್ಲೆಗಳೆಂದು ಪರಿಗಣಿಸಲಾಗಿದೆ.", "howH": "ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ, ಎಲ್ಲಿ ತಪ್ಪಾಗಬಹುದು", "limH": "ಮಿತಿಗಳು", "m1": "<b>ಅಂಕ.<\/b> ವಾರ್ಷಿಕ ಪುಸ್ತಕದ ಹನ್ನೆರಡು ಸೂಚಕಗಳನ್ನು ಅವು ಸಂಬಂಧಿಸಿದ SDG 9 ಗುರಿಗಳ ಅಡಿಯಲ್ಲಿ ಗುಂಪು ಮಾಡಲಾಗಿದೆ. ಪ್ರತಿ ಸೂಚಕವನ್ನು ಅತಿ ಕೆಳಗಿನ ಜಿಲ್ಲೆಯಿಂದ 95ನೇ ಶೇಕಡಾಂಕದವರೆಗೆ ಮಾಪನ ಮಾಡಿ, ಗುರಿಯೊಳಗೆ ಸರಾಸರಿ ತೆಗೆದು, ನಂತರ ಐದು ಗುರಿಗಳ ಸರಾಸರಿ ತೆಗೆಯಲಾಗುತ್ತದೆ.", "m2": "<b>ಯೋಜನೆ.<\/b> ಜಿಲ್ಲೆಯು ಮುಂಚೂಣಿ ಜಿಲ್ಲೆಗಳನ್ನು ತಲುಪುವವರೆಗೆ ಪ್ರತಿ ಕೋಟಿಯೂ ನಿರ್ದಿಷ್ಟ ಅಂಕಗಳನ್ನು ಸೇರಿಸುತ್ತದೆ. ಬಜೆಟ್, ಖಾತರಿ ಪಾಲು ಮತ್ತು ಪ್ರತಿ ಬಗೆಯ ಕಾಮಗಾರಿಯ ಮಿತಿಯೊಳಗೆ ಒಟ್ಟು ಲಾಭ ಗರಿಷ್ಠವಾಗುವ ವೆಚ್ಚವನ್ನು ಯೋಜಕ ಹುಡುಕುತ್ತದೆ. ಮಾಪನದ ಕೆಳಭಾಗದ ಅಂಕಗಳಿಗೆ ಮೇಲ್ಭಾಗದ ಅಂಕಗಳಿಗಿಂತ ಹೆಚ್ಚು ಬೆಲೆ. ರಸ್ತೆಗಳ ಲಾಭದಲ್ಲಿ ಗ್ರಾಮೀಣ ನಿವಾಸಿಗಳನ್ನು ಮಾತ್ರ ಎಣಿಸಲಾಗುತ್ತದೆ.", "m3": "<b>ವಿಶ್ವಾಸ.<\/b> ಘಟಕ ವೆಚ್ಚ, ದತ್ತಾಂಶ ಮತ್ತು ಪ್ರತಿ ಗುರಿಯ ತೂಕವನ್ನು ಯಾದೃಚ್ಛಿಕವಾಗಿ ಬದಲಿಸಿ ಯೋಜನೆಯನ್ನು 400 ಬಾರಿ ಮತ್ತೆ ಮಾಡಲಾಗುತ್ತದೆ. ತೋರಿಸಿದ ಮೊತ್ತದ ಕನಿಷ್ಠ ಅರ್ಧವನ್ನು ಜಿಲ್ಲೆಗೆ ಕೊಡುವ ಯೋಜನೆಗಳ ಪಾಲೇ ವಿಶ್ವಾಸ. ಇದು ಆಯ್ಕೆ ಎಷ್ಟು ದೃಢ ಎಂಬುದನ್ನು ಅಳೆಯುತ್ತದೆ, ಕಾಮಗಾರಿ ಯಶಸ್ವಿಯಾಗುತ್ತದೆಯೇ ಎಂಬುದನ್ನಲ್ಲ.", "u1": "<b>ರಸ್ತೆ, ಪ್ರತಿ ಕಿ.ಮೀ.ಗೆ ₹75 ಲಕ್ಷ.<\/b> 2026ರಲ್ಲಿ ಅನುಮೋದನೆಯಾದ ಕರ್ನಾಟಕದ ಪ್ರಗತಿ ಪಥ ಯೋಜನೆಯ ಮೊದಲ ಹಂತ: ₹1,692.54 ಕೋಟಿಗೆ 2,247.93 ಕಿ.ಮೀ. (<a href=\"https://theprint.in/india/karnataka-to-build-5183-86-km-of-rural-roads-under-pragati-patha-scheme-with-aid-from-adb/3128222/\">PTI, ThePrint<\/a>).", "u2": "<b>ಬ್ರಾಡ್‌ಬ್ಯಾಂಡ್, ಪ್ರತಿ ಸಂಪರ್ಕಕ್ಕೆ ₹9,800.<\/b> ತಿದ್ದುಪಡಿ ಮಾಡಿದ ಭಾರತ್‌ನೆಟ್‌ನಲ್ಲಿ 1.5 ಕೋಟಿ ಮನೆ ಸಂಪರ್ಕಗಳಿಗೆ ₹14,686 ಕೋಟಿ ಮೀಸಲಿಡಲಾಗಿದೆ; ಪ್ರತಿ ಸಂಪರ್ಕಕ್ಕೆ ₹8,900ರಿಂದ ₹12,900 ನೀಡಲಾಗುತ್ತದೆ (<a href=\"https://www.industryodisha.com/technology/bharatnets-new-model-may-give-private-isps-direct-per-connection-subsidy\">Industry Odisha<\/a>). ಹಳ್ಳಿಗೆ ಫೈಬರ್ ಈಗಾಗಲೇ ತಲುಪಿದೆ ಎಂದು ಇಲ್ಲಿ ಭಾವಿಸಲಾಗಿದೆ. ಈ ಅಂಕಿಗಳು ಪತ್ರಿಕಾ ವರದಿಗಳಿಂದ ಬಂದಿವೆ, ಮೂಲ ಒಪ್ಪಂದದಿಂದಲ್ಲ.", "u3": "<b>ಕೈಗಾರಿಕಾ ವಸಾಹತು, ₹15 ಕೋಟಿ.<\/b> ಬೆಳಗಾವಿ (25 ಎಕರೆ) ಮತ್ತು ವಿಜಯಪುರದ (19 ಎಕರೆ) ಹೊಸ ವಸಾಹತುಗಳ ರಾಜ್ಯ ಟೆಂಡರ್ ಮೌಲ್ಯ ₹16.8 ಕೋಟಿ ಮತ್ತು ₹13.8 ಕೋಟಿ (<a href=\"https://www.tenderdetail.com/government-tenders/karnataka-state-small-industries-development-corporation-limited-tenders/1?agid=12584\">KSSIDC ಟೆಂಡರ್‌ಗಳು<\/a>). ಕೇಂದ್ರದ ಅನುದಾನವನ್ನು ಗರಿಷ್ಠ ₹15 ಕೋಟಿ ವೆಚ್ಚದ ಮೇಲೆ ಲೆಕ್ಕ ಹಾಕಲಾಗುತ್ತದೆ (<a href=\"https://www.tansidco.tn.gov.in/pdf/MSMEGOs/New%20Guidlines%20MSE-CDP%2024.05.2022.pdf\">2022ರ ಮಾರ್ಗಸೂಚಿ<\/a>). ಭೂಮಿಯ ವೆಚ್ಚ ಪ್ರತ್ಯೇಕವಾಗಿರಬಹುದು.", "u4": "<b>ಸಂಪರ್ಕಿಸುವ ಪ್ರತಿ ಜನವಸತಿಗೆ 1.4 ಕಿ.ಮೀ. ರಸ್ತೆ.<\/b> PMGSY ಅಡಿ ನಿರ್ಮಿಸಿದ ರಸ್ತೆಗಳಲ್ಲಿ ಸುಮಾರು ಮಧ್ಯಮ ಜಿಲ್ಲೆಯ ಪ್ರಮಾಣ (<a href=\"evidence/p242.jpg\" target=\"_blank\" rel=\"noopener\">ವಾರ್ಷಿಕ ಪುಸ್ತಕದ ಕೋಷ್ಟಕ 9.3b<\/a>).", "l1": "ಗುರಿ 9.4 (ಶುದ್ಧ ಕೈಗಾರಿಕೆ) ಇಲ್ಲ: ಇಲ್ಲಿ ಬಳಸಿದ ಯಾವ ಜಿಲ್ಲಾ ಕೋಷ್ಟಕದಲ್ಲೂ ಹೊರಸೂಸುವಿಕೆಯ ಮಾಹಿತಿ ಇಲ್ಲ. ಸಂಶೋಧನೆ ಮತ್ತು ನಾವೀನ್ಯತೆಗೆ (9.5) ಎಂಜಿನಿಯರಿಂಗ್ ವಿದ್ಯಾರ್ಥಿಗಳ ಸಂಖ್ಯೆಯನ್ನು ಬದಲಿಯಾಗಿ ಬಳಸಲಾಗಿದೆ; ಇದು ದುರ್ಬಲ ಬದಲಿ.", "l2": "ವಾರ್ಷಿಕ ಪುಸ್ತಕದ ಫೋನ್ ಮತ್ತು ಇಂಟರ್ನೆಟ್ ಸಂಖ್ಯೆಗಳು ನಿಜವಾದ ಬಳಕೆದಾರರಿಗಿಂತ ಬಹಳ ಕಡಿಮೆ; ಹಾಗಾಗಿ ಅವು ಎಲ್ಲ ಕಂಪನಿಗಳನ್ನು ಒಳಗೊಂಡಿರಲಾರವು. ಅವನ್ನು ಜಿಲ್ಲೆಗಳ ನಡುವಿನ ಹೋಲಿಕೆಗೆ ಮಾತ್ರ ಬಳಸಿ.", "l3": "ಬಹುತೇಕ ಎಲ್ಲ ಗ್ರಾಮ ಪಂಚಾಯಿತಿಗಳಲ್ಲೂ ಇಂಟರ್ನೆಟ್ ಇದೆ ಎಂದು ವಾರ್ಷಿಕ ಪುಸ್ತಕ ಹೇಳುತ್ತದೆ; ಆದ್ದರಿಂದ ಪಂಚಾಯಿತಿ ಸಂಪರ್ಕವನ್ನು ಕಾಮಗಾರಿಯಾಗಿ ಸೇರಿಸಿಲ್ಲ. ಸಂಪರ್ಕ ಇದೆ ಎಂದರೆ ಅದು ಕೆಲಸ ಮಾಡುತ್ತಿದೆ ಎಂದರ್ಥವಲ್ಲ.", "l4": "ಕಾರ್ಖಾನೆ, ಮುದ್ರಾ ಸಾಲ, ಹೆದ್ದಾರಿ, ರೈಲು ಮತ್ತು ಎಂಜಿನಿಯರಿಂಗ್ ಸೀಟುಗಳು ಅಂಕದಲ್ಲಿ ಸೇರಿವೆ, ಆದರೆ ಅವುಗಳಿಗೆ ಇಲ್ಲಿ ಹಣ ನೀಡಿಲ್ಲ; ಇನ್ನೊಂದನ್ನು ಸೇರಿಸುವ ಸಮರ್ಥನೀಯ ವೆಚ್ಚ ಲಭ್ಯವಿಲ್ಲ.", "l5": "ಪ್ರತಿ ಕೋಟಿಯೂ ಘಟಕ ವೆಚ್ಚ ಹೇಳುವಷ್ಟು ಕೆಲಸ ನೀಡುತ್ತದೆ ಎಂದು ಯೋಜನೆ ಊಹಿಸುತ್ತದೆ. ಭೂಮಿ, ಭೂಪ್ರದೇಶ, ನಿರ್ವಹಣೆ ಮತ್ತು ವಿಳಂಬವನ್ನು ಸೇರಿಸಿಲ್ಲ.", "src": "ದತ್ತಾಂಶ: ಕರ್ನಾಟಕ ರಾಜ್ಯ ಒಂದು ನೋಟ 2024-25, ಆರ್ಥಿಕ ಮತ್ತು ಸಾಂಖ್ಯಿಕ ನಿರ್ದೇಶನಾಲಯ. ಕನ್ನಡ ಪಠ್ಯ ಯಂತ್ರ-ಸಹಾಯಿತ ಅನುವಾದ."};
+const KT={"9.1":"ರಸ್ತೆ ಮತ್ತು ರೈಲು","9.2":"ಕೈಗಾರಿಕೆ","9.3":"ಸಣ್ಣ ಉದ್ಯಮ ಮತ್ತು ಹಣಕಾಸು","9.5":"ನಾವೀನ್ಯತೆ","9.c":"ಇಂಟರ್ನೆಟ್ ಮತ್ತು ಫೋನ್"};
+const KI={habitations:["ಸರ್ವಋತು ರಸ್ತೆ ಇರುವ ಜನವಸತಿಗಳು","% ಜನವಸತಿಗಳು"],pucca:["ಡಾಂಬರು/ಪಕ್ಕಾ ಗ್ರಾಮೀಣ ರಸ್ತೆಗಳು","% ಕಿ.ಮೀ."],internet:["ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕಗಳು","ಪ್ರತಿ 1,000 ಜನರಿಗೆ"],estates:["ಕೈಗಾರಿಕಾ ವಸಾಹತುಗಳು","ಪ್ರತಿ 10 ಲಕ್ಷ ಜನರಿಗೆ"]};
+const KN_TAB={47:"ಜನಸಂಖ್ಯೆ",24:"ಗ್ರಾಮೀಣ ಜನಸಂಖ್ಯೆ",198:"ಕಾರ್ಖಾನೆಗಳು",211:"ಸಣ್ಣ ಘಟಕಗಳು",214:"ಕೈಗಾರಿಕಾ ವಸಾಹತುಗಳು",223:"ಮುದ್ರಾ ಸಾಲ",239:"ಹೆದ್ದಾರಿ, ರೈಲು",240:"ಗ್ರಾಮೀಣ ರಸ್ತೆಗಳು",241:"ಜನವಸತಿಗಳು",243:"ಇಂಟರ್ನೆಟ್, ಮೊಬೈಲ್",318:"ಎಂಜಿನಿಯರಿಂಗ್, ಸರ್ಕಾರಿ",319:"ಎಂಜಿನಿಯರಿಂಗ್, ಖಾಸಗಿ"};
+const dn=d=>lang==="kn"&&KD[d]?KD[d]:d,tl=t=>L(t.label,KT[t.id]||t.label),Cr=v=>`₹${v} ${L("crore","ಕೋಟಿ")}`;
+function flagText(f){if(lang!=="kn")return f;const m=f.match(/prints 0 estates for (\S+), after (\d+) in (\S+)\./);return m?`ವಾರ್ಷಿಕ ಪುಸ್ತಕ ${m[1]}ಕ್ಕೆ 0 ವಸಾಹತು ಎಂದು ಮುದ್ರಿಸಿದೆ; ${m[3]}ರಲ್ಲಿ ${m[2]} ಇದ್ದವು. ಹಿಂದಿನ ಸಂಖ್ಯೆಯನ್ನು ಬಳಸಲಾಗಿದೆ.`:"ಮುದ್ರಿತ ಸಂಖ್ಯೆ ಸರಿಯಿರಲಾರದು ಅಥವಾ ಇಲ್ಲ; ಈ ಜಿಲ್ಲೆಯ ಇತರ ವರ್ಷಗಳಿಂದ ಅಂದಾಜು ಮಾಡಿದ ಸಂಖ್ಯೆಯನ್ನು ಬಳಸಲಾಗಿದೆ."}
+function i18n(){document.documentElement.lang=lang;document.title=L("SDG 9 Investment Planner · Karnataka","SDG 9 ಹೂಡಿಕೆ ಯೋಜಕ · ಕರ್ನಾಟಕ");
+  document.querySelectorAll("[data-t]").forEach(e=>{if(e._en===undefined)e._en=e.innerHTML;e.innerHTML=lang==="kn"?KX[e.dataset.t]:e._en});
+  $("lang").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang))}
+const NAMES={roads:["Rural roads","ಗ್ರಾಮೀಣ ರಸ್ತೆಗಳು"],internet:["Home broadband","ಮನೆ ಬ್ರಾಡ್‌ಬ್ಯಾಂಡ್"],estates:["Industrial estates","ಕೈಗಾರಿಕಾ ವಸಾಹತುಗಳು"]},NAME=l=>L(...NAMES[l]),SHOWS={roads:["habitations","pucca"],internet:["internet"],estates:["estates"]};
+const TAB={47:"Population",24:"Rural population",198:"Factories",211:"Small units",214:"Industrial estates",223:"Mudra loans",239:"Highways, rail",240:"Rural roads",241:"Habitations",243:"Internet, mobiles",318:"Engineering, govt",319:"Engineering, private"};
+const int=v=>Math.round(v).toLocaleString("en-IN"),cr=v=>v>=10?int(v):v.toFixed(1);
+const fmt=v=>v>=1000?int(v):v>=100?v.toFixed(0):v>=10?v.toFixed(1):v.toFixed(2);
+const total=r=>r[0]+r[1]+r[2],sum=a=>a.reduce((p,q)=>p+q,0),MIN=.05;
+let D,o,base,conf=null,sel,layer="spend",evPage=null,job=0;
+function col(t){t=Math.max(0,Math.min(1,t||0));const i=Math.min(4,Math.floor(t*5)),f=t*5-i,h=(s,k)=>parseInt(s.substr(1+2*k,2),16);return `rgb(${[0,1,2].map(k=>Math.round(h(RAMP[i],k)+(h(RAMP[i+1],k)-h(RAMP[i],k))*f)).join(",")})`}
+function amount(k,v){const c=o.costs;if(k===0)return L(`${cr(v/c.roads)} km of road paved`,`${cr(v/c.roads)} ಕಿ.ಮೀ. ರಸ್ತೆ ಡಾಂಬರೀಕರಣ`);if(k===1)return L(`${int(v/c.internet)} broadband connections`,`${int(v/c.internet)} ಬ್ರಾಡ್‌ಬ್ಯಾಂಡ್ ಸಂಪರ್ಕ`);const n=Math.round(v/c.estates);return L(`${n} industrial estate${n===1?"":"s"}`,`${n} ಕೈಗಾರಿಕಾ ವಸಾಹತು`)}
+const flagOf=(d,k)=>SHOWS[LV[k]].map(q=>d.flags[q]).find(Boolean);
+
+function defaults(){$("budget").value=D.defaults.budget;$("floor").value=D.defaults.floor*100;$("cap").value=D.defaults.cap*100;$("bu").checked=false;
+  $("c_roads").value=+(D.costs.roads*100).toFixed(2);$("c_internet").value=Math.round(D.costs.internet*1e7);$("c_estates").value=D.costs.estates;$("c_km").value=D.costs.km_per_habitation}
+function read(){const n=(id,d)=>{const v=parseFloat($(id).value);return isFinite(v)&&v>0?v:d},c=D.costs;
+  o={budget:Math.min(50000,Math.max(0,parseFloat($("budget").value)||0)),floor:+$("floor").value/100,cap:+$("cap").value/100,skip:$("bu").checked?[]:D.skip,
+    costs:{roads:n("c_roads",c.roads*100)/100,internet:n("c_internet",c.internet*1e7)/1e7,estates:n("c_estates",c.estates),km_per_habitation:n("c_km",c.km_per_habitation)}};
+  $("floorV").textContent=$("floor").value+"%";$("capV").textContent=$("cap").value+"%"}
+
+function run(){read();base=P.plan(D,o);conf=null;
+  const lag=P.lagging(D),pts=P.points(D,o,base),eq=P.points(D,o,P.equalSplit(D,o)),used=sum(base.map(total)),by=LV.map((_,k)=>sum(base.map(r=>r[k]))),toLag=sum([...lag].map(i=>total(base[i]))),n=base.filter(r=>total(r)>MIN).length,ratio=eq>0?pts/eq:1;
+  $("head").textContent=used<1?L("SDG 9 investment planner","SDG 9 ಹೂಡಿಕೆ ಯೋಜಕ"):L(`₹${int(o.budget)} crore for SDG 9, shared among ${n} districts`,`SDG 9ಕ್ಕೆ ₹${int(o.budget)} ಕೋಟಿ, ${n} ಜಿಲ್ಲೆಗಳಿಗೆ ಹಂಚಿಕೆ`);
+  $("lede").textContent=L("SDG 9 covers roads, industry, small firms, innovation and internet access. Set a budget and the planner works out which district should get what, how firm each choice is, and which yearbook page it rests on.","SDG 9 ರಸ್ತೆ, ಕೈಗಾರಿಕೆ, ಸಣ್ಣ ಉದ್ಯಮ, ನಾವೀನ್ಯತೆ ಮತ್ತು ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕವನ್ನು ಒಳಗೊಂಡಿದೆ. ಬಜೆಟ್ ನಮೂದಿಸಿ: ಯಾವ ಜಿಲ್ಲೆಗೆ ಏನು ಸಿಗಬೇಕು, ಪ್ರತಿ ಆಯ್ಕೆ ಎಷ್ಟು ದೃಢ ಮತ್ತು ಅದು ವಾರ್ಷಿಕ ಪುಸ್ತಕದ ಯಾವ ಪುಟವನ್ನು ಆಧರಿಸಿದೆ ಎಂಬುದನ್ನು ಯೋಜಕ ತೋರಿಸುತ್ತದೆ.");
+  $("kpi").innerHTML=`<div><b class="num">+${pts.toFixed(2)}</b><span class="small mute">${L("points on the state's average SDG 9 score (0–100), per resident","ಪ್ರತಿ ನಿವಾಸಿಗೆ, ರಾಜ್ಯದ ಸರಾಸರಿ SDG 9 ಅಂಕಕ್ಕೆ (0–100) ಸೇರುವ ಅಂಕಗಳು")}</span></div>
+   <div><b class="num">${ratio>=1.005?L(`${Math.round((ratio-1)*100)}% more`,`${Math.round((ratio-1)*100)}% ಹೆಚ್ಚು`):ratio<=.995?L(`${Math.round((1-ratio)*100)}% less`,`${Math.round((1-ratio)*100)}% ಕಡಿಮೆ`):L("Same","ಸಮಾನ")}</b><span class="small mute">${L("gain compared with splitting the budget equally","ಬಜೆಟ್ ಅನ್ನು ಸಮನಾಗಿ ಹಂಚುವುದಕ್ಕೆ ಹೋಲಿಸಿದರೆ ಲಾಭ")}</span></div>
+   <div><b class="num">${used?Math.round(toLag/used*100):0}%</b><span class="small mute">${(q=>L(`goes to the ten lagging districts, home to ${q}% of people`,`ಹಿಂದುಳಿದ ಹತ್ತು ಜಿಲ್ಲೆಗಳಿಗೆ; ಅಲ್ಲಿ ${q}% ಜನರು ವಾಸಿಸುತ್ತಾರೆ`))(Math.round(sum([...lag].map(i=>D.districts[i].population))/sum(D.districts.map(d=>d.population))*100))}</span></div>`;
+  $("stack").innerHTML=LV.map((l,k)=>by[k]>MIN?`<i class="${l}" style="flex:${by[k]}"></i>`:"").join("");$("stack").setAttribute("aria-label",LV.map((l,k)=>`${NAME(l)} ${Cr(cr(by[k]))}`).join(", "));
+  $("key").innerHTML=LV.map((l,k)=>`<span><i class="${l}"></i>${NAME(l)} <b class="num">${Cr(cr(by[k]))}</b></span>`).join("");
+  const left=o.budget-used,short=o.floor*o.budget-toLag;
+  $("unspent").textContent=[left>1?L(`₹${int(left)} crore is left over: within these limits there is no more useful work of these kinds to fund.`,`₹${int(left)} ಕೋಟಿ ಉಳಿದಿದೆ: ಈ ಮಿತಿಗಳೊಳಗೆ ಹಣ ನೀಡಬಹುದಾದ ಇನ್ನಷ್ಟು ಉಪಯುಕ್ತ ಕಾಮಗಾರಿ ಇಲ್ಲ.`):"",short>1?L(`The guarantee falls ₹${int(short)} crore short, because the lagging districts cannot use more within these limits.`,`ಖಾತರಿಗಿಂತ ₹${int(short)} ಕೋಟಿ ಕಡಿಮೆಯಾಗಿದೆ; ಈ ಮಿತಿಗಳೊಳಗೆ ಹಿಂದುಳಿದ ಜಿಲ್ಲೆಗಳು ಇನ್ನಷ್ಟು ಬಳಸಲಾಗದು.`):""].join(" ").trim();
+  drawRows();drawMap();drawDistrict();drawFair();
+  const id=++job,u=P.rng(9),runs=[];$("confNote").textContent=L("Checking how firm each choice is…","ಪ್ರತಿ ಆಯ್ಕೆ ಎಷ್ಟು ದೃಢ ಎಂದು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…");
+  (function step(){if(id!==job)return;const t=performance.now();while(runs.length<RUNS&&performance.now()-t<30)runs.push(P.shaken(D,o,u));
+    if(runs.length<RUNS)return setTimeout(step,0);conf=P.summarise(base,runs);
+    $("confNote").textContent=L(`Confidence is the share of ${RUNS} plans, remade with changed costs, data and weights, that still give at least half this amount. Select a district for the evidence.`,`ವೆಚ್ಚ, ದತ್ತಾಂಶ ಮತ್ತು ತೂಕ ಬದಲಿಸಿ ಮತ್ತೆ ಮಾಡಿದ ${RUNS} ಯೋಜನೆಗಳಲ್ಲಿ, ಈ ಮೊತ್ತದ ಕನಿಷ್ಠ ಅರ್ಧವನ್ನಾದರೂ ಕೊಡುವವುಗಳ ಪಾಲೇ ವಿಶ್ವಾಸ. ಪುರಾವೆಗಾಗಿ ಜಿಲ್ಲೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.`);drawRows();drawDistrict()})()}
+
+function confCell(i,k){const c=conf&&conf[i][k];if(!c)return '<span class="mute">…</span>';const p=Math.round(c.kept*100);return `<span class="conf"><span class="t"><i style="width:${p}%"></i></span><span class="num">${p}%</span> <span class="small mute hide">${p>=80?L("High","ಹೆಚ್ಚು"):p>=50?L("Medium","ಮಧ್ಯಮ"):L("Low","ಕಡಿಮೆ")}</span></span>`}
+function drawRows(){const order=base.map((r,i)=>[total(r),i]).filter(a=>a[0]>MIN).sort((a,b)=>b[0]-a[0]);
+  $("rows").innerHTML=order.map(([,i])=>{const d=D.districts[i];return [0,1,2].filter(k=>base[i][k]>MIN).map((k,n)=>`<tr data-i="${i}" class="${i===sel?"sel":""}"><td>${n?"":`<button type="button">${esc(dn(d.d))}</button><div class="small mute">${L(`rank ${d.rank} of ${D.districts.length}`,`ಶ್ರೇಣಿ ${d.rank} / ${D.districts.length}`)}</div>`}</td><td><span class="dot ${LV[k]}"></span>${amount(k,base[i][k])}${flagOf(d,k)?`<span class="flag">${L("check data","ದತ್ತಾಂಶ ಪರಿಶೀಲಿಸಿ")}</span>`:""}</td><td class="num">${cr(base[i][k])}</td><td>${confCell(i,k)}</td></tr>`).join("")}).join("")||`<tr><td colspan="4" class="mute">${L("Enter a budget to see a plan.","ಯೋಜನೆ ನೋಡಲು ಬಜೆಟ್ ನಮೂದಿಸಿ.")}</td></tr>`;
+  $("rows").querySelectorAll("tr[data-i]").forEach(r=>r.onclick=()=>pick(+r.dataset.i,true))}
+
+let map3=null;
+const shown=i=>layer==="spend"?total(base[i]):D.districts[i].sdg9,at=d=>D.districts.findIndex(x=>x.d===d);
+function mapInfo(d){const i=at(d),v=shown(i);return layer==="spend"?(v<MIN?L("No funding in this plan","ಈ ಯೋಜನೆಯಲ್ಲಿ ಹಣವಿಲ್ಲ"):Cr(cr(v))):L(`Score ${v.toFixed(1)}, rank ${D.districts[i].rank} of ${D.districts.length}`,`ಅಂಕ ${v.toFixed(1)}, ಶ್ರೇಣಿ ${D.districts[i].rank} / ${D.districts.length}`)}
+function drawMap(){const all=D.districts.map((_,i)=>shown(i)),lo=layer==="spend"?0:Math.min(...all),hi=Math.max(...all)||1,me=D.districts[sel].d;
+  map3=map3||Map3D($("map"),{paths:D.map.paths,lang:()=>lang,name:dn,info:mapInfo,districts:D.districts.map(d=>d.d),pick:d=>pick(at(d),false)});
+  map3.set(Object.fromEntries(D.districts.map((d,i)=>{const t=(all[i]-lo)/(hi-lo||1);return [d.d,{t,color:layer==="spend"&&all[i]<MIN?null:col(t)}]})),me,me==="Vijayanagara"?"Ballari":me);
+  $("lo").textContent=layer==="spend"?"₹0":lo.toFixed(0);$("hi").textContent=layer==="spend"?Cr(cr(hi)):hi.toFixed(0);$("ramp").style.background=`linear-gradient(90deg,${RAMP.join(",")})`}
+
+function drawDistrict(){const d=D.districts[sel],af=P.after(D,o,base)[sel],a=P.score(D,d.x),b=P.score(D,af),ks=[0,1,2].filter(k=>base[sel][k]>MIN);
+  $("dName").textContent=dn(d.d);$("dSub").textContent=L(`SDG 9 score ${a.sdg9.toFixed(1)}, rank ${d.rank} of ${D.districts.length}`,`SDG 9 ಅಂಕ ${a.sdg9.toFixed(1)}, ಶ್ರೇಣಿ ${d.rank} / ${D.districts.length}`)+(b.sdg9-a.sdg9>.05?L(`; ${b.sdg9.toFixed(1)} once this plan is built`,`; ಈ ಯೋಜನೆ ಪೂರ್ಣಗೊಂಡರೆ ${b.sdg9.toFixed(1)}`):"");
+  $("dTargets").innerHTML=D.targets.map((t,i)=>`<span>${t.id} ${esc(tl(t))}</span><span class="track"><i class="g" style="width:${b.targets[i]}%"></i><i style="width:${a.targets[i]}%"></i></span><span class="num">${a.targets[i].toFixed(0)}${b.targets[i]-a.targets[i]>=.5?` <span style="color:var(--good)">→ ${b.targets[i].toFixed(0)}</span>`:""}</span>`).join("");
+  $("dWorks").innerHTML=ks.length?ks.map(k=>{const c=conf&&conf[sel][k],f=flagOf(d,k);return `<div class="work"><div class="line"><b><span class="dot ${LV[k]}"></span>${amount(k,base[sel][k])}</b><span class="num">${Cr(cr(base[sel][k]))}</span></div>
+    ${SHOWS[LV[k]].filter(q=>af[q]-d.x[q]>1e-6).map(q=>{const I=D.indicators.find(x=>x.id===q);return `<p class="small">${esc(L(I.label,KI[q][0]))}: <span class="num">${fmt(d.x[q])}</span> → <span class="num">${fmt(af[q])}</span> ${esc(L(I.unit,KI[q][1]))} <span class="mute">(${L("leading districts","ಮುಂಚೂಣಿ ಜಿಲ್ಲೆಗಳು")}: ${fmt(I.hi)})</span></p>`}).join("")}
+    ${c?`<p class="small mute">${L(`Confidence ${Math.round(c.kept*100)}%. The middle 80% of the remade plans give ₹${cr(c.lo)}–${cr(c.hi)} crore.`,`ವಿಶ್ವಾಸ ${Math.round(c.kept*100)}%. ಮತ್ತೆ ಮಾಡಿದ ಯೋಜನೆಗಳ ನಡುವಿನ 80% ₹${cr(c.lo)}–${cr(c.hi)} ಕೋಟಿ ನೀಡುತ್ತವೆ.`)}</p>`:""}${f?`<p class="small" style="color:var(--acc)">${L("Check before funding.","ಹಣ ನೀಡುವ ಮೊದಲು ಪರಿಶೀಲಿಸಿ.")} ${esc(flagText(f))}</p>`:""}</div>`}).join("")
+   :`<p class="work">${o.skip.includes(sel)?L("Left out of this plan. Tick “Include Bengaluru Urban” to add it.","ಈ ಯೋಜನೆಯಿಂದ ಹೊರಗಿಡಲಾಗಿದೆ. ಸೇರಿಸಲು ಮೇಲಿನ ಬೆಂಗಳೂರು ನಗರದ ಆಯ್ಕೆಯನ್ನು ಗುರುತಿಸಿ."):L("Nothing in this plan: the same money adds more in other districts.","ಈ ಯೋಜನೆಯಲ್ಲಿ ಏನೂ ಇಲ್ಲ: ಅದೇ ಹಣ ಬೇರೆ ಜಿಲ್ಲೆಗಳಲ್ಲಿ ಹೆಚ್ಚು ಅಂಕ ಸೇರಿಸುತ್ತದೆ.")}</p>`;
+  const seen=new Set(),pages=[...ks.flatMap(k=>SHOWS[LV[k]]).flatMap(q=>D.indicators.find(I=>I.id===q).pages),...D.indicators.flatMap(I=>I.pages),47,24].filter(p=>!seen.has(p)&&seen.add(p));
+  if(evPage===null)evPage=pages[0];
+  $("evTabs").innerHTML=pages.map(p=>`<button type="button" data-p="${p}" aria-pressed="${p===evPage}">${L(TAB,KN_TAB)[p]}</button>`).join("");$("evTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{evPage=+b.dataset.p;drawDistrict()});
+  const E=D.evidence[evPage],r=E.rows[d.d],codes=evPage===47?"241":evPage===24?"104":D.indicators.filter(I=>I.pages.includes(evPage)).map(I=>I.pages.length>1?I.codes.split(", ")[I.pages.indexOf(evPage)]:I.codes).join(", ");
+  $("evNote").innerHTML=`${L(`${E.table}, PDF page ${evPage}, column${/[,-]/.test(codes)?"s":""} ${codes}`,`${E.table.replace("Table","ಕೋಷ್ಟಕ")}, PDF ಪುಟ ${evPage}, ಅಂಕಣ ${codes}`)}. <a href="evidence/p${evPage}.jpg" target="_blank" rel="noopener">${L("Open the full page","ಪೂರ್ಣ ಪುಟ ತೆರೆಯಿರಿ")}</a>`;
+  const box=$("evPage"),key=evPage+d.d;if(box.dataset.k!==key){box.dataset.k=key;box.innerHTML=`<div><img src="evidence/p${evPage}.jpg" width="${E.w}" height="${E.h}" alt="Scan of ${E.table}, with the ${esc(d.d)} row highlighted"><span class="hl" style="top:${r[0]*100}%;height:${(r[1]-r[0])*100}%"></span></div>`;
+    const go=()=>{box.scrollTop=r[0]*box.firstChild.offsetHeight-box.clientHeight*.7};box.querySelector("img").onload=go;go()}}
+
+function drawFair(){const lag=P.lagging(D),eq=P.points(D,o,P.equalSplit(D,o)),ys=[];
+  for(let f=0;f<=100;f+=5){const s=P.plan(D,{...o,floor:f/100});ys.push({f,y:P.points(D,o,s),l:sum([...lag].map(i=>total(s[i])))/(sum(s.map(total))||1)})}
+  const free=ys[0],end=ys[ys.length-1];$("fairbox").hidden=!(free.y>0);if(!(free.y>0))return;
+  const cost=(1-end.y/free.y)*100;
+  $("fairText").textContent=L(`With no guarantee at all, ${Math.round(free.l*100)}% of this budget already goes to the ten lagging districts, because the first improvements count for most. ${cost<1?"Guaranteeing them everything would change the state's total gain by less than 1%.":`Guaranteeing them everything would cut the state's total gain by ${Math.round(cost)}%.`}`,`ಯಾವುದೇ ಖಾತರಿ ಇಲ್ಲದಿದ್ದರೂ ಈ ಬಜೆಟ್‌ನ ${Math.round(free.l*100)}% ಹಿಂದುಳಿದ ಹತ್ತು ಜಿಲ್ಲೆಗಳಿಗೇ ಹೋಗುತ್ತದೆ; ಮೊದಲ ಸುಧಾರಣೆಗಳಿಗೆ ಹೆಚ್ಚು ಬೆಲೆ ಇರುವುದೇ ಕಾರಣ. ${cost<1?"ಎಲ್ಲವನ್ನೂ ಅವುಗಳಿಗೇ ಖಾತರಿಪಡಿಸಿದರೂ ರಾಜ್ಯದ ಒಟ್ಟು ಲಾಭದಲ್ಲಿ 1%ಗಿಂತ ಕಡಿಮೆ ವ್ಯತ್ಯಾಸವಾಗುತ್ತದೆ.":`ಎಲ್ಲವನ್ನೂ ಅವುಗಳಿಗೇ ಖಾತರಿಪಡಿಸಿದರೆ ರಾಜ್ಯದ ಒಟ್ಟು ಲಾಭ ${Math.round(cost)}% ಕಡಿಮೆಯಾಗುತ್ತದೆ.`}`);
+  const W=720,H=240,X0=44,R=14,T=26,B=44,mx=Math.max(...ys.map(q=>q.y),eq)*1.15,X=f=>X0+f/100*(W-X0-R),Y=v=>H-B-v/mx*(H-T-B),cur=ys.reduce((a,b)=>Math.abs(b.f-o.floor*100)<Math.abs(a.f-o.floor*100)?b:a),anc=cur.f<20?"start":cur.f>80?"end":"middle";
+  $("fair").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${L("State score gain against the share guaranteed to lagging districts","ಖಾತರಿ ಪಾಲಿಗೆ ತಕ್ಕಂತೆ ರಾಜ್ಯದ ಅಂಕ ಲಾಭ")}"><text x="0" y="12">${L("Points gained","ಗಳಿಸಿದ ಅಂಕಗಳು")}</text>
+   ${[0,.5,1].map(q=>`<line x1="${X0}" x2="${W-R}" y1="${Y(mx*q)}" y2="${Y(mx*q)}" stroke="var(--line)"/><text x="${X0-8}" y="${Y(mx*q)+4}" text-anchor="end">${(mx*q).toFixed(mx>3?1:2)}</text>`).join("")}
+   ${[0,25,50,75,100].map(f=>`<text x="${X(f)}" y="${H-B+18}" text-anchor="${f===100?"end":"middle"}">${f}%</text>`).join("")}<text x="${(X0+W-R)/2}" y="${H-4}" text-anchor="middle">${L("Share guaranteed to lagging districts","ಹಿಂದುಳಿದ ಜಿಲ್ಲೆಗಳಿಗೆ ಖಾತರಿ ಪಾಲು")}</text>
+   <line x1="${X0}" x2="${W-R}" y1="${Y(eq)}" y2="${Y(eq)}" stroke="var(--mute)" stroke-dasharray="4 4"/><text x="${W-R}" y="${Y(eq)+17}" text-anchor="end">${L("equal split","ಸಮಾನ ಹಂಚಿಕೆ")}: +${eq.toFixed(2)}</text>
+   <polyline fill="none" stroke="var(--ink)" stroke-width="2.5" points="${ys.map(q=>X(q.f)+","+Y(q.y)).join(" ")}"/>
+   <circle cx="${X(cur.f)}" cy="${Y(cur.y)}" r="6" fill="var(--acc)"/><text x="${X(cur.f)}" y="${Y(cur.y)-12}" text-anchor="${anc}" style="fill:var(--ink);font-weight:600">${L("this plan","ಈ ಯೋಜನೆ")}: +${cur.y.toFixed(2)}</text>
+   ${ys.map(q=>`<rect x="${X(q.f)-12}" y="${T}" width="24" height="${H-T-B}" fill="transparent"><title>${L(`${q.f}% guaranteed: +${q.y.toFixed(3)} points, ${Math.round(q.l*100)}% to lagging districts`,`${q.f}% ಖಾತರಿ: +${q.y.toFixed(3)} ಅಂಕ, ${Math.round(q.l*100)}% ಹಿಂದುಳಿದ ಜಿಲ್ಲೆಗಳಿಗೆ`)}</title></rect>`).join("")}</svg>`}
+
+function drawScores(){const r=D.districts.map((d,i)=>({d,i,s:P.score(D,d.x)})).sort((a,b)=>a.d.rank-b.d.rank);
+  $("scoreTab").innerHTML=`<thead><tr><th class="num">${L("Rank","ಶ್ರೇಣಿ")}</th><th>${L("District","ಜಿಲ್ಲೆ")}</th><th class="num">SDG 9</th>${D.targets.map(t=>`<th class="num" style="white-space:normal">${t.id} ${esc(tl(t))}</th>`).join("")}</tr></thead><tbody>${r.map(({d,i,s})=>`<tr data-i="${i}"><td class="num">${d.rank}</td><td><button type="button">${esc(dn(d.d))}</button></td><td class="num"><b>${s.sdg9.toFixed(1)}</b></td>${s.targets.map(v=>`<td class="num" style="background:color-mix(in srgb,var(--good) ${Math.round(v*.45)}%,transparent)">${v.toFixed(0)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+  $("scoreTab").querySelectorAll("tr[data-i]").forEach(t=>t.onclick=()=>pick(+t.dataset.i,true))}
+
+function pick(i,go){if(sel!==i)evPage=null;sel=i;drawRows();drawMap();drawDistrict();if(go)$("district").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})}
+function csv(){const keep=lang,out=[["district","sdg9_rank","work","amount","rs_crore","confidence_pct","low_rs_crore","high_rs_crore","data_flag"]];lang="en"; // the file stays in English so it can be joined to the project data
+  base.forEach((r,i)=>r.forEach((v,k)=>{if(v>MIN){const c=conf&&conf[i][k];out.push([D.districts[i].d,D.districts[i].rank,NAME(LV[k]),amount(k,v).replace(/,/g,""),v.toFixed(2),c?Math.round(c.kept*100):"",c?c.lo.toFixed(2):"",c?c.hi.toFixed(2):"",flagOf(D.districts[i],k)||""])}}));lang=keep;
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+out.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(",")).join("\r\n")],{type:"text/csv"}));a.download=`sdg9_plan_${o.budget}_crore.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)}
+
+i18n();
+fetch("sdg9.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(j=>{D=j;sel=D.districts.findIndex(d=>d.rank===D.districts.length);defaults();
+  let t;$("ctl").addEventListener("input",()=>{read();clearTimeout(t);t=setTimeout(run,150)});$("reset").onclick=()=>{defaults();run()};$("csv").onclick=csv;
+  $("lang").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(b.dataset.l===lang)return;lang=b.dataset.l;try{localStorage.setItem("kdd-lang",lang)}catch(e){}i18n();drawScores();run()});
+  $("layer").querySelectorAll("button").forEach(b=>b.onclick=()=>{layer=b.dataset.l;$("layer").querySelectorAll("button").forEach(q=>q.setAttribute("aria-pressed",q===b));drawMap()});
+  drawScores();run()}).catch(e=>{$("lede").textContent=L("The district data did not load. Open this page through a web server (python -m http.server) rather than as a file.","ಜಿಲ್ಲಾ ದತ್ತಾಂಶ ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಈ ಪುಟವನ್ನು ಫೈಲ್ ಆಗಿ ಅಲ್ಲ, ವೆಬ್ ಸರ್ವರ್ (python -m http.server) ಮೂಲಕ ತೆರೆಯಿರಿ.");console.error(e)});
+}
+</script></body></html>

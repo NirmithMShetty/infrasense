@@ -3,8 +3,12 @@
 Raw counts (schools, factories, phones...) mostly measure district size, so every
 indicator is normalised by population (Census 2011, ages 7+) or by area.
 """
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
+
+ANOMALIES = Path(__file__).resolve().parent.parent / "data" / "source_anomalies.csv"
 
 PARAMETERS = ["agriculture", "education", "healthcare", "industry_economy", "road_transport",
               "digital_connectivity", "human_capital", "energy_environment", "public_amenities"]
@@ -19,7 +23,9 @@ def load(path):
     return pd.read_csv(path)
 
 
-def build_features(df):
+def build_features(df, drop_anomalies=True):
+    """Raw columns -> indicators. With drop_anomalies, values that the yearbook prints but that cannot be right
+    (data/source_anomalies.csv, made by pipeline/find_anomalies.py) are left blank, so impute() estimates them."""
     d = df.copy()
     # Population proxy: Census-2011 population aged 7+ = literates / literacy rate
     # Population: the report's own projection for that year (table 2.12); 2011-Census proxy only as a fallback
@@ -37,7 +43,7 @@ def build_features(df):
     add("irrigated_share_pct", d["net_irrigated_share_of_net_sown_pct"], "agriculture")
     add("cropping_intensity_pct", d["cropping_intensity_pct"], "agriculture")
     add("foodgrain_yield_t_per_ha", _div(d["foodgrains_production_t"], d["net_sown_area_ha"]), "agriculture")
-    add("milk_per_1000_pop", _div(d["milk_production"], pop, 1000), "agriculture")
+    add("milk_kg_per_person", _div(d["milk_production"], pop, 1e6), "agriculture")  # thousand tonnes -> kg
     # Education
     add("school_enrolment_per_1000", _div(enrol, pop, 1000), "education")
     add("schools_per_lakh", _div(d[["lower_primary_schools", "higher_primary_schools", "high_schools"]].sum(axis=1, min_count=1), pop, 1e5), "education")
@@ -83,13 +89,22 @@ def build_features(df):
     X = pd.DataFrame({k: v[0] for k, v in f.items()})
     meta = pd.DataFrame([(k, v[1], v[2]) for k, v in f.items()], columns=["feature", "parameter", "higher_is_better"])
     keys = d[["year", "year_start", "district", "district_id"]]
+    if drop_anomalies and ANOMALIES.exists():
+        for a in pd.read_csv(ANOMALIES).itertuples():
+            X.loc[(keys["year"] == a.year) & (keys["district"] == a.district), a.feature] = np.nan
     return keys, X, meta
 
 
 def impute(keys, X):
-    """Fill gaps with the district's own median across years, then the year median."""
+    """Fill gaps from the district's own other years, then the year median.
+
+    The district's usual level is measured against each year's state median, so an estimate for 2018-19
+    is not pulled up by later, higher years. Where that is undefined (a median of 0) the plain district median is used."""
     X = X.copy()
     for c in X.columns:
+        year_med = X.groupby(keys["year"])[c].transform("median")
+        rel = X[c] / year_med.where(year_med > 0)
+        X[c] = X[c].fillna(rel.groupby(keys["district"]).transform("median") * year_med)
         X[c] = X[c].fillna(X.groupby(keys["district"])[c].transform("median"))
         X[c] = X[c].fillna(X.groupby(keys["year"])[c].transform("median"))
     return X

@@ -14,6 +14,7 @@ from sklearn.metrics import r2_score, mean_absolute_error, silhouette_score
 from sklearn.inspection import permutation_importance
 
 SEED = 42
+BASELINE = "no_change_baseline"
 TIER_NAMES = ["Tier 1 - Most developed", "Tier 2 - Developing", "Tier 3 - Lagging", "Tier 4 - Least developed"]
 
 
@@ -60,6 +61,12 @@ def evaluate(X, y_log, keys, off):
     rows = []
     feats = X
     train = keys["year_start"] <= 2022
+    # Baseline: every district keeps its last known (2022-23) position relative to the state average.
+    # It needs no indicators at all, so a model must beat it to claim skill at forecasting income.
+    last = (pd.DataFrame({"district": keys["district"], "start": keys["year_start"], "y": y_log})[train]
+            .sort_values("start").groupby("district")["y"].last())
+    r = _metrics(y_log[~train], keys["district"][~train].map(last), off[~train])
+    rows.append({"model": BASELINE, "test": "time holdout (2023-24, 2024-25)", **r})
     for name, m in candidates().items():
         m.fit(feats[train], y_log[train])
         r = _metrics(y_log[~train], m.predict(feats[~train]), off[~train])

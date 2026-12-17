@@ -25,6 +25,7 @@ def test_index_range_and_ranks():
 
 def test_model_accuracy_threshold():
     s = pd.read_csv(ROOT / "outputs" / "model_scores.csv")
+    s = s[s.model != "no_change_baseline"]
     best_time = s[s.test.str.startswith("time")].mape_pct.min()
     best_unseen = s[s.test.str.startswith("unseen")].mape_pct.min()
     assert best_time < 12, best_time

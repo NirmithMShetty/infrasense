@@ -1,46 +1,46 @@
 {
-  "tiers_silhouette": 0.266,
+  "tiers_silhouette": 0.294,
   "best_income_model": "gradient_boosting",
   "rows": 184,
   "features": 36,
   "pca_explained_variance": [
-    0.4111,
-    0.1725,
-    0.1182
+    0.4335,
+    0.167,
+    0.1373
   ],
   "forecast_method": "naive",
-  "forecast_backtest_mae": 2.26,
-  "shap_base_value": 0.0023,
-  "fixed_effects_r2": 0.979,
+  "forecast_backtest_mae": 2.083,
+  "shap_base_value": 0.0031,
+  "fixed_effects_r2": 0.98,
   "morans_i": [
     {
       "year": "2018-19",
-      "morans_i": 0.623,
+      "morans_i": 0.668,
       "p_value": 0.001
     },
     {
       "year": "2019-20",
-      "morans_i": 0.554,
+      "morans_i": 0.598,
       "p_value": 0.001
     },
     {
       "year": "2021-22",
-      "morans_i": 0.603,
+      "morans_i": 0.628,
       "p_value": 0.001
     },
     {
       "year": "2022-23",
-      "morans_i": 0.613,
+      "morans_i": 0.621,
       "p_value": 0.001
     },
     {
       "year": "2023-24",
-      "morans_i": 0.631,
+      "morans_i": 0.675,
       "p_value": 0.001
     },
     {
       "year": "2024-25",
-      "morans_i": 0.628,
+      "morans_i": 0.635,
       "p_value": 0.001
     }
   ]

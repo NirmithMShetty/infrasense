@@ -1,0 +1,59 @@
+feature,year,district,value_as_printed,level_suggested_by_other_years,rule,reason
+bank_deposits_per_capita_rs,2018-19,Bagalkote,4154.8546,30586.1344,isolated,"0.136 times the level of the district's other years, which agree with each other"
+bank_deposits_per_capita_rs,2018-19,Chitradurga,3602.8027,,manual,"total deposits printed as Rs 643 crore and Rs 343 crore against Rs 8,464 crore or more in every later edition"
+bank_deposits_per_capita_rs,2018-19,Hassan,544.962,43321.4474,isolated,"0.0126 times the level of the district's other years, which agree with each other"
+bank_deposits_per_capita_rs,2018-19,Ramanagara,5606.385,58569.8612,isolated,"0.0957 times the level of the district's other years, which agree with each other"
+bank_deposits_per_capita_rs,2018-19,Tumakuru,0.0,,zero,printed as 0 although the district reports it in most other years
+bank_deposits_per_capita_rs,2018-19,Vijayapura,3471.262,28426.7063,isolated,"0.122 times the level of the district's other years, which agree with each other"
+bank_deposits_per_capita_rs,2019-20,Chitradurga,1901.2414,,manual,"total deposits printed as Rs 643 crore and Rs 343 crore against Rs 8,464 crore or more in every later edition"
+bank_deposits_per_capita_rs,2021-22,Uttara Kannada,13137.8432,,manual,"total deposits printed as Rs 2,017-2,461 crore in these three editions against Rs 12,099-20,681 crore in the other three; loans would be 2-3 times the deposits"
+bank_deposits_per_capita_rs,2022-23,Uttara Kannada,13837.5113,,manual,"total deposits printed as Rs 2,017-2,461 crore in these three editions against Rs 12,099-20,681 crore in the other three; loans would be 2-3 times the deposits"
+bank_deposits_per_capita_rs,2023-24,Uttara Kannada,15838.4631,,manual,"total deposits printed as Rs 2,017-2,461 crore in these three editions against Rs 12,099-20,681 crore in the other three; loans would be 2-3 times the deposits"
+credit_deposit_ratio_pct,2021-22,Uttara Kannada,268.04,,manual,"total deposits printed as Rs 2,017-2,461 crore in these three editions against Rs 12,099-20,681 crore in the other three; loans would be 2-3 times the deposits"
+credit_deposit_ratio_pct,2022-23,Uttara Kannada,220.48,,manual,"total deposits printed as Rs 2,017-2,461 crore in these three editions against Rs 12,099-20,681 crore in the other three; loans would be 2-3 times the deposits"
+credit_deposit_ratio_pct,2023-24,Uttara Kannada,198.13,,manual,"total deposits printed as Rs 2,017-2,461 crore in these three editions against Rs 12,099-20,681 crore in the other three; loans would be 2-3 times the deposits"
+electricity_kwh_per_capita,2021-22,Dharwad,2545.2696,462.6329,isolated,"5.5 times the level of the district's other years, which agree with each other"
+factories_per_lakh,2018-19,Raichur,189.6643,,manual,"4,106 and 4,280 factories printed with only about 4 workers each; the later editions print 400-444"
+factories_per_lakh,2018-19,Yadgir,381.4043,7.2134,isolated,"52.9 times the level of the district's other years, which agree with each other"
+factories_per_lakh,2019-20,Raichur,194.8675,,manual,"4,106 and 4,280 factories printed with only about 4 workers each; the later editions print 400-444"
+factory_workers_per_1000,2018-19,Haveri,0.218,,manual,"135 men and 244 women printed in both editions (about 5 workers per factory); 3,200-10,300 men in every later one"
+factory_workers_per_1000,2018-19,Kolar,3.1858,21.7524,isolated,"0.146 times the level of the district's other years, which agree with each other"
+factory_workers_per_1000,2018-19,Uttara Kannada,1.205,8.4567,isolated,"0.142 times the level of the district's other years, which agree with each other"
+factory_workers_per_1000,2018-19,Yadgir,11.0129,1.686,isolated,"6.53 times the level of the district's other years, which agree with each other"
+factory_workers_per_1000,2019-20,Haveri,0.2157,,manual,"135 men and 244 women printed in both editions (about 5 workers per factory); 3,200-10,300 men in every later one"
+factory_workers_per_1000,2019-20,Kalaburagi,0.8292,6.1348,isolated,"0.135 times the level of the district's other years, which agree with each other"
+immunisation_per_1000,2019-20,Davanagere,69.9206,14.062,isolated,"4.97 times the level of the district's other years, which agree with each other"
+immunisation_per_1000,2019-20,Yadgir,0.6309,15.6207,isolated,"0.0404 times the level of the district's other years, which agree with each other"
+immunisation_per_1000,2023-24,Kolar,0.0,,zero,printed as 0 although the district reports it in most other years
+immunisation_per_1000,2024-25,Ballari,0.0,,zero,printed as 0 although the district reports it in most other years
+internet_per_1000,2021-22,Bagalkote,0.2982,1.4139,isolated,"0.211 times the level of the district's other years, which agree with each other"
+internet_per_1000,2022-23,Gadag,0.3444,1.699,isolated,"0.203 times the level of the district's other years, which agree with each other"
+internet_per_1000,2022-23,Kolar,0.3184,1.9326,isolated,"0.165 times the level of the district's other years, which agree with each other"
+internet_per_1000,2023-24,Kolar,0.0462,2.3387,isolated,"0.0197 times the level of the district's other years, which agree with each other"
+internet_per_1000,2024-25,Koppal,54.1253,1.8293,isolated,"29.6 times the level of the district's other years, which agree with each other"
+landlines_per_1000,2018-19,Kalaburagi,1.2611,5.1229,isolated,"0.246 times the level of the district's other years, which agree with each other"
+landlines_per_1000,2023-24,Koppal,0.0965,1.2185,isolated,"0.0792 times the level of the district's other years, which agree with each other"
+landlines_per_1000,2024-25,Belagavi,0.2214,2.472,isolated,"0.0896 times the level of the district's other years, which agree with each other"
+landlines_per_1000,2024-25,Chitradurga,0.0399,0.8159,isolated,"0.0489 times the level of the district's other years, which agree with each other"
+milk_kg_per_person,2023-24,Kolar,0.0,,zero,printed as 0 although the district reports it in most other years
+milk_kg_per_person,2024-25,Vijayanagara,0.0,,zero,printed as 0 although the district reports it in most other years
+mobiles_per_1000,2018-19,Bengaluru Rural,15.2202,72.9818,isolated,"0.209 times the level of the district's other years, which agree with each other"
+mobiles_per_1000,2018-19,Vijayapura,0.7315,69.4474,isolated,"0.0105 times the level of the district's other years, which agree with each other"
+mobiles_per_1000,2019-20,Davanagere,182.7651,43.7725,isolated,"4.18 times the level of the district's other years, which agree with each other"
+mobiles_per_1000,2019-20,Kolar,180.0294,40.1666,isolated,"4.48 times the level of the district's other years, which agree with each other"
+mobiles_per_1000,2021-22,Belagavi,682.0292,48.9842,isolated,"13.9 times the level of the district's other years, which agree with each other"
+piped_water_schemes_per_lakh,2018-19,Ballari,5.4883,42.0019,isolated,"0.131 times the level of the district's other years, which agree with each other"
+piped_water_schemes_per_lakh,2018-19,Chitradurga,2.3528,10.2045,isolated,"0.231 times the level of the district's other years, which agree with each other"
+piped_water_schemes_per_lakh,2018-19,Davanagere,4.4249,54.8356,isolated,"0.0807 times the level of the district's other years, which agree with each other"
+piped_water_schemes_per_lakh,2018-19,Uttara Kannada,6.4331,52.8139,isolated,"0.122 times the level of the district's other years, which agree with each other"
+piped_water_schemes_per_lakh,2022-23,Chikkaballapura,0.0,,zero,printed as 0 although the district reports it in most other years
+piped_water_schemes_per_lakh,2023-24,Chikkaballapura,0.0,,zero,printed as 0 although the district reports it in most other years
+piped_water_schemes_per_lakh,2023-24,Hassan,0.0,,zero,printed as 0 although the district reports it in most other years
+piped_water_schemes_per_lakh,2024-25,Bidar,0.0,,zero,printed as 0 although the district reports it in most other years
+piped_water_schemes_per_lakh,2024-25,Chikkaballapura,0.0,,zero,printed as 0 although the district reports it in most other years
+piped_water_schemes_per_lakh,2024-25,Chitradurga,166.3217,10.6543,isolated,"15.6 times the level of the district's other years, which agree with each other"
+piped_water_schemes_per_lakh,2024-25,Hassan,0.0,,zero,printed as 0 although the district reports it in most other years
+railway_km_per_100km2,2024-25,Raichur,0.0,,zero,printed as 0 although the district reports it in most other years
+ssi_units_per_lakh,2018-19,Haveri,737.1705,149.2723,isolated,"4.94 times the level of the district's other years, which agree with each other"
+ssi_units_per_lakh,2021-22,Hassan,140.8936,598.4988,isolated,"0.235 times the level of the district's other years, which agree with each other"
+ssi_units_per_lakh,2021-22,Kalaburagi,58.9827,329.671,isolated,"0.179 times the level of the district's other years, which agree with each other"

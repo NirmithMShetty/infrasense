@@ -8,6 +8,8 @@ Endpoints
   GET  /index?year=2024-25             development index, nine scores, rank and tier per district
   GET  /district/{name}?year=...       one district: scores, indicators, income
   POST /simulate                       new index, rank and tier after changing indicators
+  GET  /sdg9                           SDG 9 score and its five targets per district (2024-25)
+  POST /sdg9/plan                      split a state budget between districts and works
   POST /predict-income                 estimated per-capita income for a set of indicators
 """
 import sys
@@ -24,6 +26,7 @@ from pydantic import BaseModel, Field
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 from features import load, build_features, impute, PARAMETERS  # noqa: E402
+import sdg9  # noqa: E402
 
 app = FastAPI(title="Karnataka District Development API", version="2.0")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
@@ -151,6 +154,42 @@ def _income(x, year):
     m = s["model"]
     p = m["model"].predict(pd.DataFrame([x[m["features"]].values], columns=m["features"]))[0]
     return float(np.exp(p + s["year_mean"][year]))
+
+
+@lru_cache
+def sdg9_state():
+    t = sdg9.district_table()
+    posts = sdg9.goalposts(t)
+    return t, posts, sdg9.scores(t, posts)
+
+
+@app.get("/sdg9")
+def sdg9_scores():
+    return sdg9_state()[2].sort_values("rank").round(2).to_dict("records")
+
+
+class PlanRequest(BaseModel):
+    budget_rs_crore: float = Field(sdg9.DEFAULTS["budget"], gt=0, le=50000)
+    lagging_share: float = Field(sdg9.DEFAULTS["floor"], ge=0, le=1, description="Guaranteed to the ten lagging districts")
+    max_share_per_work: float = Field(sdg9.DEFAULTS["cap"], gt=0, le=1)
+    include_bengaluru_urban: bool = False
+
+
+@app.post("/sdg9/plan")
+def sdg9_plan(req: PlanRequest):
+    t, posts, sc = sdg9_state()
+    skip = [] if req.include_bengaluru_urban else [int(t.index[t.district == "Bengaluru Urban"][0])]
+    spend = sdg9.plan(t, posts, sc, req.budget_rs_crore, req.lagging_share, req.max_share_per_work, skip=skip)
+    segs = sdg9.segments(t, posts, skip=skip)
+    lag = sdg9.lagging(sc)
+    return {"points_gained": round(sdg9.totals(segs, spend)[1], 3),
+            "points_gained_equal_split": round(sdg9.totals(segs, sdg9.equal_split(t, req.budget_rs_crore, skip))[1], 3),
+            "spent_rs_crore": round(float(spend.sum()), 2),
+            "lagging_spend_rs_crore": round(float(spend[list(lag)].sum()), 2),
+            "districts": [{"district": t.district[i], "lagging": i in lag, "flags": t["flags"][i],
+                           **{f"{k}_rs_crore": round(float(v), 2) for k, v in zip(sdg9.LEVERS, spend[i])}}
+                          for i in sorted(range(len(t)), key=lambda i: -spend[i].sum()) if spend[i].sum() > 0.05],
+            "unit_costs_rs_crore": sdg9.COSTS}
 
 
 class PredictRequest(BaseModel):
